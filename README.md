@@ -80,7 +80,7 @@ Cross-checks that run at build time, logged to `data/debug/report.json`:
   - OSM wins only for thin spires the LiDAR under-samples: Varso goes to 310 m, Q22's crown to 195 m.
   - OSM also wins where the LiDAR sees nothing tall, meaning the building went up after the flight.
   - Elsewhere LiDAR wins. It caught a wrong OSM part on Złota 44 and Ilmet's 103 m tag, which counts the antenna (the roof is ~83 m).
-- **Misregistered footprints.** Where the LiDAR tower is taller than the OSM part under it, the facade comes from the nearest OSM part tall enough to explain it. This fixed the Marriott.
+- **Misregistered footprints.** Where the LiDAR tower is taller than the OSM part under it, the facade comes from the nearest OSM part tall enough to explain it. This fixed Centrum LIM.
 - **Vegetation.** A cell counts as a tree only if it is LiDAR-high, ortho-green or near an OSM tree, and not a building's wall edge.
 - **Trees planted after the flight.** OSM trees with no 2025 LiDAR crown become young voxel trees. This covers Plac Centralny (opened Jun 2025) and the Złota elms (opened Aug 2026).
 - **Current state, Oct 2026, from OSM:**
@@ -92,7 +92,7 @@ Cross-checks that run at build time, logged to `data/debug/report.json`:
 Curated details are in `scripts/landmarks.py`:
 - the PKiN Millennium Clock, on the plain shaft at ~170 m
 - the Złote Tarasy glass canopy
-- the Marriott's dark glass
+- the dark glass of Centrum LIM, home to the [Warsaw Presidential Hotel](https://www.presidential.pl/) (formerly Marriott)
 - the station canopy, glazed hall and illuminated lettering in `scripts/centralna.py`
 - the stadium membrane and 72 perimeter masts
 

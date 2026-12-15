@@ -36,7 +36,7 @@ FAR_TIERS = {
           "Hala Koszyki, Elektrownia Powiśle, Plac Zbawiciela, Plac Konstytucji, Kolumna Zygmunta, Plac Zamkowy, "
           "Archikatedra św. Jana, Barbakan, Rynek Nowego Miasta, Kościół św. Anny, Most Śląsko-Dąbrowski, "
           "Katedra św. Floriana, POLIN, Pałac Krasińskich, Błękitny Wieżowiec",
-    1800: "Q22, Rondo 1, InterContinental, Marriott, Cosmopolitan, Warszawskie Centrum Finansowe, Oxford Tower, "
+    1800: "Q22, Rondo 1, InterContinental, Warsaw Presidential Hotel (formerly Marriott), Cosmopolitan, Warszawskie Centrum Finansowe, Oxford Tower, "
           "Spektrum Tower, Skysawa, Hotel Warszawa, Novotel, Torwar, Teatr Narodowy, Palma, PAST-a, Rotunda PKO, "
           "Uniwersytet Muzyczny Fryderyka Chopina, Pałac Lubomirskich, Syrenka, Warszawa Śródmieście, Plac Defilad, "
           "Plac Centralny, Pałac Czapskich, Hale Mirowskie, Pomnik Mikołaja Kopernika, Kościół Wizytek, Kościół św. Aleksandra, "
@@ -309,7 +309,6 @@ PICKS = {
 
 # official sites for labels Wikidata has none for, found and checked by hand (Oct 2026)
 SITES = {
-    "Marriott": "https://www.marriott.com/en-us/hotels/wawpl-warsaw-marriott-hotel/overview/",
     "InterContinental": "https://warszawa.intercontinental.com/",
     "Torwar": "https://torwar.cos.pl/",
     "Sejm": "https://www.sejm.gov.pl/",
@@ -363,7 +362,6 @@ NAMES = {
     "Kościół Świętego Krzyża": ("Kościół św. Krzyża", "Holy Cross Church", "church"),
     "Muzeum Narodowe": ("Muzeum Narodowe", "National Museum", "museum"),
     "Złota 44": ("Złota 44", None, "residential tower"),
-    "Marriott": ("Marriott", None, "hotel"),
     "Rondo 1": ("Rondo 1", None, "office tower"),
     "InterContinental": ("InterContinental", None, "hotel"),
     "Q22": ("Q22", None, "office tower"),
