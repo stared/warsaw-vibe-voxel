@@ -1,0 +1,1053 @@
+id,name,kind,review,note,zone,osm,x,y,size,original_pin,pin,samples,bias,mae,canopy,water,bench,bicycle_parking,drinking_water,waste_basket
+L000,Pałac Kultury i Nauki,tower,Priority aerial comparison,The central tower dominates the crop. Check the clock and spire from an oblique angle.,5,,749,2509,159,0,0,,,,1,0,2,1,0,1
+L001,Varso Tower,office tower,Priority aerial comparison,The podium reads as a plain slab. Check the terrace edges and the link to the station.,217,,244,2694,210,0,0,,,,4,0,1,6,0,4
+L002,PGE Narodowy,stadium,Priority aerial comparison,Roof opening and oval align. Check cable shadows and mast spacing from the stands.,0,,3579,2621,540,0,0,,,,0,0,0,0,0,0
+L003,Zamek Królewski,"royal castle, museum",Priority aerial comparison,The roof perimeter is legible. Check the inner courtyard and the square’s paving lines.,39,,1861,1026,400,2,2,,,,1,0,5,0,0,1
+L004,Uniwersytet Warszawski,university,Priority aerial comparison,"Check campus paths, benches and the threshold at the main gate.",956,,1929,1910,156,0,0,,,,12,0,28,0,0,0
+L005,Pałac Prezydencki,palace,Priority aerial comparison,"Inspect the forecourt, statue base and layered garden behind the palace.",72,,1849,1556,400,0,0,,,,13,0,0,0,0,0
+L006,Warszawa Centralna,railway station,Priority aerial comparison,The broad roof is nearly uniform. Verify skylights and the taxi forecourt separately from the sign.,18,,444,2747,308,0,0,,,,0,0,8,1,0,17
+L007,Teatr Wielki,opera house,Priority aerial comparison,Check the roof plant and the rows of parking on the theatre side.,10,,1476,1392,369,0,0,,,,0,0,0,1,0,0
+L008,Sejm,parliament,Priority aerial comparison,The garden canopy is brighter than the survey. Check paths through the secure perimeter from public views.,44,,1935,3679,400,0,0,,,,6,0,0,0,0,0
+L009,Rynek Starego Miasta,square,Priority aerial comparison,The centre reads as empty paving. Check seasonal café edges and the Mermaid’s basin.,0,,1795,763,210,0,0,,,,0,0,10,0,2,6
+L010,Wisła,river,Priority aerial comparison,The river reads uniformly blue. Compare the bank line and exposed sand at matched water levels.,0,,3095,3424,650,0,0,,,,4,82,0,0,0,0
+L011,Grób Nieznanego Żołnierza,monument,Priority aerial comparison,Check the arcade openings and the boundary with the reconstruction site.,8254,,1426,1664,110,0,0,,,,28,0,14,0,0,0
+L012,Kościół św. Krzyża,church,Priority aerial comparison,Roof blocks look much smoother than the photograph. Inspect the twin towers and street entrance.,409,,1682,2037,308,1,1,,,,10,0,12,1,0,0
+L013,Muzeum Narodowe,museum,Priority aerial comparison,"Look at the forecourt, the two inner courts and the tree belt behind the museum.",28,,1940,2949,400,0,0,,,,7,2,10,1,0,0
+L014,Kolumna Zygmunta,column,Priority aerial comparison,The pin is high relative to its single column sample. Inspect the full monument and paving around it.,0,,1797,1056,110,11,11,,,,0,0,2,1,0,0
+L015,Złota 44,residential tower,Priority aerial comparison,The aerial view hides the curved elevation. Check the crown from across the tracks.,368,,486,2501,212,6,6,,,,2,0,0,1,0,0
+L016,POLIN,museum,Priority aerial comparison,Check the diagonal entry cut and roof height. The named footprint also triggers a survey flag.,89,,579,365,210,0,0,,,,8,0,0,1,0,0
+L017,Pałac Krasińskich,"palace, National Library",Priority aerial comparison,"Compare copper roof, lawns and garden fountain. The model has a very bright green cast.",414,,1262,625,194,0,0,,,,16,0,5,0,0,0
+L018,Archikatedra św. Jana,cathedral,Priority aerial comparison,Check the cathedral ridge and where it meets the adjoining narrow plots.,419,,1875,892,360,0,0,,,,5,0,0,0,0,3
+L019,Most Poniatowskiego,bridge,Priority aerial comparison,The two shorelines differ. Compare the sandbar and east landing at a matching river stage.,0,,3122,2889,650,0,0,,,,0,71,0,0,0,0
+L020,Złote Tarasy,shopping centre,Priority aerial comparison,The canopy outline reads clearly. Inspect its glass undulations and central supports from below.,7,,444,2595,400,0,0,,,,0,0,0,1,0,1
+L021,Hotel Bristol,hotel,Priority aerial comparison,Check the courtyard and rooftop setbacks against the darker roof surfaces.,166,,1783,1646,400,1,1,,,,8,0,12,1,0,3
+L022,Plac Piłsudskiego,square,Priority aerial comparison,"The large paved field has little texture. Verify the cross, flags and reconstruction edge.",0,,1530,1673,210,0,0,,,,0,0,0,0,0,0
+L023,Kościół św. Anny,church,Priority aerial comparison,Inspect the detached bell tower and the transition to the elevated square.,552,,1823,1189,400,0,0,,,,9,0,9,1,0,2
+L024,Hotel Europejski,hotel,Priority aerial comparison,The courtyard outline survives. Check dormers and roof terraces.,118,,1655,1666,289,-2,-2,,,,5,0,0,1,0,0
+L025,Filharmonia Narodowa,concert hall,Priority aerial comparison,Verify the entrance recess and roof equipment on the dense street block.,267,,1174,2342,200,1,1,,,,3,0,0,5,0,0
+L026,Muzeum Sztuki Nowoczesnej,museum,Priority aerial comparison,Construction is visible in the reference. Use post-opening views of the forecourt.,105,,981,2436,237,0,0,,,,7,1,1,1,0,0
+L027,Plac Zamkowy,square,Priority aerial comparison,Compare the paving pattern and the line of the former walls across the square.,0,,1840,1020,210,0,0,,,,1,0,2,0,0,1
+L028,Plac Trzech Krzyży,square,Priority aerial comparison,The island is legible. Inspect crosswalk continuity and the perimeter of the church.,0,,1682,3208,210,0,0,,,,2,0,4,0,0,2
+L029,Barbakan,city gate,Priority aerial comparison,"Check wall thickness, moat paths and the connection between towers.",0,,1768,621,110,0,0,,,,9,0,10,0,0,10
+L030,Ogród Saski,park,Priority aerial comparison,"The pond and central axis survive. Check fountain spray, radial walks and seating.",0,,1211,1628,350,13,13,,,,66,7,39,0,0,0
+L031,Zamek Ujazdowski,art centre,Priority aerial comparison,The crop reaches the map edge. Inspect the courtyard opening from the north. The camera is clamped near the map edge.,184,,1866,4371,223,1,1,,,,27,0,0,3,0,2
+L032,Katedra św. Floriana,cathedral,Priority aerial comparison,Tree cover and shade obscure the roof. Check both cathedral spires from the street.,340,,3073,960,110,0,0,,,,10,0,9,3,0,2
+L033,Zachęta,gallery,Priority aerial comparison,The roof colour differs substantially. Check weathered metal and the front stairs.,318,,1373,1844,176,0,0,,,,17,0,0,6,0,0
+L034,Błękitny Wieżowiec,office tower,Priority aerial comparison,The aerial angle misses the glass facade. Check the station entrance at street level.,146,,965,1137,158,0,0,,,,2,0,1,4,0,0
+L035,Synagoga Nożyków,synagogue,Priority aerial comparison,Dense trees hide the massing. Inspect the approach through the adjoining yards.,2688,,586,1942,140,0,0,,,,40,0,12,1,0,5
+L036,BUW,library,Priority aerial comparison,"Check the roof garden paths, planted areas and glass strips.",20,,2373,1808,347,0,0,,,,6,0,11,0,1,2
+L037,Plac Zbawiciela,square,Priority aerial comparison,The circular junction is legible. Check tram rails through the centre and the colonnade.,0,,1038,4038,210,0,0,,,,3,0,13,7,0,9
+L038,Most Świętokrzyski,bridge,Priority aerial comparison,Check bank access and the difference between the bridge shadow and the water edge.,0,,2916,2114,650,0,0,,,,1,69,0,0,0,0
+L039,Most Śląsko-Dąbrowski,bridge,Priority aerial comparison,The upstream groynes stand out strongly. Check the shoreline and tram deck separately.,0,,2425,1046,650,0,0,,,,0,71,0,0,0,0
+L040,Muzeum Fryderyka Chopina,museum,Priority aerial comparison,Inspect the elevated terrace and the stairs down the escarpment.,4396,,2005,2406,112,0,0,,,,19,0,6,0,0,0
+L041,Elektrownia Powiśle,shopping centre,Priority aerial comparison,"The sheds stand out. Check the internal passage, chimneys and dining courtyards.",76,,2476,2075,270,0,0,,,,0,0,0,0,0,0
+L042,Plac Konstytucji,square,Priority aerial comparison,Parked rows in the reference are largely absent. Check the central parking layout and arcades.,0,,1035,3730,210,0,0,,,,5,0,6,3,0,6
+L043,Hala Koszyki,market hall,Priority aerial comparison,The surrounding roofs obscure the market entrance. Inspect the gable and forecourt.,86,,698,3619,400,0,0,,,,3,0,0,2,0,0
+L044,Politechnika Warszawska,university,Priority aerial comparison,Compare the polygonal interior court and the glazed auditorium roof.,36,,573,3762,272,0,0,,,,9,0,0,0,0,0
+L045,Centrum Nauki Kopernik,museum,Priority aerial comparison,Check green roof paths and access from the boulevard.,27,,2572,1945,400,1,1,,,,27,0,7,1,2,0
+L046,Rynek Nowego Miasta,square,Priority aerial comparison,Check tree spacing and the treatment of the open market surface.,0,,1684,353,210,0,0,,,,16,0,7,4,1,2
+L047,Pałac Saski,palace,Priority aerial comparison,The excavation is visible in both views. Date the works before changing the site.,0,,1434,1627,110,0,0,,,,21,0,6,0,0,0
+L048,Bulwary Wiślane,promenade,Priority aerial comparison,"Check landing stages, moored vessels and paths beneath the bridge.",0,,2750,2200,260,0,0,,,,5,21,13,0,0,2
+L049,Hotel Warszawa,hotel,Priority aerial comparison,The adjoining construction plot needs a dated check. Inspect the tower crown separately.,500,,1314,2248,229,0,0,,,,6,0,3,2,0,0
+L050,Torwar,arena,Priority aerial comparison,Large parking fields are much emptier in the render. The frame reaches the southern boundary.,19,,2713,4316,320,0,0,,,,4,0,0,0,0,0
+L051,Teatr Narodowy,theatre,Priority aerial comparison,Verify the theatre wing and the shared forecourt with Teatr Wielki.,10,,1393,1378,400,0,0,,,,2,0,0,3,0,0
+L052,Palma,artwork,Priority aerial comparison,Inspect the tram junction and palm silhouette from eye level.,0,,1695,2841,110,0,0,,,,3,0,2,1,0,1
+L053,Warsaw Presidential Hotel (formerly Marriott),hotel,Priority aerial comparison,Check podium services and lettering. The hotel name changed after the older references.,21,,501,2909,178,0,0,,,,1,0,0,2,0,0
+L054,PAST-a,telephone exchange,Priority aerial comparison,Inspect rooftop hardware and courtyard access.,3757,,929,2037,400,0,0,,,,2,0,0,3,0,1
+L055,Ogród Zoologiczny,zoo,Priority aerial comparison,Vegetation and pools dominate. Check enclosure boundaries and paths within the mapped area.,8166,,2764,162,310,0,0,,,,39,6,0,0,0,0
+L056,Katedra Polowa,cathedral,Priority aerial comparison,Check tower heights and their separation from the rear roof.,1498,,1448,740,400,0,0,,,,8,0,0,1,0,1
+L057,Rotunda PKO,bank,Priority aerial comparison,The circular outline and central opening survive. Verify the glazed roof ribs.,1517,,1096,2789,124,0,0,,,,1,0,0,4,0,2
+L058,Uniwersytet Muzyczny Fryderyka Chopina,university,Priority aerial comparison,Inspect the courtyards and the planted slope behind the building.,88,,1940,2492,275,0,0,,,,16,0,3,2,0,0
+L059,Pałac Lubomirskich,palace,Priority aerial comparison,Check the palace orientation against the garden axis and adjoining paths.,1026,,727,1568,251,0,0,,,,14,0,0,1,0,0
+L060,Sobór Marii Magdaleny,cathedral,Priority aerial comparison,The church sits inside a much more open clearing in the model. Check tree cover and dome anchors.,2325,,3356,727,130,16,16,,,,19,0,11,2,0,3
+L061,Syrenka,monument,Priority aerial comparison,"Inspect the plinth, stepping stones and path to the water.",0,,2733,2225,110,1,1,,,,8,9,13,1,0,2
+L062,Warszawa Śródmieście,railway station,Priority aerial comparison,Compare platform entrances and the sparse open forecourt.,0,,750,2789,110,0,0,,,,6,0,0,4,0,2
+L063,Plac Defilad,square,Priority aerial comparison,Construction dominates the survey. Refer to the completed square and pedestrian links.,0,,940,2524,210,0,0,,,,5,2,27,0,1,3
+L064,Pałac Czapskich,palace,Priority aerial comparison,Check trees along the courtyard entrance. The source is partly obscured.,985,,1606,1911,173,0,0,,,,26,0,0,2,0,0
+L065,Hale Mirowskie,market hall,Priority aerial comparison,Compare the long hall roofs and the market stalls between them.,96,,500,1568,370,0,0,,,,6,0,0,2,0,0
+L066,Kościół Nawiedzenia NMP,church,Priority aerial comparison,Inspect the bell tower and the garden wall against the slope.,1361,,1787,217,142,0,0,,,,22,0,4,0,1,0
+L067,Oxford Tower,office tower,Priority aerial comparison,Tall-building perspective changes the outline. Check the podium and roof equipment.,43,,405,3053,187,0,0,,,,6,0,0,6,0,0
+L068,Pomnik Powstania Warszawskiego,monument,Priority aerial comparison,"Inspect the separate figures, their bases and the open space between them.",0,,1401,663,110,8,8,,,,14,0,1,0,0,1
+L069,Novotel,hotel,Priority aerial comparison,The large roof is flat and uniform. Verify roof equipment and the station-facing side.,98,,1125,2914,193,0,0,,,,4,0,0,3,0,3
+L070,Studio Buffo,theatre,Priority aerial comparison,Check the tree-lined approach and the correct theatre doorway.,195,,1917,3371,243,0,0,,,,29,0,1,6,0,0
+L071,Kościół Wizytek,church,Priority aerial comparison,Inspect the forecourt and the roof outline behind the church.,1047,,1830,1795,400,0,0,,,,14,0,5,1,0,1
+L072,Kościół św. Aleksandra,church,Priority aerial comparison,Check the dome and the pin position at the centre of the roof.,2755,,1688,3164,126,-4,-4,,,,6,0,0,1,0,2
+L073,Pomnik Mikołaja Kopernika,monument,Priority aerial comparison,Check the concentric pavement markings around the statue.,0,,1748,2115,110,3,3,,,,5,0,3,4,0,1
+L074,Dom Partii,former Communist Party HQ,Priority aerial comparison,Inspect the central court and street-level arcade.,113,,1790,2962,315,0,0,,,,4,1,0,2,0,0
+L075,Syrenka Staromiejska,monument,Priority aerial comparison,The square is unusually bare. Verify the basin rim and seasonal stalls.,0,,1816,764,110,2,2,,,,0,0,11,0,2,6
+L076,Pałac Mostowskich,palace,Priority aerial comparison,Verify the central portico and the garden-facing wing.,73,,800,811,336,0,0,,,,4,0,0,0,0,0
+L077,Warszawa Wileńska,"railway station, shopping centre",Priority aerial comparison,Check train shed roofs and the interface between mall and station.,4,,3737,748,400,0,0,,,,2,0,0,0,0,0
+L078,Rondo 1,office tower,Priority aerial comparison,The cropped aerial view hides the crown. Compare it from the junction.,68,,368,2239,226,0,0,,,,2,0,0,5,0,4
+L079,Teatr Ateneum,theatre,Priority aerial comparison,Check the entrance among the surrounding roofs and the river-facing elevation.,818,,2671,2562,202,0,0,,,,8,0,1,1,0,1
+L080,Teatr Polski,theatre,Priority aerial comparison,Inspect the main roof volume behind the narrow facade.,209,,1872,2119,378,0,0,,,,8,0,0,4,0,0
+L081,InterContinental,hotel,Priority aerial comparison,A vertical view cannot show the cut-out. Check the opening from the Palace.,0,,541,2350,159,0,0,,,,8,0,0,5,0,0
+L082,Q22,office tower,Priority aerial comparison,Check the glass crown from two oblique views and the pavement at the entrance.,260,,377,1906,172,0,0,,,,11,0,4,4,0,5
+L083,Pałac Pod Blachą,palace,Priority aerial comparison,Inspect the copper roof against the retaining walls below the Castle.,991,,1984,1117,400,0,0,,,,5,0,3,0,0,1
+L084,Kładka pieszo-rowerowa,footbridge,Priority aerial comparison,The path crosses the river. Its pin was at water level and has been moved to the deck.,0,,2547,1440,650,-16,0,,,,0,91,0,0,0,0
+L085,Pałac Jabłonowskich,palace,Priority aerial comparison,"Inspect the courtyard opening, clock tower and shared frontage.",221,,1467,1236,400,0,0,,,,6,0,0,0,0,0
+L086,Cosmopolitan,residential tower,Priority aerial comparison,Check the tower setback and street canopy.,0,,592,2010,156,0,0,,,,18,0,2,2,0,5
+L087,Mauzoleum Walki i Męczeństwa,museum,Priority aerial comparison,Edge-clipped view. Inspect the courtyard and doorway from the mapped side. The camera is clamped near the map edge.,162,,1335,4395,400,0,0,,,,7,0,0,0,0,0
+L088,Kościół Karmelitów,church,Priority aerial comparison,Verify the front steps and the transition to the narrow church roof.,884,,1789,1517,400,1,1,,,,4,0,0,0,0,0
+L089,Teatr Roma,theatre,Priority aerial comparison,Check the main entrance and fly tower separately.,1717,,689,3002,400,0,0,,,,5,0,0,5,0,0
+L090,TR Warszawa,theatre,Priority aerial comparison,Construction plot. Verify the stage of works before modelling a finished theatre.,0,,890,2410,110,0,0,,,,4,1,1,0,0,1
+L091,Pałac Błękitny,palace,Priority aerial comparison,Check the palace garden edge and paths into Ogród Saski.,191,,1069,1388,270,0,0,,,,36,0,0,0,0,1
+L092,Plac Bankowy,square,Priority aerial comparison,"Compare parking, tram platforms and pedestrian crossings across the junction.",0,,923,1236,210,0,0,,,,6,0,9,2,0,0
+L093,Kościół Świętej Trójcy,church,Priority aerial comparison,Check dome colour and the circular roof silhouette.,1041,,1360,1921,178,0,0,,,,14,0,2,2,0,1
+L094,Kościół Najświętszego Zbawiciela,church,Priority aerial comparison,Inspect the twin spires and the relationship to the tram roundabout.,613,,1017,4096,161,1,1,,,,4,0,5,5,0,4
+L095,Kościół św. Augustyna,church,Priority aerial comparison,The garden is brighter than the source. Verify the spires above the canopy.,451,,102,774,220,0,0,,,,18,0,0,0,0,0
+L096,Ściana Wschodnia,shopping street,Priority aerial comparison,Check shop canopies and pedestrian paving along the mall.,3324,,1117,2654,118,0,0,,,,6,0,5,7,0,0
+L097,Smyk,department store,Priority aerial comparison,Inspect the rounded glass corner and roof plant.,141,,1419,2799,223,0,0,,,,5,0,6,6,0,3
+L098,Plac Powstańców Warszawy,square,Priority aerial comparison,"The source shows works. Check the current square, station works and through routes together.",0,,1346,2248,210,0,0,,,,5,0,3,4,0,0
+L099,Warszawskie Centrum Finansowe,office tower,Priority aerial comparison,Check rooftop equipment and the junction at the base.,329,,520,2227,180,0,0,,,,9,0,4,6,0,9
+L100,Kościół św. Jacka,church,Priority aerial comparison,Verify the long church roof within the surrounding narrow plots.,498,,1699,530,361,0,0,,,,21,0,0,2,0,0
+L101,Teatr Żydowski,theatre,Priority aerial comparison,Check the venue entrance and which part of the block the pin denotes.,5877,,1111,1347,112,0,0,,,,23,0,2,0,0,5
+L102,Skysawa,office tower,Priority aerial comparison,Check the relative heights of the two towers and the station entrance.,164,,393,2141,294,0,0,,,,2,0,18,3,0,3
+L103,Spektrum Tower,office tower,Priority aerial comparison,Compare the circular crown and the equipment surrounding it.,297,,429,2022,187,0,0,,,,16,0,0,2,0,0
+L104,Kościół Wszystkich Świętych,church,Priority aerial comparison,Inspect the paired towers above the plaza and the steps leading up.,227,,706,2111,236,0,0,,,,12,0,0,0,0,0
+L105,Pałac Potockich,palace,Priority aerial comparison,"Check the forecourt, gateway and connection to the street.",240,,1650,1566,400,0,0,,,,4,0,0,0,0,0
+L106,Kościół Jezuitów,church,Priority aerial comparison,The red roof belt is unusually uniform. Inspect the church tower and adjoining cathedral.,1772,,1846,870,139,0,0,,,,3,0,0,0,0,3
+L107,Most Łazienkowski,bridge,Priority aerial comparison,The span aligns. Its pin was at water level and has been moved to the deck.,0,,3267,4185,650,-18,0,,,,0,76,0,0,0,0
+L108,Plac Grzybowski,square,Priority aerial comparison,"Check the pond, planted edges and benches. The paths alone do not describe the square.",0,,728,1989,210,0,0,,,,15,1,44,2,0,4
+L109,Muzeum Getta Warszawskiego,museum,Priority aerial comparison,A construction site is visible. Verify work dates before judging the missing roof.,2453,,188,2349,135,0,0,,,,6,0,0,0,0,0
+L110,Arkady Kubickiego,arcades,Priority aerial comparison,The garden paths are legible. Inspect the arcades below the terrace and seating along the path.,185,,1998,1001,110,0,0,,,,8,0,25,0,0,0
+L111,Port Praski,housing,Priority aerial comparison,The pin looks onto a narrow strip between water bodies. Verify the intended neighbourhood focus.,0,,3445,1741,110,0,0,,,,1,29,0,0,0,0
+L112,Kościół św. Kazimierza,church,Priority aerial comparison,Check the central dome and garden wall.,4311,,1730,329,339,0,0,,,,17,0,3,0,0,1
+L113,Ogród Krasińskich,park,Priority aerial comparison,Check the pond outline and bridges beneath the tree canopy.,0,,1122,684,350,0,0,,,,45,6,18,0,1,0
+L114,Park Ujazdowski,park,Priority aerial comparison,"The pond is vivid blue. Compare the island, path edges and seating in the shade.",0,,1622,3992,350,0,0,,,,33,6,33,0,1,0
+L115,Muzeum Etnograficzne,museum,Priority aerial comparison,Inspect the correct entrance and the roof around its inner court.,604,,1375,1981,400,0,0,,,,9,0,2,1,0,1
+L116,Most Średnicowy,railway bridge,Priority aerial comparison,The rail crossing is visible. Its pin was at water level and has been moved to the deck.,0,,3026,2501,650,-18,0,,,,0,84,0,0,0,0
+L117,Arsenał,"museum, former arsenal",Priority aerial comparison,"Check the enclosed court, tree line and nearby metro entrances.",201,,941,913,293,0,0,,,,5,0,21,1,0,4
+L118,Plac Centralny,square,Priority aerial comparison,"The reference predates completion. Verify the new paving, planting and seating against municipal photos.",0,,880,2509,210,0,0,,,,7,2,43,2,1,5
+L119,Multimedialny Park Fontann,fountains,Priority aerial comparison,The basin silhouette survives. The render lacks the conspicuous nozzle rings and display jets.,0,,1925,306,240,0,0,,,,20,18,8,0,0,3
+L120,Ambasada USA,embassy,Priority aerial comparison,Verify the public street frontage and tree line.,10606,,1555,3666,144,0,0,,,,19,0,0,0,0,0
+L121,Mały Powstaniec,monument,Automated screen,,0,,1633,758,110,0,0,,,,12,0,0,1,0,1
+L122,Pomnik Bohaterów Getta,monument,Automated screen,,0,,658,367,110,0,0,,,,18,0,1,0,0,0
+L123,Pomnik Józefa Poniatowskiego,monument,Automated screen,,0,,1760,1573,110,1,1,,,,1,0,3,0,0,0
+L124,Pomnik Nike,monument,Automated screen,,0,,1480,1103,110,-1,-1,,,,31,0,1,0,0,0
+L125,Bazar Różyckiego,market,Automated screen,,0,,3721,1147,110,0,0,,,,7,0,15,0,0,7
+L126,Pałac Staszica,palace,Automated screen,,158,,1729,2185,253,1,1,,,,4,0,4,2,0,6
+L127,Hotel Polski,historic hotel,Automated screen,,1348,,1220,917,400,0,0,,,,10,0,0,1,0,0
+L128,Pałac Kazimierzowski,palace,Automated screen,,651,,1992,1903,186,0,0,,,,34,0,1,1,0,0
+L129,Mur getta,ruin,Automated screen,,0,,241,2441,110,0,0,,,,8,0,10,1,0,3
+L130,Teatr Kamienica,theatre,Automated screen,,799,,695,1133,345,0,0,,,,9,0,0,1,0,0
+L131,Świętokrzyska,metro station,Automated screen,,0,,985,2201,110,0,0,,,,13,0,1,2,0,3
+L132,AGAD,archives,Automated screen,,718,,1579,650,400,0,0,,,,11,0,0,3,0,0
+L133,Ilmet,office tower,Automated screen,,250,,243,2273,142,0,0,,,,8,0,7,2,0,4
+L134,Pomnik Poległym i Pomordowanym na Wschodzie,monument,Automated screen, The camera is clamped near the map edge.,0,,1151,54,110,0,0,,,,13,0,0,0,0,0
+L135,Hotel Polonia,hotel,Automated screen,,238,,923,2884,308,0,0,,,,1,0,1,3,0,2
+L136,Teatr IMKA,theatre,Automated screen,,195,,1894,3327,256,0,0,,,,16,0,0,6,0,0
+L137,Hotel Victoria,hotel,Automated screen,,46,,1526,1828,284,0,0,,,,0,0,0,1,0,0
+L138,Dom Towarowy Braci Jabłkowskich,department store,Automated screen,,1424,,1353,2688,400,0,0,,,,6,0,23,2,0,1
+L139,Plac Krasińskich,square,Automated screen,,0,,1319,671,210,0,0,,,,19,0,1,0,0,0
+L140,Teatr Kwadrat,theatre,Automated screen,,1421,,1066,2137,264,0,0,,,,7,0,2,4,0,1
+L141,Collegium Nobilium,theatre school,Automated screen,,1612,,1445,791,400,0,0,,,,4,0,0,3,0,0
+L142,Żydowski Instytut Historyczny,institute,Automated screen,,2187,,1006,1116,358,0,0,,,,2,0,0,2,0,0
+L143,Stadion Narodowy,metro station,Automated screen,,0,,3673,1785,110,0,0,,,,9,0,0,0,0,3
+L144,Pałac Paca,palace,Automated screen,,145,,1446,965,400,0,0,,,,12,0,0,0,0,0
+L145,Kościół Narodzenia NMP,church,Automated screen,,1765,,458,1081,170,0,0,,,,25,0,0,2,0,0
+L146,Pawiak,museum,Automated screen,,1505,,324,638,110,0,0,,,,18,0,0,0,0,0
+L147,Pałac Zamoyskich,palace,Automated screen,,473,,1693,2172,400,0,0,,,,5,0,4,0,0,5
+L148,Sąd Najwyższy,court,Automated screen,,53,,1369,600,400,0,0,,,,12,0,0,0,0,0
+L149,Centrum,metro station,Automated screen,,0,,977,2681,110,0,0,,,,2,0,0,0,0,2
+L150,Teatr Capitol,theatre,Automated screen,,150,,899,1455,388,0,0,,,,23,0,0,5,0,0
+L151,Vitkac,department store,Automated screen,,0,,1512,2895,273,0,0,,,,3,0,0,1,0,0
+L152,Plac Teatralny,square,Automated screen,,0,,1427,1284,210,0,0,,,,0,0,1,0,0,0
+L153,Muzeum Warszawy,museum,Automated screen,,6805,,1773,726,314,0,0,,,,3,0,8,0,1,7
+L154,Plac Żelaznej Bramy,square,Automated screen,,0,,844,1605,210,0,0,,,,35,0,30,0,0,0
+L155,Wiadukt Pancera,viaduct,Automated screen,,0,,1882,1129,110,0,0,,,,3,0,9,0,0,7
+L156,Kościół Kapucynów,church,Automated screen,,1893,,1545,1011,400,0,0,,,,6,0,0,0,0,2
+L157,Ratusz Arsenał,metro station,Automated screen,,0,,918,979,110,-1,-1,,,,6,0,17,1,0,8
+L158,Mury obronne,city walls,Automated screen,,1831,,1617,701,400,0,0,,,,8,0,0,0,0,0
+L159,Pomnik Adama Mickiewicza,monument,Automated screen,,0,,1757,1460,110,8,8,,,,10,1,1,3,0,0
+L160,Kościół św. Marcina,church,Automated screen,,1161,,1782,923,320,0,0,,,,6,0,0,0,0,1
+L161,Central Tower,office tower,Automated screen,,1776,,276,2897,149,0,0,,,,1,0,0,3,0,4
+L162,Ratusz,city hall,Automated screen,,178,,818,1205,400,0,0,,,,18,0,0,1,0,0
+L163,Dom Chłopa,hotel,Automated screen,,149,,1403,2442,391,0,0,,,,1,0,0,0,0,0
+L164,Pałac Tyszkiewiczów,palace,Automated screen,,1416,,1762,1837,400,0,0,,,,4,0,26,3,0,7
+L165,Pałac Prymasowski,palace,Automated screen,,171,,1658,1231,400,0,0,,,,16,0,2,0,0,0
+L166,Upper One,office tower,Automated screen,,0,,288,1811,110,0,0,,,,10,0,0,2,0,1
+L167,Plac Pięciu Rogów,square,Automated screen,,0,,1362,2645,210,0,0,,,,4,0,17,5,0,3
+L168,Plac Konstytucji,metro station,Automated screen,,10731,,1005,3365,400,0,0,,,,9,0,0,5,0,0
+L169,Teatr Sabat,theatre,Automated screen,,1173,,1755,2634,259,0,0,,,,6,0,0,1,0,0
+L170,Fotoplastikon,museum,Automated screen,,2915,,787,2898,361,0,0,,,,5,0,0,2,0,0
+L171,Kościół św. Antoniego,church,Automated screen,,579,,1187,1365,257,0,0,,,,16,0,4,0,0,4
+L172,Politechnika,metro station,Automated screen,,0,,838,4092,110,0,0,,,,2,0,0,1,0,1
+L173,Kościół ewangelicko-reformowany,church,Automated screen,,1459,,708,1044,147,0,0,,,,17,0,0,1,0,0
+L174,Kościół św. Ducha,church,Automated screen,,1455,,1639,617,395,0,0,,,,5,0,0,3,0,0
+L175,Nowy Świat-Uniwersytet,metro station,Automated screen,,0,,1623,2228,110,0,0,,,,9,0,4,1,0,2
+L176,Park Rydza-Śmigłego,park,Automated screen,,0,,2743,3592,350,0,0,,,,45,1,42,0,0,5
+L177,Biblioteka Krasińskich,library,Automated screen,,2511,,1876,2502,349,0,0,,,,13,0,0,2,0,0
+L178,Metropolitan,office building,Automated screen,,42,,1501,1531,360,0,0,,,,1,0,0,0,0,0
+L179,Dworzec Wileński,metro station,Automated screen,,0,,3484,895,110,0,0,,,,2,0,0,5,0,0
+L180,Kościół św. Andrzeja,church,Automated screen,,1972,,1346,1266,400,0,0,,,,4,0,1,4,0,0
+L181,Rondo ONZ,metro station,Automated screen,,0,,280,2184,110,0,0,,,,2,0,1,2,0,2
+L182,Galeria Wileńska,shopping centre,Automated screen,,4,,3630,806,400,0,0,,,,0,0,0,0,0,0
+L183,Pomnik Józefa Piłsudskiego,monument,Automated screen,,0,,1624,1687,110,1,1,,,,4,0,0,1,0,0
+L184,Muzeum Niepodległości,museum,Automated screen,,1333,,1132,1049,176,0,0,,,,18,0,16,0,0,1
+L185,Warszawa Stadion,railway station,Automated screen,,0,,3668,2024,110,0,0,,,,4,0,0,1,0,0
+L186,Warszawa Powiśle,railway station,Automated screen,,0,,2232,2816,110,0,0,,,,38,0,0,0,0,0
+L187,Teatr Polonia,theatre,Automated screen,,3800,,1067,3586,400,0,0,,,,5,0,0,1,0,3
+L188,PZU Tower,office tower,Automated screen,,398,,395,1803,221,0,0,,,,5,0,1,9,0,2
+L189,Hotel MDM,hotel,Automated screen,,1315,,1013,3832,400,0,0,,,,5,0,0,4,0,1
+L190,Kościół św. Franciszka,church,Automated screen,,1248,,1582,233,229,0,0,,,,15,0,1,0,0,1
+L191,Kino Atlantic,cinema,Automated screen,,1218,,1146,2668,400,0,0,,,,10,0,5,8,0,0
+L192,Widok Towers,office tower,Automated screen,,537,,1141,2783,175,0,0,,,,2,0,0,1,0,0
+L193,Park Świętokrzyski,park,Automated screen,,0,,781,2267,350,16,16,,,,46,3,22,0,0,5
+L194,Wiadukt Markiewicza,viaduct,Automated screen,The pin under the viaduct was raised 6 m to the deck.,0,,1995,1721,110,-6,0,,,,28,0,1,0,0,1
+L195,Port Czerniakowski,marina,Automated screen,,0,,2977,4092,110,0,0,,,,10,43,0,0,0,0
+L196,Brama Uniwersytecka,gate,Automated screen,,0,,1760,1925,110,0,0,,,,6,0,25,6,0,2
+L197,Park Praski,park,Automated screen,,0,,2937,707,350,0,0,,,,73,0,2,0,0,1
+L198,Central Point,office tower,Automated screen,,845,,987,2158,177,0,0,,,,8,0,1,1,0,1
+L199,Stadion Agrykola,stadium,Automated screen,,0,,2125,4336,540,0,0,,,,6,0,0,0,0,0
+L200,Park na Książęcem,park,Automated screen,,0,,1939,3055,350,0,0,,,,54,0,3,0,0,1
+L201,The Westin,hotel,Automated screen,,476,,268,1897,201,0,0,,,,8,0,0,4,0,3
+L202,Park Kazimierzowski,park,Automated screen,,0,,2058,1848,350,0,0,,,,48,0,4,0,0,0
+L203,Park Mirowski,park,Automated screen,,0,,701,1709,350,0,0,,,,52,0,35,2,0,8
+L204,Park Tadeusza Mazowieckiego,park,Automated screen,,0,,2041,4030,350,0,0,,,,72,0,7,0,0,1
+L205,Zielona Złota,street greening,Automated screen,,0,,1160,2516,110,0,0,,,,5,0,0,2,0,2
+L206,Domki Fińskie,wooden houses,Automated screen,,0,,1772,4079,110,2,2,,,,47,0,1,1,0,0
+L207,Kościół św. Barbary,church,Automated screen,,2278,,612,3047,110,0,0,,,,27,0,0,1,0,0
+L208,Hala Gwardii,market hall,Automated screen,,104,,600,1580,228,0,0,,,,13,0,1,1,0,0
+L209,Skwer Tadeusza Kahla,park,Automated screen,,0,,2723,2427,350,0,0,,,,26,0,3,0,0,3
+L210,Skwer 1 Dywizji Pancernej WP,park,Automated screen,,0,,1893,280,350,0,0,,,,16,16,7,0,0,6
+L211,Park Janiny Porazińskiej,park,Automated screen,,0,,2548,3076,350,0,0,,,,67,0,9,0,0,0
+L212,Park Jazdów,park,Automated screen,,0,,1769,4358,350,0,0,,,,48,0,10,0,0,2
+L213,Park Karola Beyera,park,Automated screen,,0,,2227,2744,350,0,0,,,,59,0,5,0,0,0
+L214,Pole Mokotowskie,park,Automated screen,,0,,491,4252,350,0,0,,,,47,0,24,0,0,10
+L215,Miła 18,memorial,Automated screen,,0,,609,123,110,3,3,,,,25,0,0,1,0,0
+L216,Chrześcijańska Akademia Teologiczna,university,Automated screen,,2728,,1398,866,218,0,0,,,,16,0,0,0,0,0
+L217,Pałac Sobańskich,palace,Automated screen,,4161,,1497,4011,116,0,0,,,,16,0,0,0,0,0
+L218,Pomnik Ofiar Tragedii Smoleńskiej,monument,Automated screen,,0,,1511,1739,110,1,1,,,,0,0,0,0,0,3
+L219,Kino Femina,cinema,Automated screen,,5125,,405,1176,309,0,0,,,,8,0,2,1,0,4
+L220,Pałac Przezdzieckich,palace,Automated screen,,2177,,1943,2601,286,0,0,,,,22,0,0,1,0,2
+L221,Pałac Blanka,palace,Automated screen,,835,,1505,1217,400,0,0,,,,11,0,0,1,0,0
+L222,Muzeum Marii Skłodowskiej-Curie,museum,Automated screen,,5271,,1648,496,400,0,0,,,,21,0,0,3,0,1
+L223,Pałac Branickich,palace,Automated screen,,474,,1698,1049,400,0,0,,,,1,0,0,1,0,0
+L224,Pałac Teppera,palace,Automated screen,,405,,1634,1165,388,0,0,,,,5,0,1,0,0,0
+L225,Riviera,student dormitory,Automated screen,,1088,,809,4364,165,0,0,,,,12,0,5,2,0,2
+L226,Warszawa Śródmieście WKD,railway station,Automated screen,,0,,150,2799,110,0,0,,,,1,0,0,0,0,0
+L227,Pawilon Cepelii,shop,Automated screen,,2799,,990,2933,129,0,0,,,,4,0,1,3,0,8
+L228,Kościół Loretański,church,Automated screen,,1560,,3075,402,146,0,0,,,,35,0,0,1,0,3
+L229,Pomnik Kościuszkowców,monument,Automated screen,,0,,2945,1380,110,0,0,,,,16,5,7,1,0,0
+L230,Gruba Kaśka,water intake,Automated screen,,0,,980,1070,110,0,0,,,,3,0,0,3,0,1
+L231,Elizeum,grotto,Automated screen,,0,,2078,3101,110,0,0,,,,80,5,1,0,0,0
+L232,Hotel Nobu,hotel,Automated screen,,823,,540,3462,271,0,0,,,,11,0,1,7,0,4
+L233,Dyrekcja Kolei Państwowych,office building,Automated screen,,85,,3563,696,330,0,0,,,,8,0,0,0,0,0
+L234,Willa Pniewskiego,villa,Automated screen,,5162,,2035,3301,113,0,0,,,,56,0,1,0,0,1
+L235,Gnojna Góra,viewpoint,Automated screen,,0,,1948,789,110,0,0,,,,12,0,4,0,0,3
+L236,Muzeum Techniki,museum,Automated screen,,5,,684,2627,400,0,0,,,,2,0,9,3,0,0
+L237,Pomnik Jana Kilińskiego,monument,Automated screen,,0,,1673,898,110,10,10,,,,6,0,4,0,0,1
+L238,Pałac Teppera-Dückerta,palace,Automated screen,,677,,1195,852,400,0,0,,,,19,0,1,0,0,0
+L239,Auditorium Maximum,lecture hall,Automated screen,,293,,1915,1826,187,0,0,,,,24,0,9,1,0,0
+L240,Muzeum Ewolucji,museum,Automated screen,,5,,750,2456,400,6,6,,,,0,0,5,5,0,1
+L241,Reduta Bank Polski,historic building,Automated screen,,2529,,1239,1150,361,0,0,,,,8,0,0,0,0,0
+L242,Pałac Ministra Skarbu,palace,Automated screen,,290,,873,1278,400,0,0,,,,8,0,3,0,0,0
+L243,Szpital Praski,hospital,Automated screen,,467,,2976,976,400,0,0,,,,18,0,1,1,0,0
+L244,Plac Na Rozdrożu,square,Automated screen,,0,,1484,4226,210,0,0,,,,6,3,5,0,0,2
+L245,Gmach Giełdy i Banku Polskiego,office building,Automated screen,,461,,895,1328,400,0,0,,,,7,0,2,0,0,0
+L246,Pomnik Lecha Kaczyńskiego,monument,Automated screen,,8913,,1601,1737,110,1,1,,,,1,0,0,0,0,4
+L247,Pałac Sapiehów,palace,Automated screen,,399,,1629,178,400,0,0,,,,12,0,0,0,0,0
+L248,Pałac Uruskich,palace,Automated screen,,547,,1769,1886,400,0,0,,,,8,0,42,3,0,5
+L249,Pomnik Chwała Saperom,monument,Automated screen,,0,,2885,3644,110,0,0,,,,46,0,7,0,0,3
+L250,Plac Dąbrowskiego,square,Automated screen,,0,,1155,2020,210,0,0,,,,12,0,11,1,0,0
+L251,Plac Muranowski,square,Automated screen, The camera is clamped near the map edge.,0,,989,16,210,0,0,,,,12,0,0,1,0,1
+L252,Kościół św. Karola Boromeusza,church,Automated screen,,2294,,123,1511,163,0,0,,,,25,0,21,0,0,0
+L253,Biały Pałacyk na Frascati,palace,Automated screen,,2132,,2080,3331,170,0,0,,,,59,0,1,0,0,1
+L254,Pomnik Armii Krajowej,monument,Automated screen,,0,,1793,3666,110,0,0,,,,30,0,0,1,0,0
+L255,Pałacyk Rembielińskiego,palace,Automated screen,,1006,,1651,3726,164,0,0,,,,32,0,10,0,0,5
+L256,Plac Hallera,square,Automated screen, The camera is clamped near the map edge.,0,,3086,49,210,0,0,,,,23,0,6,5,0,2
+L257,Cerkiew Zaśnięcia NMP,church,Automated screen,,2882,,1547,904,400,0,0,,,,9,0,0,0,0,0
+L258,Pałac Borchów,palace,Automated screen,,690,,1437,915,400,0,0,,,,14,0,0,0,0,0
+L259,Pałac Biskupów Krakowskich,palace,Automated screen,,860,,1668,1132,400,0,0,,,,2,0,4,1,0,0
+L260,Kino Palladium,cinema,Automated screen,,2003,,1143,2539,400,0,0,,,,4,0,0,1,0,2
+L261,Dom pod Orłami,office building,Automated screen,,1685,,1162,2444,242,0,0,,,,6,0,0,3,0,0
+L262,Pomnik Żołnierzy 1 Armii WP,monument,Automated screen,,0,,861,605,110,1,1,,,,46,0,0,2,0,0
+L263,Pomnik Jazdy Polskiej,monument,Automated screen,,0,,707,4296,110,27,27,,,,22,0,6,1,0,8
+L264,Muzeum Literatury,museum,Automated screen,,6617,,1847,723,302,0,0,,,,5,0,9,0,1,3
+L265,Pomnik Tadeusza Kościuszki,monument,Automated screen,,10444,,808,1603,110,3,3,,,,37,0,22,1,0,0
+L266,Teatr Lalka,theatre,Automated screen,,5,,815,2397,400,-1,-1,,,,1,0,0,3,0,1
+L267,Pomnik Monte Cassino,monument,Automated screen,,0,,960,764,110,0,0,,,,48,0,6,0,0,0
+L268,Pałac Młodziejowskich,palace,Automated screen,,311,,1663,976,400,0,0,,,,2,0,0,0,0,2
+L269,Muzeum Azji i Pacyfiku,museum,Automated screen,,71,,2783,3058,352,0,0,,,,10,0,0,1,0,0
+L270,Kamienica pod Gigantami,tenement house,Automated screen,,1808,,1690,3413,400,0,0,,,,1,0,0,2,0,2
+L271,Pałac Mniszchów,palace,Automated screen,,1769,,1044,1199,400,0,0,,,,13,0,0,2,0,0
+L272,Hotel Grand,hotel,Automated screen,,173,,1383,3230,242,0,0,,,,11,0,2,3,0,2
+L273,Zebra Tower,office tower,Automated screen,,0,,839,4193,196,0,0,,,,1,0,0,2,0,1
+L274,Kino Muranów,cinema,Automated screen,,258,,829,975,110,0,0,,,,21,1,4,1,0,1
+L275,Kinoteka,cinema,Automated screen,,5,,750,2562,400,4,4,,,,1,0,7,2,0,1
+L276,Dom pod Królami,palace,Automated screen,,1195,,1354,1115,111,0,0,,,,28,0,0,1,0,0
+L277,Kościół Res Sacra Miser,church,Automated screen,,7380,,1795,1295,400,0,0,,,,10,0,8,1,0,3
+L278,Centrum Pieniądza NBP,museum,Automated screen,,33,,1461,2243,400,0,0,,,,9,0,7,1,0,0
+L279,Galeria Foksal,gallery,Automated screen,,7028,,1976,2620,112,0,0,,,,38,0,0,1,0,0
+L280,Brama Mostowa,gate,Automated screen,,7050,,1901,523,141,0,0,,,,27,0,17,0,0,3
+L281,Hotel Sheraton,hotel,Automated screen,,60,,1808,3343,276,0,0,,,,9,0,0,0,0,0
+L282,Kościół Świętej Trójcy na Solcu,church,Automated screen,,2462,,2888,3326,203,0,0,,,,14,0,0,0,0,0
+L283,Pomnik Kobietom Powstania Warszawskiego,monument,Automated screen,,0,,1301,673,110,2,2,,,,25,0,1,0,0,0
+L284,Planetarium Niebo Kopernika,planetarium,Automated screen,,1584,,2629,1966,400,0,0,,,,17,15,10,1,0,3
+L285,Astoria,Quesma office,Automated screen,,286,,1286,2534,230,0,0,,,,3,0,0,4,0,3
+L286,Kolektyw3,"coworking, AI meetups",Automated screen,,513,,847,3603,400,0,0,,,,4,0,0,10,0,3
+L287,Domek Pod Palmą,Jazdów 10/2 · community house,Automated screen,,9964,,1859,4019,110,0,0,,,,47,0,0,0,0,0
+L288,Towarzystwo Polska-Finlandia,Jazdów 10/8 · Finnish culture,Automated screen,,9746,,1870,4056,110,0,0,,,,48,0,0,1,0,0
+L289,Państwomiasto,"Jazdów 3/12 · urban farm, workshops",Automated screen,,9188,,1755,4094,110,0,0,,,,53,0,1,0,0,0
+L290,Rotacyjny Dom Kultury,Jazdów 3/18 · a new project every season,Automated screen,,9635,,1723,4140,110,0,0,,,,67,0,0,0,0,1
+L291,Ambasada Muzyki Tradycyjnej,Jazdów 3/20 · folk music and dances,Automated screen,,9183,,1724,4103,110,0,0,,,,61,0,8,0,0,0
+L292,Chata Numinosum,"Jazdów 3/5 · folk dance, dance nights",Automated screen,,9123,,1793,4136,110,0,0,,,,58,0,1,2,0,0
+L293,Otwarta Pracownia,Jazdów 3/6 · architecture students' studio,Automated screen,,8481,,1787,4160,110,0,0,,,,55,0,0,2,0,0
+L294,Miejskie Pszczoły,Jazdów 3/8 · urban beekeeping,Automated screen,,9691,,1777,4063,110,0,0,,,,47,0,1,1,0,0
+L295,Solatorium,Jazdów 3/9 · community garden,Automated screen,,9747,,1765,4118,110,0,0,,,,56,0,1,0,0,0
+L296,Fundacja Bullerbyn,Jazdów 5A/1 · democratic school,Automated screen,,9988,,1751,3980,110,0,0,,,,49,0,0,0,0,0
+L297,Autonomiczna Przestrzeń Edukacyjna,Jazdów 5A/4 · alternative education,Automated screen,,10083,,1738,4033,110,0,0,,,,53,0,1,0,0,0
+L298,Ladom,"Jazdów 7/14 · alternative music, improv",Automated screen,,9792,,1792,3963,110,0,0,,,,44,0,0,0,0,0
+L299,Odjazdów,"Jazdów 8/1 · kids' nature workshops, boatbuilding",Automated screen,,9974,,1848,4093,110,0,0,,,,57,0,1,1,0,0
+L300,Domek Przygody,"Jazdów 8/2 · outdoor education, kids' science",Automated screen,,9181,,1846,4111,110,0,0,,,,61,0,1,2,0,0
+L301,Sołectwo,"Jazdów 10/5 · estate office, climate reading room",Automated screen,,9698,,1880,3996,110,0,0,,,,40,0,0,0,0,0
+L302,Zaczarowany Ogród,"Jazdów 3/17 · art, concerts, open-air cinema",Automated screen,,10092,,1727,4122,110,0,0,,,,66,0,0,0,0,1
+L303,Jazdów 10/6,Finnish house,Automated screen,,9694,,1892,4021,110,0,0,,,,45,0,0,0,0,0
+L304,Jazdów 3/4,fire-damaged ruins,Automated screen,,8613,,1783,4118,110,0,0,,,,56,0,1,1,0,0
+L305,Jazdów 5A/3,Finnish house,Automated screen,,10079,,1751,4024,110,0,0,,,,48,0,0,0,0,0
+L306,Jazdów 10/4,Finnish house,Automated screen,,9977,,1854,4047,110,0,0,,,,48,0,0,1,0,0
+L307,Jazdów 5A/7,Finnish house,Automated screen,,9125,,1724,3986,110,0,0,,,,49,0,2,0,1,0
+L308,Jazdów 3/11,Finnish house,Automated screen,,10184,,1756,4078,110,0,0,,,,49,0,1,0,0,0
+L309,Jazdów 3/19,Finnish house,Automated screen,,9518,,1727,4052,110,0,0,,,,54,0,8,0,0,0
+L310,Jazdów 7/30,Finnish house,Automated screen,,9997,,1757,3955,110,0,0,,,,51,0,0,0,0,0
+L311,Jazdów 10/1,Finnish house,Automated screen,,10006,,1861,4004,110,0,0,,,,43,0,0,0,0,0
+L312,Jazdów 7/29,Finnish house,Automated screen,,10013,,1744,3952,110,0,0,,,,53,0,1,0,0,0
+L313,Jazdów 5A/8,Finnish house,Automated screen,,9773,,1737,3977,110,0,0,,,,51,0,1,0,1,0
+B00004,Galeria Wileńska,retail,Automated screen,,4,132142886,3671,805,501,,,27566,0.3,0.5,0,0,0,0,0,0
+B00005,Pałac Kultury i Nauki,public,Automated screen,,5,1319250,732,2508,430,,,25829,0.4,1.0,0,0,0,0,0,0
+B00007,Złote Tarasy,retail,Automated screen,,7,30611687,444,2596,352,,,24893,0.3,0.6,0,0,0,1,0,1
+B00008,Teatr Wielki,public,Automated screen,,8,3860382,1526,1357,88,,,623,-0.0,0.0,0,0,0,3,0,0
+B00010,Teatr Wielki,public,Automated screen,,10,14107848,1474,1394,284,,,16502,0.1,0.5,0,0,0,0,0,0
+B00018,Warszawa Centralna,train_station,Automated screen,,18,367491792,444,2749,242,,,10493,1.1,1.1,0,0,8,1,0,17
+B00019,Torwar,sports_centre,Automated screen,,19,25844922,2711,4319,272,,,10181,0.2,0.5,3,0,0,0,0,0
+B00020,Biblioteka Uniwersytecka,public,Automated screen,,20,6414970,2372,1808,270,,,8711,0.1,0.6,6,0,10,0,1,2
+B00021,Centrum LIM,commercial,Automated screen,,21,25742823,468,2902,260,,,9587,0.0,0.3,0,0,0,2,0,2
+B00026,Ministerstwo Finansów,government,Automated screen,,26,14329051,1593,2104,404,,,6986,-0.3,0.4,7,0,4,0,0,0
+B00027,Centrum Nauki Kopernik,museum,Automated screen,,27,504034835,2580,1976,262,,,4197,0.4,0.8,29,0,13,0,2,0
+B00033,Narodowy Bank Polski,office,Automated screen,,33,6182253,1482,2300,234,,,5580,0.2,0.6,1,0,0,0,0,0
+B00035,Sejm RP,government,Automated screen,,35,18216809,1945,3667,147,,,734,-0.0,0.0,6,0,0,0,0,0
+B00036,Gmach Główny PW,university,Automated screen,,36,17862580,574,3762,208,,,5839,-0.7,0.9,9,0,0,0,0,0
+B00039,Zamek Królewski,palace,Automated screen,,39,64436,1916,1033,256,,,5122,0.4,0.7,1,0,0,0,0,0
+B00040,Sąd Okręgowy w Warszawie,office,Automated screen,,40,1871615,184,1259,228,,,4714,0.1,0.4,5,0,0,0,0,0
+B00042,Metropolitan,commercial,Automated screen,,42,75539,1542,1535,196,,,4963,-0.1,0.3,0,0,0,0,0,0
+B00043,Chałubińskiego 8,office,Automated screen,,43,19745206,401,3050,183,,,5061,0.5,0.6,5,0,0,6,0,0
+B00044,Sejm RP,government,Automated screen,,44,3224791,1935,3679,206,,,4767,0.2,0.5,6,0,0,0,0,0
+B00046,Sofitel Victoria,yes,Automated screen,,46,28894942,1516,1840,195,,,5018,0.1,0.3,2,0,0,1,0,0
+B00047,SwedeCenter,commercial,Automated screen, The camera is clamped near the map edge.,47,28108894,16,2784,94,,,1095,-0.1,0.4,2,0,0,0,0,0
+B00050,Instytut Techniki Cieplnej,university,Automated screen,,50,513696906,499,3870,178,,,4809,-0.2,0.6,10,0,0,1,0,0
+B00055,Ministerstwo Rozwoju i Technologii,government,Automated screen,,55,1503421,1603,3217,208,,,4226,0.4,0.6,6,0,4,3,0,0
+B00056,Focus,office,Automated screen,,56,239299375,354,3993,171,,,4694,0.1,0.3,5,0,0,0,0,0
+B00057,Varso II,office,Automated screen,,57,713430685,87,2701,156,,,4592,0.1,0.4,7,0,1,5,0,0
+B00060,Sheraton Grand Warsaw,hotel,Automated screen,,60,462254182,1812,3333,228,,,4429,0.1,0.5,10,0,0,1,0,0
+B00061,Senator,office,Automated screen,,61,3545975,1219,1097,194,,,4424,0.1,0.2,7,0,0,0,0,0
+B00068,Rondo 1,office,Automated screen,,68,30621990,382,2242,198,,,3967,0.1,0.3,5,0,1,5,0,5
+B00072,Pałac Prezydencki,palace,Automated screen,,72,855256739,1816,1563,224,,,3389,-0.2,1.1,3,0,0,0,0,0
+B00073,Pałac Mostowskich,public,Automated screen,,73,1371716,818,806,220,,,3380,-0.5,0.7,6,0,0,1,0,0
+B00074,Ministerstwo Funduszy i Polityki Regionalnej,government,Automated screen,,74,13743479,1517,3132,198,,,3358,-0.1,0.5,12,0,0,3,0,0
+B00075,Ministerstwo Obrony Narodowej,hospital,Automated screen,,75,943507681,257,3797,250,,,3440,0.0,0.6,5,0,0,0,0,0
+B00076,Elektrownia Powiśle,office,Automated screen,,76,753586996,2476,2076,190,,,3901,0.3,0.6,0,0,0,0,0,0
+B00086,Hala Koszyki,retail,Automated screen,,86,459521303,698,3620,184,,,3755,-0.2,0.5,3,0,0,2,0,0
+B00089,Muzeum Historii Żydów Polskich Polin,public,Automated screen,"Inspect adjacent structures, canopy and the roof profile before interpreting the height difference.",89,186141946,579,365,146,,,3845,3.3,3.3,8,0,0,1,0,0
+B00096,Hala Mirowska,retail,Automated screen,,96,25748462,451,1565,182,,,3720,0.0,0.5,3,0,1,1,0,6
+B00097,ITLIMS,university,Automated screen,,97,299232177,306,3607,268,,,3361,-0.2,0.5,12,0,0,2,0,0
+B00098,Novotel Warszawa Centrum,hotel,Automated screen,,98,25911058,1100,2921,138,,,3743,-0.1,0.2,4,0,0,2,0,6
+B00100,NBP Oddział Okręgowy w Warszawie,demolished,Automated screen,,100,28067207,1406,2304,232,,,3554,0.0,0.5,2,0,0,2,0,0
+B00104,Hala Gwardii,retail,Automated screen,,104,25748463,599,1580,180,,,3621,-0.1,0.5,13,0,1,1,0,0
+B00105,Muzeum Sztuki Nowoczesnej,yes,Automated screen,,105,944207076,980,2436,186,,,3600,0.2,0.2,7,1,2,1,0,0
+B00106,Gmach Chemii,university,Automated screen,,106,2387794,534,3632,184,,,3105,-0.3,0.5,23,0,10,4,0,1
+B00113,Centrum Bankowo-Finansowe,office,Automated screen,,113,63666,1761,2961,172,,,2888,0.4,0.6,1,1,0,1,0,1
+B00114,Gmach Technologii Chemicznej,university,Automated screen,,114,23558737,367,3478,186,,,3012,0.2,0.5,13,0,0,3,0,0
+B00115,Ministerstwo Spraw Zagranicznych,office,Automated screen, The camera is clamped near the map edge.,115,5765411,1254,4408,188,,,1696,-0.0,0.4,1,0,0,0,0,0
+B00117,Torwar II,sports_hall,Automated screen,,117,25844884,2604,4299,166,,,3425,-0.5,0.6,5,0,0,2,0,0
+B00118,Hotel Europejski,hotel,Automated screen,,118,11759263,1674,1645,160,,,3014,0.9,1.3,3,0,0,3,0,0
+B00128,International Business Center,office,Automated screen,,128,239184806,719,4139,183,,,3146,0.2,0.4,3,0,9,9,0,7
+B00129,Centrum Handlowe Arkada,retail,Automated screen,,129,34420058,2527,2868,270,,,3020,-0.0,0.2,10,0,0,1,0,0
+B00132,Ethos,office,Automated screen,,132,31400102,1751,3153,176,,,3098,0.2,0.4,7,0,0,1,0,1
+B00139,Varso I,office,Automated screen,,139,812908596,169,2684,171,,,2978,0.4,0.5,3,0,0,1,0,0
+B00140,Atrium Centrum,office,Automated screen,,140,242743539,296,1624,177,,,2945,-0.3,0.4,7,0,0,2,0,1
+B00141,Cedet,office,Automated screen,,141,238767037,1415,2796,140,,,2913,0.1,0.6,5,0,6,7,0,3
+B00143,Polska Grupa Energetyczna,office,Automated screen,,143,12314816,1585,2918,230,,,2312,-0.1,0.4,6,0,22,2,0,0
+B00145,Pałac Paca,palace,Automated screen,,145,5659047,1487,969,230,,,2212,-0.2,0.4,5,0,0,0,0,0
+B00146,Błękitny Wieżowiec,office,Automated screen,,146,238869552,973,1140,176,,,2869,0.0,0.4,2,0,1,4,0,0
+B00147,Mercure Warszawa Centrum,hotel,Automated screen,,147,30621662,398,2483,183,,,2651,-0.1,0.3,5,0,0,2,0,0
+B00149,Dom Chłopa,hotel,Automated screen,,149,2250406,1396,2460,147,,,2412,-0.2,0.4,2,0,0,0,0,0
+B00151,Wydział Elektroniki i Technik Informacyjnych,university,Automated screen,,151,23485444,625,3979,264,,,2216,-0.1,0.6,15,0,0,3,0,0
+B00156,Atelier Residence,apartments,Automated screen,,156,6947575,857,2050,165,,,2424,0.6,0.7,9,0,0,1,0,0
+B00158,Pałac Staszica,public,Automated screen,,158,11634086,1748,2179,156,,,2403,-1.0,1.1,2,0,1,2,0,5
+B00159,"Pasaż Handlowy ""Targowa 33A""",commercial,Automated screen,,159,15081291,3612,1381,158,,,2614,0.3,0.5,2,0,1,0,0,0
+B00162,Ministerstwo Edukacji Narodowej,office,Automated screen, The camera is clamped near the map edge.,162,3045382,1312,4372,186,,,2184,-0.1,0.1,6,0,0,0,0,0
+B00163,"DOSIR ""Prawy Brzeg""",sports_centre,Automated screen,,163,131641818,3339,1287,171,,,2667,0.1,0.3,6,0,0,2,0,0
+B00164,Skysawa,office,Automated screen,,164,961565576,416,2133,171,,,2497,0.4,0.6,4,0,22,2,0,3
+B00166,Hotel Bristol,hotel,Automated screen,,166,1831089,1788,1628,172,,,2414,-0.9,1.1,6,0,1,2,0,2
+B00171,Pałac Prymasowski,yes,Automated screen,,171,32820932,1651,1227,206,,,2171,0.2,0.5,15,0,2,0,0,0
+B00173,Mercure Warszawa Grand,yes,Automated screen,,173,1206364622,1404,3230,120,,,2561,0.4,0.6,8,0,0,2,0,0
+B00178,Urząd Miasta Stołecznego Warszawy,government,Automated screen,,178,29388083,832,1197,168,,,1890,-0.1,0.7,12,0,0,1,0,0
+B00179,Ministerstwo Aktywów Państwowych,government,Automated screen,,179,13743480,1410,3138,154,,,2114,-0.1,0.3,6,0,0,2,0,0
+B00182,Junior,retail,Automated screen,,182,25911176,1070,2451,176,,,2418,0.2,0.3,6,0,0,2,0,1
+B00184,Zamek Ujazdowski,castle,Automated screen,,184,28363553,1863,4362,142,,,2444,-2.0,2.0,27,0,0,2,0,2
+B00185,Arkady Kubickiego,yes,Automated screen,,185,35010594,1998,1001,320,,,1730,-0.9,0.9,8,0,25,0,0,0
+B00191,Pałac Błękitny,palace,Automated screen,,191,30060803,1055,1373,183,,,2108,-0.2,0.6,23,0,0,0,0,0
+B00196,Collegium Anatomicum,hospital,Automated screen,,196,961448762,273,3126,154,,,2210,0.1,0.4,12,0,0,3,0,1
+B00200,Żyletkowiec,office,Automated screen,,200,30241286,1100,3124,153,,,2035,-0.1,0.6,4,0,2,0,0,5
+B00201,Arsenał,public,Automated screen,,201,2916781,968,913,160,,,1824,0.0,0.5,5,0,5,1,0,2
+B00202,Ministerstwo Cyfryzacji,government,Automated screen,,202,28894937,1178,1867,297,,,2050,0.5,0.5,16,0,2,1,0,0
+B00204,Teatr Narodowy,theatre,Automated screen,,204,758727499,1376,1458,147,,,2425,0.6,0.9,5,0,0,3,0,0
+B00206,Urząd Ochrony Konkurencji i Konsumentów,office,Automated screen,,206,28892242,1298,2393,238,,,2089,0.4,0.7,3,0,0,6,0,0
+B00209,Teatr Polski,public,Automated screen,,209,61052514,1897,2121,150,,,2295,0.2,0.6,7,0,0,4,0,0
+B00211,Warsaw Towers,office,Automated screen,,211,239291184,474,2421,118,,,2333,0.3,0.5,2,0,0,3,0,0
+B00217,Varso Tower,office,Automated screen,,217,693894333,245,2674,141,,,2286,0.3,0.4,3,0,0,6,0,6
+B00221,Pałac Jabłonowskich,commercial,Automated screen,,221,6408563,1451,1225,146,,,2051,-0.0,0.5,8,0,0,0,0,0
+B00227,Kościół Wszystkich Świętych,church,Automated screen,,227,27569981,706,2098,153,,,2205,0.3,0.7,12,0,0,0,0,0
+B00229,Centrum Giełdowe,office,Automated screen,,229,1026719852,1796,3071,130,,,2171,0.4,0.6,13,0,0,1,0,0
+B00238,Hotel Polonia Palace,hotel,Automated screen,,238,28252464,920,2886,122,,,2162,-0.1,0.4,1,0,1,3,0,1
+B00240,Pałac Potockich,public,Automated screen,,240,28906706,1660,1563,159,,,1789,0.0,0.5,4,0,0,0,0,0
+B00245,Poczta Główna,office,Automated screen,,245,29090521,1158,2245,132,,,2138,0.4,0.6,4,0,2,3,0,0
+B00246,Kamienica Krasińskich,office,Automated screen,,246,2055160,1477,1911,129,,,1935,0.1,0.5,9,0,0,0,0,0
+B00250,Ilmet,office,Automated screen,,250,140367961,223,2269,176,,,2132,0.2,0.3,13,0,6,2,0,2
+B00254,Atrium Plaza,office,Automated screen,,254,242743542,297,1496,156,,,2083,0.5,0.6,6,0,2,4,0,2
+B00259,The Tides,office,Automated screen,,259,89173323,2961,3108,212,,,1979,0.1,0.7,4,15,0,1,0,0
+B00260,Q22,office,Automated screen,,260,389796182,374,1929,159,,,2067,0.1,0.6,13,0,5,4,0,6
+B00262,Solec Residence,apartments,Automated screen,,262,886788999,2882,3191,178,,,1963,-0.3,0.6,14,0,0,0,0,0
+B00267,Filharmonia Narodowa,civic,Automated screen,,267,29090530,1175,2350,118,,,2082,-0.1,0.5,3,0,0,5,0,0
+B00268,Deloitte House,office,Automated screen,,268,242689577,258,1988,136,,,2070,0.4,1.0,8,0,5,6,0,0
+B00269,Gmach Elektrotechniki,university,Automated screen,,269,23558762,350,3588,174,,,1870,0.1,0.3,16,0,8,1,0,4
+B00274,Dom Bez Kantów,apartments,Automated screen,,274,628930715,1696,1756,150,,,1843,0.3,0.8,2,0,14,2,0,7
+B00282,Klinika Dermatologiczna WUM,university,Automated screen, The camera is clamped near the map edge.,282,961448776,24,3226,112,,,683,-0.5,0.7,15,0,0,0,0,0
+B00284,Radisson Collection Hotel,hotel,Automated screen,,284,34627272,446,1822,150,,,1963,0.1,0.4,12,0,0,4,0,0
+B00286,Astoria,office,Automated screen,,286,306124863,1288,2534,182,,,1943,0.2,0.5,3,0,0,4,0,3
+B00290,Mazowiecki Urząd Wojewódzki,government,Automated screen,,290,19272501,878,1267,156,,,1719,0.5,0.5,7,0,3,0,0,0
+B00291,Gmach Fizyki,university,Automated screen,,291,23486005,426,3613,132,,,2042,0.6,0.7,36,0,30,3,0,15
+B00293,Auditorium Maximum,university,Automated screen,,293,23589313,1914,1826,135,,,1959,0.5,1.0,24,0,9,1,0,0
+B00296,"Osiedle ""Graniczna""",residential,Automated screen,,296,148757285,762,1808,130,,,1939,0.2,0.4,12,0,4,1,0,3
+B00297,Spektrum Tower,office,Automated screen,,297,239051055,419,2045,126,,,1939,0.2,0.6,10,0,2,3,0,1
+B00302,Centrum Marszałkowska,office,Automated screen,,302,579369105,1073,2271,138,,,1920,0.1,0.6,4,0,0,2,0,2
+B00307,Plac Konstytucji 5,apartments,Automated screen,,307,3222688,965,3701,196,,,1797,0.2,0.4,3,0,4,5,0,4
+B00308,Dom Poselski,hotel,Automated screen,,308,964367415,1918,3567,148,,,1773,0.1,0.5,9,0,0,0,0,0
+B00311,Pałac Młodziejowskiego,palace,Automated screen,,311,135779067,1638,978,174,,,1626,0.2,1.1,2,0,0,0,0,0
+B00312,Wydział Inżynierii Lądowej,university,Automated screen,,312,23485443,573,4107,240,,,1728,-1.0,1.3,14,0,18,0,0,0
+B00318,Zachęta,yes,Automated screen,,318,28894938,1373,1844,112,,,1918,-0.3,0.8,17,0,0,6,0,0
+B00329,Warszawskie Centrum Finansowe,office,Automated screen,,329,30621656,519,2227,136,,,1846,0.2,0.5,9,0,3,6,0,9
+B00334,Departament Wojskowej Służby Zdrowia,office,Automated screen,,334,28894945,1661,1818,204,,,1589,-0.3,0.4,11,0,0,1,0,1
+B00338,Saski Crescent,office,Automated screen,,338,29856746,886,1799,166,,,1791,0.3,0.5,14,0,0,1,0,0
+B00340,Bazylika Katedralna Świętego Michała Archanioła i Świętego Floriana Męczennika,church,Automated screen,,340,80428517,3085,989,136,,,1875,0.2,1.8,15,0,0,1,0,2
+B00355,Wydział Nauk Ekonomicznych UW,university,Automated screen,,355,34497643,1135,906,159,,,1686,-0.1,0.9,9,0,0,2,0,0
+B00359,Hortus,commercial,Automated screen,,359,188482008,2246,2220,152,,,1633,-0.0,0.4,8,0,3,1,0,2
+B00364,Nowogrodzka Square,office,Automated screen,,364,20255390,81,2897,172,,,1655,0.3,0.7,4,0,0,1,0,0
+B00367,Wolf Marszałkowska,office,Automated screen,,367,30241255,977,3035,118,,,1796,0.0,0.4,9,0,0,6,0,1
+B00368,Złota 44,apartments,Automated screen,,368,33068248,489,2480,116,,,1783,0.1,1.0,2,0,0,2,0,0
+B00392,Polskie Radio,office,Automated screen, The camera is clamped near the map edge.,392,25845184,2216,4379,186,,,1301,-0.1,0.4,14,0,0,1,0,0
+B00395,Klasztor Sióstr Wizytek,convent,Automated screen,,395,108001,1866,1762,128,,,1509,0.1,0.7,15,0,5,0,0,0
+B00399,Pałac Sapiehów,palace,Automated screen,,399,374167283,1634,141,234,,,1360,0.1,0.6,17,0,0,1,0,0
+B00400,Gmach Architektury,university,Automated screen,,400,97629224,824,3669,152,,,1606,0.2,0.6,12,0,0,5,0,3
+B00405,Zakład Ubezpieczeń Społecznych,office,Automated screen,,405,788289840,1605,1148,140,,,1662,0.1,0.4,11,0,1,0,0,0
+B00408,Szpitalny Oddział Ratunkowy,hospital,Automated screen,,408,80428482,2871,971,159,,,1577,0.0,0.5,30,0,0,1,0,0
+B00409,Kościół pw. Świętego Krzyża,church,Automated screen,,409,28092628,1693,2029,129,,,1661,-0.5,0.9,9,0,5,1,0,0
+B00414,Pałac Krasińskich,palace,Automated screen,,414,34614532,1262,625,153,,,1626,0.2,1.0,16,0,5,0,0,0
+B00419,Archikatedra pw. Świętego Jana Chrzciciela,cathedral,Automated screen,,419,404052334,1875,892,130,,,1644,2.6,4.4,5,0,0,0,0,3
+B00431,Gmach Inżynierii Środowiska,university,Automated screen,,431,23558733,421,3720,162,,,1494,0.5,0.6,22,0,2,4,0,0
+B00432,XVIII Liceum Ogólnokształcące im. Jana Zamoyskiego,school,Automated screen,,432,2983925,1892,2756,112,,,1429,0.2,0.3,3,0,0,3,0,0
+B00450,Pracownia Przewrotu Kopernikańskiego,educational_research,Automated screen,,450,1043093383,2617,2126,117,,,1634,-0.7,0.9,4,0,4,2,0,0
+B00451,Kościół pw. Świętego Augustyna,church,Automated screen,,451,91942135,106,758,135,,,1577,0.4,0.5,19,0,0,0,0,0
+B00452,Instytut Techniki Budowlanej,yes,Automated screen,,452,34676270,404,3947,246,,,1341,0.1,0.3,13,0,0,0,0,0
+B00460,Ibis Warszawa Stare Miasto,hotel,Automated screen, The camera is clamped near the map edge.,460,380602827,1126,4,123,,,188,0.6,1.1,6,0,0,0,0,0
+B00461,Gmach Giełdy i Banku Polskiego,government,Automated screen,,461,1039581996,882,1338,129,,,1554,0.3,0.9,11,0,0,0,0,0
+B00467,Budynek A,hospital,Automated screen,,467,28011483,2969,968,204,,,1436,0.0,0.2,19,0,1,1,0,1
+B00468,Gmach Urzędu Telekomunikacyjnego i Telegraficznego,office,Automated screen,,468,32131003,841,2995,126,,,1426,0.0,0.5,2,0,0,2,0,2
+B00473,Pałac Zamoyskich,university,Automated screen,,473,28513101,1700,2155,213,,,1403,0.0,0.4,7,0,6,1,0,4
+B00474,Pałac Branickich,palace,Automated screen,,474,135779066,1667,1051,159,,,1403,-0.5,1.0,2,0,3,1,0,0
+B00476,The Westin Warsaw,yes,Automated screen,,476,153579518,265,1911,122,,,1590,0.2,0.5,7,0,0,4,0,2
+B00477,Naczelny Sąd Administracyjny,yes,Automated screen,,477,263930393,1278,2478,198,,,1431,0.3,0.7,1,0,0,6,0,0
+B00486,Klasztor Ojców Dominikanów,monastery,Automated screen,,486,196756140,1754,494,138,,,1466,-0.0,1.1,29,0,0,0,0,0
+B00498,Kościół pw. Świętego Jacka,church,Automated screen,,498,30064563,1699,530,134,,,1518,-0.7,3.4,21,0,0,2,0,0
+B00500,Hotel Warszawa,hotel,Automated screen,,500,697649358,1290,2246,114,,,1548,0.3,0.5,8,0,1,2,0,0
+B00501,PKO BP,office,Automated screen,,501,30241254,982,2991,114,,,1509,0.1,0.5,8,0,1,3,0,3
+B00503,Słoniarnia,yes,Automated screen,,503,41461156,2865,179,117,,,1546,0.3,0.4,24,0,1,0,1,2
+B00507,Kamienica Zofii Kiersnowskiej,apartments,Automated screen,,507,12300865,1476,2766,148,,,1183,-0.1,0.4,11,0,6,8,0,0
+B00511,Ministerstwo Nauki i Szkolnictwa Wyższego,government,Automated screen,,511,1026418146,1504,3238,171,,,1290,-0.8,0.8,15,0,0,3,0,0
+B00513,IPC Business Centre,office,Automated screen,,513,242713561,863,3586,154,,,1381,0.3,0.4,4,0,0,6,0,2
+B00514,Ptaszarnia,yes,Automated screen,,514,38716131,2916,330,129,,,1357,0.2,0.5,38,2,0,0,0,0
+B00515,Hotel Saski,office,Automated screen,,515,14749021,932,1385,136,,,1300,-0.1,0.9,5,0,0,1,0,0
+B00517,Rezydencja Foksal,apartments,Automated screen,,517,14557466,1766,2549,114,,,1384,0.2,0.5,10,0,0,0,0,0
+B00525,Klasztor Sióstr Sakramentek,convent,Automated screen,,525,5672973,1758,368,142,,,1122,-0.2,1.0,19,0,0,0,0,1
+B00526,Ufficio Primo,office,Automated screen,,526,25911097,731,3119,94,,,1521,-0.0,0.4,30,0,7,4,0,1
+B00533,Kaskada,apartments,Automated screen,,533,30621661,367,2358,116,,,1465,0.4,0.5,9,0,5,5,0,0
+B00535,Atrium 2,office,Automated screen,,535,449271423,183,2068,116,,,1464,0.1,0.7,6,0,2,11,0,0
+B00537,Widok Towers,commercial,Automated screen,,537,774857072,1137,2782,111,,,1444,0.2,0.4,2,0,0,1,0,0
+B00540,Kamienica Petyskusa,yes,Automated screen,,540,30060805,1291,1318,186,,,1275,-0.8,1.0,4,0,0,5,0,0
+B00544,Pasaż Saski,apartments,Automated screen,,544,34627273,553,1791,106,,,1456,0.2,0.4,12,0,0,1,0,1
+B00547,Wydział Geografii i Studiów Regionalnych UW,university,Automated screen,,547,24881938,1778,1886,114,,,1235,0.1,0.4,9,0,47,3,0,6
+B00549,Villa Bogoria,apartments,Automated screen,,549,21493132,1037,922,120,,,1289,-0.0,0.4,3,0,0,0,0,0
+B00552,Kościół pw. Świętej Anny,church,Automated screen,,552,25865144,1823,1189,130,,,1278,0.4,0.6,9,0,9,1,0,2
+B00559,Restaura Górskiego,apartments,Automated screen,,559,154718759,1466,2484,106,,,1231,-0.0,0.3,6,0,0,2,0,0
+B00563,Poczta Polska,commercial,Automated screen,,563,128668291,3424,846,134,,,1374,-0.1,0.4,1,0,0,2,0,0
+B00571,Urząd Dzielnicy Śródmieście,public,Automated screen,,571,28823435,903,3027,105,,,1381,0.3,0.5,8,0,2,4,0,3
+B00574,Wise Point,office,Automated screen,,574,242689576,253,2064,134,,,1291,-0.3,0.5,4,0,13,4,0,2
+B00575,Gmach Rektorska 4,university,Automated screen,,575,459826985,458,4030,141,,,1365,0.8,1.4,15,0,1,2,0,2
+B00579,Kościół Świętego Antoniego Padewskiego,church,Automated screen,,579,14175178,1181,1361,146,,,1064,0.3,0.5,17,0,4,0,0,4
+B00584,Mazowieckie Samorządowe Centrum Doskonalenia Nauczycieli,office,Automated screen,,584,169510334,1467,562,120,,,1217,0.3,0.5,21,0,0,4,0,0
+B00585,Gmach Matematyki i Nauk Informacyjnych,university,Automated screen,,585,167194464,433,3535,130,,,1322,0.6,0.8,21,0,14,4,0,7
+B00590,SZPZLO Warszawa Praga-Północ,public,Automated screen, The camera is clamped near the map edge.,590,38115314,3403,11,122,,,203,0.4,0.5,11,0,5,2,0,2
+B00607,Motel One Warsaw-Chopin,hotel,Automated screen,,607,271646258,2002,2359,130,,,1287,0.0,0.5,5,0,1,1,0,0
+B00613,Kościół Najświętszego Zbawiciela,church,Automated screen,,613,30241250,1022,4098,108,,,1339,-0.7,1.2,3,0,5,4,0,4
+B00621,Stołówka Centralna,university,Automated screen,,621,23485445,475,3928,135,,,1295,0.2,0.5,10,0,0,1,0,1
+B00627,Park Avenue,office,Automated screen,,627,696919321,455,3131,146,,,1112,-0.0,0.8,10,0,0,3,0,0
+B00630,Piano House,apartments,Automated screen,,630,258630579,2169,2230,132,,,1124,0.2,0.5,14,0,16,1,0,3
+B00638,Life Building,office,Automated screen,,638,32125677,285,1715,106,,,1288,0.3,0.5,13,0,1,4,0,2
+B00644,Saski Park,office,Automated screen,,644,163272532,940,1798,146,,,1203,-0.0,0.2,9,0,2,3,0,3
+B00651,Pałac Kazimierzowski,university,Automated screen,,651,24881927,1991,1907,132,,,1177,0.1,0.5,33,0,1,1,0,0
+B00660,Pasaż Muranów,retail,Automated screen,,660,94804723,237,866,165,,,1101,-0.0,0.1,6,0,0,2,0,5
+B00662,Katedra i Zakład Medycyny Sądowej,university,Automated screen,,662,12919585,196,3188,102,,,1000,-0.0,0.5,8,0,0,0,0,0
+B00666,Mokotowska Square,office,Automated screen,,666,28895071,1372,3617,135,,,1163,0.3,0.7,5,0,0,2,0,0
+B00677,Pałac Teppera-Dückerta,palace,Automated screen,,677,35008146,1203,861,142,,,1038,-0.5,0.9,15,0,0,0,0,0
+B00684,Nordic Park,office,Automated screen,,684,328271383,2460,2809,138,,,1097,0.0,0.4,9,0,1,0,0,0
+B00685,Hotel Metropol,yes,Automated screen,,685,28759009,953,2910,164,,,1128,0.0,0.5,2,0,1,2,0,6
+B00690,Pałac Arcybiskupi d. Pałac Borchów,palace,Automated screen,,690,32791080,1459,919,156,,,852,-0.3,0.7,9,0,0,0,0,0
+B00697,Centrum Praha,public,Automated screen,,697,1736857,3401,1109,112,,,1081,0.4,0.4,7,0,0,6,0,5
+B00698,Stratos Office Center,office,Automated screen,,698,30258364,1149,3336,128,,,1117,0.1,0.4,13,0,0,2,0,0
+B00705,Igrek,apartments,Automated screen,,705,165488678,530,2114,136,,,1085,0.0,0.5,12,0,4,0,0,4
+B00715,PGE Energetyka Kolejowa,office,Automated screen,,715,118255665,516,3298,116,,,1064,-0.0,0.7,12,0,0,0,0,1
+B00718,Archiwum Główne Akt Dawnych,public,Automated screen,,718,135770019,1592,660,134,,,1036,0.3,0.6,9,0,0,3,0,0
+B00719,Grzybowska Park,commercial,Automated screen,,719,320248206,580,1858,126,,,1119,0.3,0.5,31,0,13,2,0,6
+B00727,Wojewódzki Sąd Administracyjny,public,Automated screen,,727,28892244,1275,2497,164,,,1045,0.0,0.9,2,0,0,6,0,1
+B00734,Kościół pw. Świętych Apostołów Piotra i Pawła,church,Automated screen,,734,25911246,633,3089,120,,,1139,0.4,0.6,42,0,0,1,0,0
+B00739,Konwent Zakonu Bonifratrów,monastery,Automated screen,,739,169510332,1411,173,132,,,977,-0.1,0.8,23,0,0,1,0,0
+B00741,Ministerstwo Sprawiedliwości,government,Automated screen,,741,30861527,1470,4085,150,,,1008,0.3,0.8,18,0,1,2,0,0
+B00749,Sąd Rejonowy dla Warszawy-Mokotowa,yes,Automated screen,,749,29735399,1394,1006,141,,,1091,0.1,0.5,21,0,0,1,0,0
+B00766,Nowa Kreślarnia,university,Automated screen,,766,23558744,510,3533,146,,,1095,0.4,0.6,25,0,10,5,0,6
+B00794,Centrum Jasna,office,Automated screen,,794,337627920,1216,2260,141,,,1019,-0.3,0.5,6,0,0,6,0,0
+B00796,Budynek Starej Kotłowni,university,Automated screen,,796,23558735,480,3732,130,,,1080,0.2,0.5,17,0,3,1,0,1
+B00798,Instytut Kultury Polskiej UW,university,Automated screen,,798,12160344,1788,1953,116,,,718,0.1,0.6,8,0,13,3,0,2
+B00800,Centralna Biblioteka Statystyczna,government,Automated screen,,800,31851044,199,4178,114,,,1115,0.1,0.5,28,0,0,0,0,0
+B00803,Biuro Rzecznika Praw Obywatelskich,public,Automated screen,,803,35008161,1296,851,130,,,961,0.0,0.7,18,0,0,0,0,0
+B00823,Nobu Hotel Warsaw,hotel,Automated screen,,823,118255654,522,3460,156,,,967,0.4,0.5,13,0,1,5,0,4
+B00825,Służba Wywiadu Wojskowego,office,Automated screen,,825,961454882,251,3527,192,,,905,-0.3,0.3,7,0,0,0,0,1
+B00830,Rotunda na Dynasach,apartments,Automated screen,,830,80030649,2058,2097,96,,,1104,0.2,0.6,26,1,0,0,0,0
+B00834,Pałac Przeździeckich,hotel,Automated screen,,834,2256890,1669,226,99,,,902,0.5,0.9,18,0,0,1,0,0
+B00835,Pałac Blanka,yes,Automated screen,,835,84866914,1507,1223,122,,,823,0.1,0.6,9,0,0,1,0,0
+B00845,Central Point,office,Automated screen,,845,924778878,973,2156,88,,,1068,0.2,1.3,13,0,2,1,0,1
+B00860,Pałac Biskupów Krakowskich,palace,Automated screen,,860,35009910,1655,1133,138,,,1016,0.1,0.5,3,0,4,1,0,0
+B00861,Nautilus,office,Automated screen,,861,30241350,1416,3019,129,,,936,0.2,0.3,0,0,0,2,0,1
+B00881,Dom Bankowy Landaua,commercial,Automated screen,,881,860252013,1018,1251,108,,,1009,-0.3,0.4,11,0,0,3,0,0
+B00884,Kościół Wniebowzięcia Najświętszej Maryi Panny i świętego Józefa Oblubieńca,church,Automated screen,,884,30908038,1800,1508,112,,,1015,-0.9,1.1,5,0,0,0,0,0
+B00886,Na Okrzei,residential,Automated screen,,886,16051685,3236,1154,116,,,808,0.2,0.4,13,0,0,4,0,3
+B00950,Nowa Dziekanka,dormitory,Automated screen,,950,101331232,1805,1398,117,,,840,-0.1,0.8,12,1,0,2,0,1
+B00956,Stary BUW,university,Automated screen,,956,24881931,1930,1911,106,,,973,-0.1,1.1,12,0,26,0,0,0
+B00975,Barceló,hotel,Automated screen,,975,1128286559,2540,2181,128,,,922,0.3,0.3,1,0,0,1,0,0
+B00978,Biuro Bezpieczeństwa Narodowego,government,Automated screen,,978,32820414,2005,1565,112,,,942,-0.5,0.6,34,0,0,0,0,0
+B00980,Urzą Marszałkowski Województwa Mazowieckiego,office,Automated screen,,980,196778074,3214,166,156,,,871,0.3,0.3,14,0,0,1,0,0
+B00985,Pałac Czapskich,yes,Automated screen,,985,24881924,1608,1916,110,,,887,0.3,0.7,25,0,0,2,0,0
+B00988,Dom Technika,office,Automated screen,,988,28619385,1494,2163,94,,,857,0.1,0.4,6,0,0,2,0,0
+B00991,Pałac Pod Blachą,palace,Automated screen,,991,1567703393,1964,1119,140,,,629,-0.6,1.4,2,0,1,0,0,0
+B01006,Pałacyk Rembielińskiego,yes,Automated screen,,1006,29092781,1652,3725,110,,,798,-0.1,0.5,33,0,9,0,0,4
+B01026,Pałac Lubomirskich,palace,Automated screen,,1026,34627281,732,1595,130,,,891,0.1,0.5,30,0,2,0,0,0
+B01031,Rainbow Center,government,Automated screen,,1031,130067805,3330,1127,102,,,947,0.3,0.7,8,0,3,5,0,8
+B01038,Kamienica Jakuba Lindelfelda,yes,Automated screen,,1038,2070907,1687,3526,116,,,705,0.2,0.5,3,0,0,3,0,1
+B01039,Indigo,commercial,Automated screen,,1039,28126423,1753,2760,90,,,901,0.3,0.8,8,0,8,1,0,0
+B01041,Kościół Świętej Trójcy,church,Automated screen,,1041,30064566,1347,1918,99,,,922,0.3,0.4,12,0,2,2,0,1
+B01042,Wydział Filozofii UW,university,Automated screen,,1042,871928412,1703,1982,116,,,838,0.0,0.7,9,0,4,4,0,0
+B01044,Małpy człekokształtne,yes,Automated screen,,1044,41461151,3019,261,99,,,893,0.2,0.2,32,12,1,1,0,0
+B01046,Dom studencki nr 4,dormitory,Automated screen,,1046,95039063,753,304,159,,,822,0.1,0.2,38,0,0,1,0,0
+B01047,Kościół Wizytek,church,Automated screen,,1047,320592658,1822,1784,110,,,889,0.4,0.7,15,0,7,1,0,1
+B01050,Narodowy Instytut Kultury i Dziedzictwa Wsi,public,Automated screen,,1050,43281056,1808,1223,110,,,805,0.5,0.8,11,0,8,1,0,2
+B01068,Urząd m.st. Warszawy,apartments,Automated screen,,1068,221747819,1304,1997,112,,,771,-0.1,0.9,13,0,0,0,0,1
+B01082,Warszawskie Centrum Innowacji Edukacyjno-Społecznych i Szkoleń,yes,Automated screen,,1082,196700840,1800,455,158,,,776,0.4,1.5,26,0,0,0,0,0
+B01088,DS Riviera,dormitory,Automated screen,,1088,23485610,810,4364,118,,,864,0.1,0.4,13,0,5,2,0,2
+B01098,Centralne Biuro Antykorupcyjne,government,Automated screen, The camera is clamped near the map edge.,1098,30871833,1434,4391,135,,,839,-0.2,0.7,25,0,2,0,0,0
+B01104,Kościół Zielonoświątkowy,church,Automated screen,,1104,140367327,80,2353,100,,,899,-0.3,0.3,16,0,0,0,0,0
+B01127,Przychodnia przyszpitalna,hospital,Automated screen,,1127,128813321,2977,1067,108,,,737,-0.4,0.8,17,0,3,0,0,0
+B01131,Saski Point,office,Automated screen,,1131,25748468,930,1738,132,,,859,-0.0,0.4,8,0,0,0,0,0
+B01138,Centrum Systemów Telekomunikacyjnych,office,Automated screen,,1138,239250320,767,3028,86,,,882,-0.1,0.8,7,0,0,3,0,0
+B01143,Wydział Archeologii UW,university,Automated screen,,1143,24881933,1929,2011,114,,,844,-0.5,0.8,20,0,19,3,0,0
+B01145,Pawilon Tańca,yes,Automated screen,,1145,505193644,2517,1802,118,,,870,0.4,0.4,16,3,0,5,0,0
+B01146,Apartamenty Pereca,apartments,Automated screen,,1146,449273746,74,2055,100,,,849,0.2,0.3,22,0,16,3,0,5
+B01161,Kościół pw. Świętego Marcina,church,Automated screen,,1161,128808348,1763,926,112,,,849,0.2,1.9,8,0,3,0,0,2
+B01166,Stoen Operator,office,Automated screen,,1166,28823151,910,3562,93,,,856,0.3,0.5,8,0,0,2,0,0
+B01181,Nowy Świat 2.0,office,Automated screen,,1181,1525889867,1750,3023,152,,,751,-0.1,0.5,0,0,1,0,0,1
+B01182,Senat RP,government,Automated screen,,1182,964367437,2040,3712,98,,,852,-0.2,0.5,25,0,0,0,0,0
+B01194,Ibis Styles,hotel,Automated screen,,1194,700054745,2821,3904,116,,,767,-0.2,0.2,15,0,0,2,0,0
+B01195,Dom Pod Królami,palace,Automated screen,,1195,6832681,1363,1111,114,,,563,-0.3,0.5,31,0,0,1,0,0
+B01196,Bazar Polna,retail,Automated screen,,1196,27551450,726,4080,112,,,839,-0.4,0.4,8,0,2,6,0,1
+B01207,"Dom Katolicki ""Roma""",commercial,Automated screen,,1207,118254319,680,2983,122,,,799,0.3,0.5,4,0,0,5,0,0
+B01215,Manufaktura Praska,apartments,Automated screen,,1215,514836582,3193,1222,114,,,779,0.1,0.5,7,0,5,0,0,7
+B01224,Kancelaria WUM,outbuilding,Automated screen,,1224,961448731,182,3132,96,,,780,-0.0,0.4,8,0,0,0,0,0
+B01239,Zaułek Piękna,office,Automated screen,,1239,242697478,1357,3658,93,,,836,0.0,0.8,4,0,0,5,0,0
+B01243,Ambasada Włoch,apartments,Automated screen,,1243,3262190,1215,2026,88,,,659,-0.1,0.5,17,0,6,0,0,0
+B01248,Kościół pw. Stygmatów św. Franciszka,church,Automated screen,,1248,136396023,1583,232,105,,,803,0.1,0.7,15,0,0,0,0,1
+B01269,Urząd Miasta Stołecznego Warszawy,government,Automated screen,,1269,35008883,1355,1405,111,,,740,-0.5,0.9,6,0,1,5,0,0
+B01287,Referat Paszportów nr 1,apartments,Automated screen,,1287,30861533,1302,3550,152,,,676,0.1,0.2,14,0,0,4,0,0
+B01292,Port II,apartments,Automated screen,,1292,888734064,3021,1315,142,,,625,0.5,0.8,5,0,6,6,0,5
+B01293,Klasztor Ojców Kapucynów,monastery,Automated screen,,1293,35009443,1513,1019,114,,,671,0.0,0.5,5,0,0,0,0,0
+B01297,Kościół Matki Bożej Jerozolimskiej,church,Automated screen,,1297,329596905,2451,4280,98,,,768,0.4,0.7,14,0,0,0,0,0
+B01307,Dom Polonii,office,Automated screen,,1307,43281055,1800,1270,94,,,783,-0.0,0.6,13,0,11,1,0,3
+B01326,Klasztor Ojców Franciszkanów Konwentualnych,monastery,Automated screen,,1326,136396029,1588,200,98,,,640,0.0,0.8,14,0,0,0,0,0
+B01333,Muzeum Niepodległości,public,Automated screen,,1333,29735394,1142,1040,100,,,746,0.1,0.6,18,0,16,1,0,1
+B01346,PURO Warszawa Stare Miasto,hotel,Automated screen,,1346,1342070297,1295,1355,102,,,771,0.0,0.1,7,0,1,6,0,0
+B01357,Parafia Świętej Teresy od Dzieciątka Jezus,church,Automated screen,,1357,152094253,2519,2273,96,,,744,0.1,0.5,5,0,0,2,0,0
+B01359,Narodowe Centrum Sportu,office,Automated screen,"Inspect adjacent structures, canopy and the roof profile before interpreting the height difference.",1359,164123919,3534,2370,132,,,694,27.0,27.0,9,0,0,1,0,0
+B01361,Kościół parafialny pw. Nawiedzenia Najświętszej Maryi Panny,church,Automated screen,,1361,136396035,1788,217,94,,,742,0.2,0.6,22,0,4,0,1,0
+B01364,Warsaw Corporate Centre,office,Automated screen,,1364,32132422,595,2932,85,,,769,0.4,0.5,7,0,0,3,0,1
+B01370,Wydział Nauk Politycznych i Studiów Międzynarodowych,university,Automated screen,,1370,24881936,1834,1853,130,,,684,-0.0,0.8,15,0,31,5,0,4
+B01372,Pałac Sierakowskiego,palace,Automated screen, The camera is clamped near the map edge.,1372,85686019,1548,28,120,,,578,-0.1,0.6,20,0,0,0,1,0
+B01393,Główna Biblioteka Lekarska im. Stanisława Konopki,public,Automated screen,,1393,93817276,1693,4320,146,,,622,-0.0,0.4,49,0,0,0,0,0
+B01396,Wydział Historii UW,university,Automated screen,,1396,23555922,1842,1985,134,,,668,-0.4,0.7,19,0,35,2,0,2
+B01416,Pałac Tyszkiewiczów-Potockich,university,Automated screen,,1416,24881939,1762,1835,120,,,650,-0.2,0.7,4,0,26,3,0,7
+B01424,Dom Towarowy Braci Jabłkowskich,retail,Automated screen,,1424,28823842,1348,2689,105,,,732,0.4,0.6,6,0,23,2,0,1
+B01428,Instytut Ekonomiki Rolnictwa i Gospodarki Żywnościowej,office,Automated screen,,1428,28619383,1154,2175,132,,,657,-0.3,0.3,7,0,2,3,0,0
+B01430,Dom Zakonny Sióstr Franciszkanek Służebnic Krzyża,monastery,Automated screen,,1430,128808346,1776,947,105,,,658,-0.8,1.2,5,0,2,0,0,2
+B01437,Hotel Mazowiecki,hotel,Automated screen,,1437,50228686,1429,2082,85,,,736,0.2,0.5,4,0,0,1,0,0
+B01440,Kamienica Brenkina,residential,Automated screen,,1440,32792757,729,1911,134,,,670,-0.5,0.6,13,0,13,0,0,2
+B01449,Hala Sportowa SP210,school,Automated screen,,1449,1092375469,382,616,93,,,688,0.0,0.1,21,0,0,1,0,0
+B01450,Instytut Matematyczny PAN,office,Automated screen,,1450,97629156,918,3774,106,,,715,-0.0,0.1,8,0,0,4,0,0
+B01455,Kościół pw. Świętego Ducha,church,Automated screen,,1455,135770017,1648,612,99,,,752,0.2,0.5,5,0,0,4,0,1
+B01459,Kościół Ewangelicko-Reformowany,church,Automated screen,,1459,128808347,708,1044,108,,,687,0.2,0.5,17,0,0,1,0,0
+B01461,Kamienica Wolanowskiego,apartments,Automated screen,,1461,98345907,803,1975,104,,,569,-0.1,0.5,10,0,17,2,0,0
+B01466,Pałacyk Wielopolskich,office,Automated screen,,1466,30861525,1499,3966,123,,,584,-0.3,0.6,14,0,0,0,0,1
+B01476,Kamienica pod Gryfami,apartments,Automated screen,,1476,30620658,1630,3068,106,,,671,0.1,0.2,9,0,0,1,0,0
+B01479,Kamienica Mikołaja Szelechowa,apartments,Automated screen,,1479,74396,214,2869,86,,,547,-0.2,0.6,3,0,6,3,0,5
+B01495,Mazowiecki Instytut Kultury,public,Automated screen,,1495,147009453,570,1388,106,,,660,0.1,0.4,17,0,0,1,0,0
+B01498,Katedra polowa Wojska Polskiego Najświętszej Maryi Panny Królowej Polski,church,Automated screen,,1498,135770016,1448,740,98,,,691,0.4,0.7,8,0,0,1,0,1
+B01499,Wydział Pedagogiczny UW,university,Automated screen,,1499,30241246,1170,3939,123,,,665,0.2,0.3,24,0,6,1,0,0
+B01504,Szkoła Podstawowa nr 210 im. Bohaterów Pawiaka,school,Automated screen,,1504,94014539,423,605,116,,,650,0.4,0.4,26,0,0,1,0,0
+B01507,Związek Nauczycielstwa Polskiego,office,Automated screen,,1507,152125849,2605,2460,106,,,572,-0.0,0.2,6,0,0,2,0,0
+B01517,Rotunda PKO,commercial,Automated screen,,1517,743253236,1096,2789,85,,,738,0.4,0.7,1,0,0,4,0,2
+B01533,Scena Relax,cinema,Automated screen,,1533,463022488,1112,2478,87,,,688,-0.4,0.5,5,0,0,3,0,2
+B01535,Wydział Prawa i Administracji UW,university,Automated screen,,1535,24881929,1918,1872,132,,,611,-0.4,0.5,12,0,25,1,0,0
+B01560,Kościół pw. Matki Bożej Loretańskiej,church,Automated screen,,1560,39498914,3071,402,90,,,657,0.1,0.6,36,0,0,1,0,2
+B01562,Gmach Szkoły Biznesu,university,Automated screen, The camera is clamped near the map edge.,1562,961454883,55,3306,116,,,622,0.1,0.5,13,0,0,0,0,0
+B01564,"Wydział Dziennikarstwa, Informacji i Bibliologii",university,Automated screen,,1564,35009316,2205,1351,130,,,586,0.1,0.4,19,0,4,1,0,2
+B01568,Rezydencja Symfonia,apartments,Automated screen,,1568,130066112,3181,1182,99,,,614,0.3,0.4,10,0,0,2,0,1
+B01569,Desa Unicum,commercial,Automated screen,,1569,30859466,1731,3818,114,,,630,-0.2,0.8,36,0,15,2,0,0
+B01576,Kamienica Karskich,office,Automated screen,,1576,101302504,1731,3424,87,,,675,0.2,0.6,4,0,0,1,0,0
+B01580,Kamienica Wedla,yes,Automated screen,,1580,28095157,1374,2548,93,,,574,-0.0,0.3,3,0,0,4,0,0
+B01584,Planetarium Niebo Kopernika,museum,Automated screen,,1584,869531541,2628,1979,86,,,682,0.2,0.8,20,11,16,1,0,4
+B01586,Kamienica Mikulskiego przy Nowym Świecie 53,apartments,Automated screen,,1586,28513096,1661,2362,112,,,589,-0.0,0.7,10,0,6,2,0,0
+B01596,Liberty Corner,office,Automated screen,,1596,30620654,1597,2994,98,,,626,-0.2,0.5,11,0,27,4,0,0
+B01609,Bursa Salezjańska dla Młodzieży Męskiej imienia Księdza Siemca,dormitory,Automated screen,,1609,5627369,2174,1802,88,,,513,0.0,0.3,32,0,8,0,0,0
+B01611,Komuna Warszawa,school,Automated screen,,1611,118252397,504,2998,94,,,566,-0.4,0.4,22,0,0,2,0,0
+B01612,Collegium Nobilium,yes,Automated screen,,1612,135770046,1447,790,102,,,679,0.3,0.4,4,0,0,3,0,0
+B01635,Stary Budynek Komisji Sejmowych,government,Automated screen,,1635,964367427,1978,3607,117,,,616,0.1,0.7,8,0,0,0,0,0
+B01639,Instytut Teatralny im. Z. Raszewskiego,yes,Automated screen,,1639,76273567,1674,4364,102,,,567,0.2,0.4,52,0,0,0,0,0
+B01648,Kamienica Gaszyńskiego,apartments,Automated screen,,1648,135770034,1460,667,114,,,620,-0.1,0.9,22,0,5,1,0,1
+B01660,Polski Związek Niewidomych,yes,Automated screen, The camera is clamped near the map edge.,1660,312859431,1286,57,126,,,577,-0.2,0.7,7,0,0,1,0,0
+B01662,Moderna Powiśle,apartments,Automated screen,,1662,152094243,2472,2256,87,,,603,-0.1,0.2,3,0,0,1,0,0
+B01665,Budynek Komisji Sejmowych,government,Automated screen,,1665,460829884,1832,3762,117,,,583,-0.2,0.3,24,0,0,1,0,0
+B01669,Kamienica Maksymiliana Harczyka,apartments,Automated screen,,1669,29090525,1232,2364,85,,,568,0.2,0.4,2,0,0,5,0,0
+B01675,Ibis Budget Warszawa Centrum,hotel,Automated screen,,1675,142194730,2850,3881,132,,,578,0.7,0.7,12,0,0,2,0,0
+B01685,Dom pod Orłami,yes,Automated screen,,1685,709565799,1182,2446,106,,,533,0.5,0.6,5,0,0,4,0,0
+B01686,Kamienica Lipińskiego,apartments,Automated screen,,1686,28010954,591,2875,85,,,629,0.0,1.1,4,0,0,1,0,1
+B01703,Laboratorium,yes,Automated screen, The camera is clamped near the map edge.,1703,118132611,1838,4415,87,,,421,0.1,0.6,25,0,0,2,0,0
+B01710,Szary Dom,religious,Automated screen,,1710,1213734166,2260,1789,98,,,541,0.2,0.8,22,0,6,0,0,3
+B01719,Plebania,presbytery,Automated screen,,1719,80428462,3157,1010,106,,,589,0.2,0.8,16,0,0,1,0,0
+B01723,Wydział Kultur Azji i Afryki,university,Automated screen,,1723,24881932,1923,1951,132,,,537,-0.5,0.6,24,0,56,1,0,2
+B01745,Kamienica Bürgera,apartments,Automated screen,,1745,28095145,1632,2588,110,,,478,-0.4,1.1,7,0,0,0,0,0
+B01759,Dziekanka,office,Automated screen,,1759,2001847,1814,1440,96,,,415,0.3,0.9,13,1,0,1,0,0
+B01762,Carpathia Office House,office,Automated screen,,1762,512249517,2186,2289,106,,,558,-0.7,0.9,18,0,3,3,0,2
+B01765,Kościół parafialny pw. Narodzenia Najświętszej Maryi Panny,church,Automated screen,,1765,29388101,459,1096,85,,,617,0.2,0.6,21,0,0,2,0,0
+B01769,Pałac Mniszchów,yes,Automated screen,,1769,29388104,1044,1202,94,,,603,0.1,0.6,13,0,0,2,0,0
+B01772,Sanktuarium Matki Bożej Łaskawej,church,Automated screen,"Inspect adjacent structures, canopy and the roof profile before interpreting the height difference.",1772,196756143,1846,870,99,,,603,4.3,7.0,3,0,0,0,0,3
+B01773,Stacja Dializ,hospital,Automated screen,,1773,128813308,3024,1056,108,,,537,0.1,0.7,19,0,3,0,0,2
+B01776,Central Tower,commercial,Automated screen,,1776,30818215,277,2902,86,,,579,-0.2,0.5,2,0,0,3,0,4
+B01782,Kamienica Grodzickiego,yes,Automated screen,,1782,858337229,1716,1875,111,,,560,0.1,0.5,17,0,18,2,0,0
+B01790,Specjalistyczna Przychodnia Lekarska dla Pracowników Wojska,yes,Automated screen,,1790,217946388,311,3761,106,,,556,-0.1,0.5,12,0,0,1,0,0
+B01795,Kamienica Ławrynowicza,yes,Automated screen,,1795,2070903,1696,3447,96,,,432,0.6,0.8,1,0,0,3,0,4
+B01808,Kamienica Pod Gigantami,yes,Automated screen,,1808,101302502,1698,3418,90,,,485,0.3,0.8,2,0,0,2,0,1
+B01810,Główny Inspektorat Sanitarny,office,Automated screen,,1810,38115317,3437,957,123,,,476,-0.1,0.6,2,0,0,3,0,0
+B01827,Metro Centrum,transportation,Automated screen,,1827,159298023,983,2744,94,,,450,0.1,0.4,2,0,0,1,0,12
+B01845,Hit,hotel,Automated screen,,1845,1736842,3440,1038,88,,,494,0.3,0.4,7,0,0,2,0,0
+B01849,Kancelaria Senatu,government,Automated screen,,1849,964367375,1849,3531,92,,,565,0.1,0.6,7,0,0,1,0,1
+B01858,Kamienica Lejba Osnosa,apartments,Automated screen,,1858,767665350,224,2133,92,,,498,-0.3,0.6,0,0,7,4,0,6
+B01868,Narodowy Bank Polski,apartments,Automated screen,,1868,30302855,1235,2411,85,,,560,-0.2,0.4,2,0,0,5,0,0
+B01869,Budynek Pod Kominem,university,Automated screen,,1869,169775582,503,3750,108,,,536,0.3,0.4,14,0,0,0,0,1
+B01893,Kościół Przemienienia Pańskiego,church,Automated screen,,1893,35008873,1546,1009,88,,,587,0.1,0.5,6,0,0,0,0,2
+B01908,Stołeczne Centrum Edukacji Kulturalnej,yes,Automated screen,,1908,196756174,1907,823,100,,,474,0.1,0.8,7,0,4,0,0,4
+B01939,Brain Embassy,office,Automated screen,,1939,50228693,1502,2101,93,,,509,-0.2,0.4,5,0,0,1,0,0
+B01947,Hampton by Hilton Warsaw City Centre,hotel,Automated screen,,1947,118254296,384,3139,99,,,542,0.6,0.8,3,0,0,6,0,3
+B01951,Kamienica Trachtenberga,apartments,Automated screen,,1951,147009436,393,1235,99,,,437,-0.1,0.3,14,0,6,0,0,3
+B01972,Kościół św. Brata Alberta i św. Andrzeja Apostoła,church,Automated screen,,1972,84866908,1351,1257,100,,,538,0.1,0.2,5,0,1,0,0,0
+B01975,Biblioteka Publiczna m.st. Warszawy,public,Automated screen,,1975,156960829,1194,3779,87,,,533,0.1,0.6,4,0,0,4,0,0
+B01976,Polna Corner,office,Automated screen,,1976,583718900,814,4085,108,,,498,0.0,0.8,3,0,2,6,0,2
+B01979,Teatr WARSawy,yes,Automated screen,,1979,196700814,1677,420,87,,,550,0.1,1.1,19,0,7,6,1,2
+B01983,Centrum Systemów Telekomunikacyjnych,office,Automated screen,,1983,439012549,782,2983,100,,,518,-0.4,0.5,4,0,0,6,0,0
+B01991,Dom Oficerski Funduszu Kwaterunku Wojskowego,apartments,Automated screen,,1991,194448938,2047,3921,99,,,462,-0.7,0.8,48,0,2,0,0,0
+B02007,Matki Bożej Częstochowskiej,church,Automated screen,,2007,151600630,2746,3892,98,,,531,0.5,0.6,22,0,0,1,0,0
+B02009,GfK Polonia,office,Automated screen,,2009,28542685,2831,3108,98,,,549,-0.5,0.5,6,0,0,2,0,0
+B02014,Biuro Rzecznika Praw Obywatelskich,public,Automated screen,,2014,200029401,1042,1108,94,,,479,0.4,0.5,6,0,0,1,0,0
+B02035,Pałacyk Dziewulskich,yes,Automated screen,,2035,29042524,1581,3604,92,,,506,-0.8,0.8,19,0,0,1,0,0
+B02043,Wydział Neofilologii,university,Automated screen,,2043,24881934,1893,2046,124,,,456,-0.3,0.7,14,0,7,4,0,0
+B02061,Norway House,office,Automated screen,,2061,32131193,810,3591,90,,,514,0.2,0.6,2,0,0,7,0,3
+B02067,Puro Warszawa Centrum,hotel,Automated screen,,2067,28759008,1301,2774,105,,,492,-0.1,0.4,10,0,0,1,0,0
+B02070,Wojewódzki Sąd Administracyjny,residential,Automated screen,,2070,13756122,760,2905,85,,,393,-0.7,0.9,5,0,0,3,0,0
+B02075,Wydział Polonistyki UW,university,Automated screen,,2075,24881925,1985,1976,93,,,511,-0.1,0.5,34,0,7,3,0,0
+B02095,Dawne Centrum Informatyczne UW,university,Automated screen,,2095,24881928,1974,1839,93,,,504,0.0,0.5,41,0,6,1,0,0
+B02108,Gmach Mechaniki,university,Automated screen,,2108,23558736,454,3699,93,,,511,-0.2,0.6,26,0,28,3,0,4
+B02131,"Kamienica ""Krakowiacy i Górale""",retail,Automated screen,,2131,630544014,1469,3531,132,,,403,0.1,0.2,3,0,0,2,0,0
+B02132,Biały Pałacyk,yes,Automated screen,,2132,25120443,2086,3320,92,,,482,0.2,0.9,64,0,1,0,0,1
+B02135,Urząd Marszałkowski Województwa Mazowieckiego,office,Automated screen,,2135,196778070,3246,207,111,,,480,-0.1,0.2,15,0,0,1,0,0
+B02138,River Cafe,boat,Automated screen,"Inspect adjacent structures, canopy and the roof profile before interpreting the height difference.",2138,603141940,2064,61,134,,,393,3.0,3.0,1,57,6,0,0,0
+B02146,Telewizja Polska,commercial,Automated screen,,2146,697649356,1306,2280,85,,,505,0.5,0.8,4,0,0,2,0,0
+B02151,Departament Mecenatu Państwa Ministerstwa Kultury i Dziedzictwa Narodowego,yes,Automated screen,,2151,28894952,1688,1478,99,,,463,-0.6,0.8,2,0,1,3,0,0
+B02158,Kamienica Leona Breslauera,apartments,Automated screen,,2158,12966425,1980,3808,85,,,383,0.0,0.5,14,0,0,0,0,0
+B02164,Polskie Towarzystwo Higieniczne,yes,Automated screen,,2164,337894370,1916,1661,96,,,487,-0.5,0.8,15,0,3,1,0,0
+B02177,Pałac Przezdzieckich,government,Automated screen,,2177,224618567,1947,2599,96,,,449,0.2,0.4,22,0,0,1,0,2
+B02198,Pałac Branickich,yes,Automated screen,,2198,28513084,1712,2772,85,,,457,-0.5,0.5,7,0,8,1,0,0
+B02200,Pałac Chodkiewiczów,yes,Automated screen,,2200,135770054,1553,939,93,,,524,0.1,0.5,3,0,0,0,0,0
+B02208,Dom Dziennikarza,commercial,Automated screen,,2208,224618570,1941,2679,85,,,489,0.3,0.4,24,0,0,1,0,0
+B02212,Pracownia Sztuk Plastycznych,office,Automated screen,,2212,30678553,3802,2987,93,,,461,0.1,0.3,15,0,0,0,0,0
+B02213,Pawilony za Nowym Światem,retail,Automated screen,,2213,28923905,1702,2706,105,,,458,0.3,0.3,6,0,2,0,0,0
+B02219,Naczelny Sąd Administracyjny,civic,Automated screen,,2219,29090524,1236,2445,85,,,442,-0.2,0.2,3,0,0,3,0,0
+B02239,Dom Parafialny im. Prymasa Tysiąclecia,yes,Automated screen,,2239,118252404,627,2999,112,,,398,0.2,0.2,12,0,0,1,0,1
+B02243,Bankowy Fundusz Gwarancyjny,office,Automated screen,,2243,32125678,1121,3391,85,,,486,0.1,0.3,9,0,0,0,0,0
+B02272,Kamienica Roesslera i Hurtiga,retail,Automated screen,,2272,30302033,1748,1145,100,,,425,-0.8,0.8,1,0,4,0,0,2
+B02273,Centrum Królewska,office,Automated screen,,2273,238772839,1072,1881,85,,,499,0.1,0.8,12,0,0,4,0,2
+B02293,Dworzec PKP Warszawa Stadion,train_station,Automated screen,,2293,165518949,3742,1898,90,,,484,0.3,0.3,2,0,0,0,0,0
+B02294,Kościól Św. Karola Boromeusza,church,Automated screen,,2294,25748457,117,1518,94,,,465,-0.8,1.3,24,0,24,0,0,0
+B02298,Wojewódzki Fundusz Ochrony Środowiska i Gospodarki Wodnej,office,Automated screen,,2298,947211045,124,1408,85,,,475,0.4,0.5,20,0,0,0,0,0
+B02313,Pałac Brzozowskich,apartments,Automated screen,,2313,28823859,1476,2724,96,,,442,0.2,0.6,10,0,0,5,0,0
+B02319,Kamienica Hoserów,apartments,Automated screen,,2319,1027411715,793,2872,85,,,399,0.2,0.5,2,0,0,0,0,0
+B02325,Cerkiew metropolitalna Świętej Równej Apostołom Marii Magdaleny,church,Automated screen,,2325,26174631,3359,728,85,,,475,-1.1,1.2,19,0,11,3,0,3
+B02326,Dom Spółdzielczości Pracy,apartments,Automated screen,,2326,118254291,916,3086,86,,,426,0.3,0.6,10,0,1,4,0,0
+B02359,Rezydencja Warecka,apartments,Automated screen,,2359,709565796,1453,2448,85,,,471,0.4,0.5,2,0,0,2,0,0
+B02364,RSM Grzybów,service,Automated screen,,2364,30621663,659,2114,90,,,458,0.3,0.4,16,0,4,0,0,0
+B02370,Kamienica pod Sowami,apartments,Automated screen,,2370,131642057,3352,1175,90,,,394,0.1,0.6,5,0,0,3,0,0
+B02398,"Wydział ""Artes Liberales"" UW",university,Automated screen,,2398,16128960,2291,1639,110,,,236,-0.9,0.9,28,2,9,0,0,3
+B02405,Kościół Świętego Jana Bożego,church,Automated screen,,2405,278749643,1220,108,85,,,471,-0.2,0.4,10,0,0,1,0,0
+B02419,Kamienica Szelechowa,government,Automated screen,,2419,996681677,1520,3935,102,,,424,0.1,0.5,15,0,0,1,0,1
+B02424,Pałac Kossakowskich,commercial,Automated screen,,2424,27568846,1645,2770,93,,,422,0.4,0.8,11,0,2,0,0,0
+B02447,Ambasada Węgier,office,Automated screen,,2447,29092778,1545,3826,85,,,459,0.9,0.9,13,0,1,0,0,1
+B02461,Wydział Transportu PW,university,Automated screen,,2461,1028348167,496,3574,98,,,442,-0.2,0.9,26,0,7,3,0,3
+B02467,Symfonia,apartments,Automated screen,,2467,130066132,3167,1154,96,,,438,0.2,0.3,14,0,4,2,0,3
+B02471,Pałacyk Leszczyńskich,yes,Automated screen,,2471,29092777,1549,3795,86,,,438,0.1,0.5,16,0,0,0,0,1
+B02492,Kamienica Lilpopów,apartments,Automated screen,,2492,29021441,1298,2627,85,,,460,0.2,0.4,6,0,3,3,0,2
+B02508,Willa Raua,government,Automated screen,,2508,29042523,1565,3716,85,,,436,-0.3,0.6,19,0,0,1,0,1
+B02511,Gmach Biblioteki Ordynacji Krasińskich,commercial,Automated screen,,2511,157243184,1877,2505,85,,,432,0.1,0.6,13,0,0,2,0,0
+B02512,Wydział Socjologii,office,Automated screen,,2512,29093781,1894,1613,92,,,356,0.2,0.6,11,0,2,2,0,0
+B02529,Reduta Bank Polski,yes,Automated screen,,2529,124431766,1245,1155,93,,,458,-0.4,0.8,9,0,0,0,0,0
+B02533,Pałac Marii z Lubomirskich Radziwiłłowej,palace,Automated screen,,2533,35008153,1297,753,94,,,426,-0.0,0.6,22,0,9,1,0,0
+B02538,Wisełka,hotel,Automated screen,,2538,294840348,3624,4284,93,,,391,0.3,0.3,36,0,0,0,0,0
+B02554,Kamienica Zalmana Nożyka,office,Automated screen,,2554,98345849,806,2008,93,,,415,-0.3,0.5,6,0,9,3,0,0
+B02595,Narodowy Bank Polski,office,Automated screen,,2595,30606161,1226,2332,85,,,421,0.4,0.6,1,0,0,5,0,0
+B02596,Dom Księży Misjonarzy św. Wincentego a Paulo,yes,Automated screen,,2596,152081389,2170,1954,85,,,432,-0.3,0.3,16,1,0,1,0,0
+B02602,Urząd Stanu Cywilnego Warszawa Praga-Północ,government,Automated screen,,2602,128813327,2786,1219,108,,,372,0.1,0.3,22,0,0,1,0,3
+B02640,Dom Generalny Zgromadzenia Sługi Jezusa,apartments,Automated screen,,2640,42489383,1965,2129,85,,,385,-0.3,1.0,19,0,0,1,0,0
+B02651,Pałac Wesslów,yes,Automated screen,,2651,32820420,1687,1437,85,,,404,-0.6,1.0,4,0,1,3,0,0
+B02661,Rezydencja Orłowicza,apartments,Automated screen,,2661,1026841160,2434,3178,92,,,384,0.4,0.5,26,0,0,0,0,0
+B02666,Pałac Karnickich,office,Automated screen,,2666,101302509,1620,3519,85,,,370,-0.6,1.0,3,0,0,2,0,2
+B02679,Młotek,apartments,Automated screen,,2679,28108463,2045,2748,85,,,405,0.4,0.8,38,0,0,2,0,1
+B02682,Ochabówka,office,Automated screen,,2682,196695063,1836,110,85,,,412,0.1,0.5,31,0,0,0,0,1
+B02688,Synagoga Nożyków,synagogue,Automated screen,,2688,32792753,583,1940,85,,,406,0.2,0.6,40,0,12,1,0,5
+B02696,Instytut Filologii Klasycznej UW,university,Automated screen,,2696,28092630,1714,2075,92,,,388,-0.2,0.5,11,0,10,1,0,0
+B02703,Oddział XV Dzienny Psychiatryczny Rehabilitacyjny,hospital,Automated screen,,2703,30860202,1804,4018,106,,,341,-0.2,0.4,49,0,0,1,0,0
+B02725,Akademia WSB Wydział Zamiejscowy w Warszawie,university,Automated screen,,2725,94611967,520,717,90,,,389,0.1,0.4,31,0,0,0,0,0
+B02755,Kościół Świętego Aleksandra,church,Automated screen,,2755,238713516,1688,3164,86,,,405,1.4,1.6,6,0,0,1,0,2
+B02767,Prokuratura Rejonowa Warszawa-Praga Północ,office,Automated screen,,2767,81727013,3422,1372,90,,,393,-0.5,0.5,7,0,0,2,0,0
+B02777,Wojskowe Biuro Emerytalne,office,Automated screen,,2777,29021445,1162,2555,112,,,298,0.0,0.2,6,0,0,1,0,1
+B02799,Pawilon Cepelii,retail,Automated screen,,2799,28252466,992,2932,85,,,406,-0.4,0.4,4,0,1,3,0,8
+B02823,Mysia 3,office,Automated screen,,2823,30620655,1630,2978,92,,,386,0.3,0.4,9,0,27,3,0,0
+B02882,Monaster Zaśnięcia Najświętszej Bogurodzicy i św. Jozafata biskupa i męczennika,monastery,Automated screen,,2882,135770011,1531,907,92,,,324,0.4,0.7,8,0,0,0,0,0
+B02887,Kamienica Jana Struskiego,apartments,Automated screen,,2887,136282502,2368,2264,87,,,321,-0.0,0.6,11,0,0,2,0,3
+B02889,Biały Budynek,residential,Automated screen,,2889,32792755,568,1964,94,,,343,0.1,0.5,34,0,4,1,0,1
+B02936,Wolf Nullo,office,Automated screen,,2936,964367376,1976,3458,93,,,336,0.1,0.5,29,0,0,0,0,0
+B02978,Pałac Szaniawskich,palace,Automated screen,,2978,135779068,1627,1028,87,,,382,-0.3,0.9,4,0,0,1,0,2
+B03000,Kamienica Pusłowskiego,apartments,Automated screen,,3000,145110262,1700,3391,85,,,271,-0.4,0.5,3,0,0,1,0,2
+B03002,Kamienica Jacobsona,apartments,Automated screen,,3002,147009444,514,1158,90,,,346,-0.4,0.7,20,0,0,0,0,0
+B03005,2 Społeczne Liceum Ogólnokształcące STO imienia Pawła Jasienicy,school,Automated screen,,3005,384157716,801,3985,85,,,369,0.4,0.6,7,0,0,5,0,1
+B03025,Muzeum i Instytut Zoologii PAN,commercial,Automated screen,,3025,13384786,640,3394,85,,,245,0.3,0.5,11,0,0,0,0,0
+B03033,Warszawskie Towarzystwo Wioślarskie,office,Automated screen,,3033,590197789,2972,3185,85,,,359,0.2,0.7,10,12,0,2,0,0
+B03036,Kamienica Prażmowskich,apartments,Automated screen,,3036,30302026,1758,1092,85,,,379,1.0,1.7,0,0,3,1,0,1
+B03111,Okręg Warszawski Związku Polskich Artystów Plastyków,apartments,Automated screen,,3111,50228684,1387,2040,85,,,358,0.2,0.6,7,0,0,0,0,0
+B03136,N21,office,Automated screen,,3136,341813016,1243,2982,85,,,341,0.4,0.4,7,0,0,2,0,0
+B03151,Kamienica Długoszowa,apartments,Automated screen,,3151,847282789,1820,826,85,,,358,0.3,0.9,3,0,1,0,1,4
+B03183,Pałac Pod Karczochem,apartments,Automated screen,,3183,221947049,1673,3549,92,,,263,0.4,0.6,5,0,0,3,0,0
+B03200,Urząd Miasta Stołecznego Warszawy,yes,Automated screen,,3200,240538591,1007,1214,85,,,292,-0.3,0.4,10,0,0,4,0,0
+B03203,Pałac Zamoyskich,yes,Automated screen,,3203,397730199,1998,2644,88,,,275,0.0,1.1,46,0,0,1,0,0
+B03210,Pawilon 512,yes,Automated screen,,3210,434681557,2676,2071,147,,,195,-0.0,0.2,4,13,11,0,0,4
+B03212,Złota Chmielna,apartments,Automated screen, The camera is clamped near the map edge.,3212,947202638,32,2569,85,,,324,0.3,0.3,13,0,0,0,0,0
+B03227,"Skłot ""Przychodnia""",commercial,Automated screen,,3227,215764963,1156,3379,92,,,316,0.6,0.6,10,0,0,2,0,0
+B03240,Kamienica Domańskich,apartments,Automated screen,,3240,731130903,1028,3975,85,,,289,-0.1,0.4,6,0,4,4,0,4
+B03272,Centrum Aktywności Międzypokoleniowej „Nowolipie”,public,Automated screen,,3272,95030920,104,1081,92,,,277,0.5,0.7,31,0,0,0,0,0
+B03317,Dom Medyków,yes,Automated screen,,3317,961448781,131,3179,86,,,322,-0.3,0.4,10,0,0,0,0,0
+B03319,Wydział Stosowanych Nauk Społecznych i Resocjalizacji UW,university,Automated screen,,3319,30241351,1533,3062,85,,,263,0.2,0.3,6,0,0,2,0,0
+B03328,Warszawska Opera Kameralna,public,Automated screen,,3328,29388100,649,1025,85,,,325,-0.7,1.0,24,0,9,0,0,4
+B03375,Dwór Dziekana Kapituły,apartments,Automated screen,,3375,25866260,1896,919,85,,,296,-0.6,0.8,4,0,0,0,0,2
+B03423,Kuratorium Oświaty,office,Automated screen,,3423,28108685,1525,2818,85,,,300,-0.1,0.6,7,0,2,3,0,0
+B03455,Ambasada Serbii,office,Automated screen,,3455,133736823,1405,3944,85,,,303,0.4,0.4,15,0,0,0,0,0
+B03470,Kamienica Braci Jabłkowskich,commercial,Automated screen,,3470,29042302,1305,2664,90,,,237,-0.3,1.0,9,0,5,3,0,2
+B03471,Collegium Iuridicum II,university,Automated screen,,3471,431238074,2373,1856,85,,,284,0.5,1.2,8,0,4,1,0,2
+B03479,Akwarium,yes,Automated screen,,3479,73894052,2975,475,93,,,270,-0.3,0.6,36,0,4,0,1,2
+B03512,Kamienica Juliana Różyckiego,apartments,Automated screen,,3512,130067810,3260,1131,85,,,240,-0.2,0.5,16,0,1,4,0,2
+B03540,Pawilony za Nowym Światem,retail,Automated screen,,3540,28923911,1746,2703,118,,,198,0.1,0.2,7,0,0,0,0,0
+B03555,Kapsuła Hostel,commercial,Automated screen,,3555,307269328,1466,2082,85,,,294,-0.2,0.5,4,0,0,1,0,0
+B03556,Komora Celna,yes,Automated screen,,3556,35008156,1356,740,85,,,327,0.1,0.6,13,0,1,1,0,0
+B03563,Pałac Małachowskiego,apartments,Automated screen,,3563,30302029,1717,1126,85,,,330,0.4,0.6,0,0,4,0,0,2
+B03565,Mała PAST-a,commercial,Automated screen,,3565,27568864,929,2060,85,,,313,-0.1,0.6,2,0,0,1,0,1
+B03575,Fontanna,yes,Automated screen,,3575,423197463,1904,420,135,,,176,0.0,0.0,18,0,9,0,0,5
+B03643,Dworzec Wodny,yes,Automated screen,,3643,865418148,2808,2263,92,,,264,-0.0,0.0,2,59,4,2,0,2
+B03677,Chopin,commercial,Automated screen,,3677,28841785,1955,2777,85,,,265,0.0,0.6,3,0,0,6,0,1
+B03679,Polska Agencja Prasowa,office,Automated screen,,3679,30620656,1590,3010,85,,,286,0.4,0.4,9,0,18,2,0,0
+B03683,Kamienica Dmuszewskiego,office,Automated screen,,3683,35008884,1345,1360,87,,,278,0.2,0.6,4,0,1,4,0,0
+B03729,Wieczór nad Wisłą,boat,Automated screen,"Inspect adjacent structures, canopy and the roof profile before interpreting the height difference.",3729,869740577,2207,937,92,,,252,3.0,3.0,2,54,8,1,0,2
+B03731,Dawna Łaźnia,office,Automated screen,,3731,194449002,1916,4106,85,,,279,0.6,1.0,63,0,1,0,0,0
+B03732,Oficyna Pałacu Potockich (Archiwum UW),university,Automated screen,,3732,24881940,1799,1811,98,,,233,0.2,0.4,12,0,13,2,0,3
+B03744,Yours House,office,Automated screen,,3744,32132425,1878,3197,85,,,285,-0.1,0.4,30,0,1,0,0,0
+B03747,Marina Warszawa,boat,Automated screen,,3747,867800021,2591,1791,90,,,263,0.1,0.2,0,55,0,0,0,0
+B03756,Kaskada,boat,Automated screen,"Inspect adjacent structures, canopy and the roof profile before interpreting the height difference.",3756,229170140,2866,2452,110,,,218,3.0,3.0,6,57,0,0,0,0
+B03757,PAST-a,commercial,Automated screen,,3757,27568865,928,2036,85,,,265,-0.1,0.3,2,0,0,3,0,1
+B03795,Biuro Rent Zagranicznych Zakładu Ubezpieczeń Społecznych,office,Automated screen,,3795,788289839,1584,1198,85,,,292,-0.0,0.9,7,0,0,1,0,0
+B03814,Dom Prowincjalny Sióstr Elżbietanek,convent,Automated screen,,3814,152463190,1731,914,85,,,210,0.2,0.7,8,0,4,0,0,4
+B03827,M76,office,Automated screen,,3827,30241270,1078,3254,85,,,266,0.3,0.5,13,0,1,5,0,4
+B03847,Klub Bankowca,office,Automated screen,,3847,30621647,2149,2731,96,,,208,0.3,0.4,56,0,0,0,0,0
+B03926,NZOZ Karmelicka,commercial,Automated screen,,3926,93811407,436,157,85,,,223,-0.4,0.5,29,0,0,0,0,1
+B03928,Pawilon wystawowo-konferencyjny SARP,office,Automated screen,,3928,397730198,1997,2606,85,,,239,0.2,0.4,42,0,3,1,0,1
+B03960,Kamienica Pod Pelikanem,apartments,Automated screen,,3960,789033699,1803,993,85,,,242,0.3,0.6,1,0,1,0,0,0
+B04030,Dom zakonny Księży Misjonarzy,monastery,Automated screen,,4030,414858777,1678,1995,85,,,238,0.4,0.6,10,0,5,4,0,0
+B04053,"Skłot ""Syrena""",apartments,Automated screen,,4053,156956336,1152,3435,85,,,201,-0.1,0.3,8,0,0,1,0,0
+B04063,Pałacyk Rektorski,yes,Automated screen,,4063,961448780,298,3352,85,,,264,0.3,0.3,10,0,2,1,0,8
+B04098,Pałac Działyńskich,university,Automated screen,,4098,29388088,678,1003,105,,,187,-0.2,0.6,21,0,10,0,0,0
+B04161,Pałac Sobańskich,office,Automated screen,,4161,30861526,1498,4011,85,,,235,-0.2,0.5,16,0,0,0,0,0
+B04228,Plebania,yes,Automated screen,,4228,196695075,1815,188,85,,,218,-0.3,0.7,16,0,4,0,1,0
+B04247,Apartamenty Flare,apartments,Automated screen,,4247,320248208,600,1800,85,,,230,-0.1,0.2,18,0,7,3,0,4
+B04261,Młodsza Siostra,retail,Automated screen,,4261,152107775,2486,2433,88,,,215,0.4,0.5,11,0,0,2,0,0
+B04290,Podstacja Trakcyjna Filtrowa,service,Automated screen,,4290,97629210,305,3918,85,,,238,0.1,0.5,12,0,0,1,0,0
+B04292,Cerkiew pw. Zaśnięcia Najświętszej Marii Panny,church,Automated screen,,4292,1355697360,1538,901,85,,,259,0.3,0.7,10,0,0,0,0,0
+B04307,PKP PLK Sekcja Eksploatacji Warszawa Wileńska,office,Automated screen,,4307,36312286,3785,796,85,,,215,0.1,0.4,6,0,0,0,0,0
+B04311,Kościół pw. św. Kazimierza,church,Automated screen,,4311,250177780,1730,329,85,,,209,-1.0,1.2,17,0,3,0,0,1
+B04314,Marcowy Zając,office,Automated screen,,4314,444945362,3352,2339,85,,,218,-1.2,1.2,24,0,0,0,0,0
+B04396,Zamek Ostrogskich,palace,Automated screen,,4396,188250947,2006,2406,85,,,233,0.2,0.5,20,0,5,0,0,0
+B04414,Kościół pw. św. Benona,church,Automated screen,,4414,196700850,1795,309,85,,,195,-0.2,0.5,18,0,0,0,0,0
+B04418,Plebania,presbytery,Automated screen,,4418,358096482,1926,899,85,,,208,0.3,0.8,16,0,0,0,0,0
+B04423,Bursa Szkolnictwa Artystycznego,dormitory,Automated screen,,4423,135770041,1479,787,85,,,246,-0.3,0.5,6,0,0,3,0,0
+B04425,Narodowy Instytut Fryderyka Chopina,office,Automated screen,,4425,293975273,1963,2398,85,,,227,0.2,0.5,10,0,1,1,0,0
+B04446,PKP Warszawa Śródmieście,train_station,Automated screen,,4446,28108686,786,2788,94,,,166,0.9,0.9,7,0,0,2,0,3
+B04448,Kamienica Pod Bazyliszkiem,apartments,Automated screen,,4448,847282788,1837,819,85,,,227,-0.1,0.7,3,0,1,0,1,6
+B04475,Państwowa Szkoła Muzyczna II St. nr 2 im. Fryderyka Chopina,school,Automated screen,,4475,35009324,2048,1416,85,,,219,-0.0,0.6,18,0,0,2,0,1
+B04483,PKP Warszawa Śródmieście,train_station,Automated screen,,4483,28010962,714,2788,94,,,164,0.9,0.9,5,0,1,2,0,0
+B04489,Stołówka Uniwersytecka,university,Automated screen,,4489,244712456,1992,2026,85,,,214,0.2,0.6,32,0,2,2,1,0
+B04508,Plebania,presbytery,Automated screen,,4508,135770032,1464,718,85,,,235,-0.4,0.8,11,0,0,2,0,1
+B04535,Komenda Rejonowa Policji Warszawa I,public,Automated screen,,4535,488559220,1254,3468,85,,,209,0.7,0.7,10,0,0,2,0,0
+B04541,Bella Italia,retail,Automated screen,,4541,519761663,2511,1720,96,,,175,0.2,0.2,5,24,0,3,1,0
+B04550,SM Miła,office,Automated screen,,4550,91942126,103,532,106,,,136,-0.4,0.4,27,0,0,1,0,0
+B04563,Plebania,presbytery,Automated screen,,4563,131480663,3001,372,85,,,207,-0.1,0.8,28,2,0,0,0,0
+B04587,Urząd Miasta Stołecznego Warszawy,government,Automated screen,,4587,35008887,1317,1379,85,,,238,-0.1,0.7,9,0,1,3,0,0
+B04611,RSM Pawia,service,Automated screen,,4611,94483082,522,547,90,,,170,0.1,0.7,29,0,0,0,0,0
+B04636,Boathouse,yes,Automated screen, The camera is clamped near the map edge.,4636,294840347,3672,4379,85,,,198,0.4,0.6,25,0,0,0,0,0
+B04641,Podstacja Jasna,service,Automated screen,,4641,221744826,1243,2153,85,,,208,0.1,0.2,15,0,0,3,0,0
+B04642,Dworzec PKP Powiśle,train_station,Automated screen,,4642,93781369,2107,2832,85,,,207,0.1,0.5,31,0,0,2,0,2
+B04659,Instytut Slawistyki Zachodniej i Południowej UW,university,Automated screen,,4659,24881943,1876,1798,90,,,175,-0.1,0.3,13,0,0,1,0,0
+B04661,Wydział Prawa i Administracji UW. Collegium Iuridicum IV,university,Automated screen,,4661,152066909,2417,1759,85,,,200,-0.1,0.6,20,1,16,0,0,0
+B04783,Kościół Świętej Trójcy,church,Automated screen,,4783,89173216,2891,3303,85,,,173,-0.2,0.5,13,0,0,0,0,0
+B04802,"Krajowa Sekcja Kolejarzy NSZZ ""Solidarność""",office,Automated screen,,4802,80428509,3672,646,85,,,187,-0.9,1.0,12,0,0,2,0,0
+B04916,Zodiak,civic,Automated screen,,4916,28823843,1130,2681,85,,,170,0.2,0.5,6,0,5,6,0,0
+B04917,Dom Dysydentów,yes,Automated screen,,4917,29388087,653,1083,85,,,190,-0.5,0.8,14,0,0,2,0,0
+B04931,Kamienica Małachowskiego,office,Automated screen,,4931,788289843,1605,1184,85,,,209,0.2,0.6,7,0,0,1,0,0
+B04974,Kamienica Kulkiewicza,office,Automated screen,,4974,101302508,1650,3383,85,,,186,-0.4,0.5,1,0,0,1,0,2
+B05020,Rozdroże 1974,retail,Automated screen,,5020,46906949,1544,4314,85,,,176,0.4,0.4,34,0,1,0,0,5
+B05028,"Spółdzielnia Mieszkaniowa ""Muranów""",office,Automated screen,,5028,190923314,530,610,85,,,184,0.7,0.7,26,0,0,0,0,0
+B05037,Collegium Iuridicum III,university,Automated screen,,5037,44633956,1947,2037,85,,,159,-0.9,0.9,16,0,8,4,0,0
+B05043,Amfiteatr w Parku Praskim,yes,Automated screen,,5043,131478889,2845,584,85,,,207,0.4,0.6,48,0,11,0,0,1
+B05076,Złota Milonga,yes,Automated screen,,5076,379995905,1118,846,85,,,170,0.2,0.6,32,0,2,1,0,0
+B05078,Białoruski Dom w Warszawie,commercial,Automated screen,,5078,152335013,3681,3873,85,,,197,0.1,0.2,27,0,0,0,0,0
+B05085,Dom Ogrodnika,allotment_house,Automated screen,,5085,152077999,2347,1610,85,,,174,-0.3,0.7,22,2,6,0,0,0
+B05137,Kamienica Bornbachów,apartments,Automated screen,,5137,196756189,1897,769,85,,,161,0.3,1.7,3,0,4,0,0,3
+B05148,Kamienica Busserowska,apartments,Automated screen,,5148,101328647,1847,712,85,,,181,0.3,0.5,6,0,9,0,1,3
+B05151,Ambasada Kanady Wydział Wizowy i Imigracji,government,Automated screen,,5151,30860212,1731,3759,85,,,175,2.6,2.9,37,0,8,0,0,0
+B05162,Willa Pniewskiego,yes,Automated screen,,5162,25120441,2034,3301,85,,,164,0.2,0.6,56,0,1,0,0,1
+B05209,RCKiK w Warszawie TO III Warszawa,hospital,Automated screen,,5209,961448743,199,2968,87,,,117,-0.2,0.2,15,0,0,2,0,0
+B05213,"Stacja elektroenergetyczna (RPZ) ""Powiśle"" 110/15kV",office,Automated screen,,5213,234571044,2525,2150,85,,,146,0.1,0.5,0,0,0,0,0,0
+B05280,Wyższe Prawosławne Seminarium Duchowne,religious,Automated screen, The camera is clamped near the map edge.,5280,30847597,3916,3976,85,,,153,-0.3,0.3,27,0,0,1,0,0
+B05292,Pasaż Italia,roof,Automated screen,,5292,27568858,1574,2714,106,,,88,0.3,0.5,15,0,0,0,0,0
+B05330,Kondory,aviary,Automated screen,,5330,38716093,2800,507,85,,,169,-0.0,0.1,47,5,1,0,0,0
+B05378,Pałac Janaszów,office,Automated screen,,5378,98345927,924,1918,85,,,149,-0.1,0.4,20,0,1,1,0,0
+B05471,Ambasada Gruzji,yes,Automated screen,,5471,152335006,3626,3910,85,,,162,-0.1,0.1,24,0,0,0,0,1
+B05478,Wydział Konsularny Ambasady Czech,commercial,Automated screen,,5478,194448939,1365,3906,85,,,149,0.2,0.5,15,1,0,1,0,0
+B05490,Mansjonaria,apartments,Automated screen,,5490,101331240,1867,964,85,,,161,0.3,0.7,3,0,0,0,0,3
+B05493,Nowa Sienna Building,office,Automated screen,,5493,140367430,138,2354,85,,,147,0.5,0.6,13,0,0,0,0,0
+B05504,"Podstacja ""Jagiellońska""",service,Automated screen,,5504,131480536,3065,342,85,,,148,0.2,0.2,35,2,0,1,0,1
+B05513,Kamienica Johna,apartments,Automated screen,,5513,30302024,1766,1079,85,,,160,0.4,0.6,0,0,0,1,0,0
+B05543,Carrefour Express,retail,Automated screen,,5543,860253476,1141,1138,85,,,156,-0.4,0.5,19,0,0,1,0,0
+B05556,Cube House,apartments,Automated screen,,5556,848798934,2209,2070,85,,,156,-0.5,0.9,7,0,0,0,0,1
+B05572,Pałacyk Simona de Symonowicza,kindergarten,Automated screen,,5572,142194737,2860,3750,85,,,146,-0.6,0.9,39,0,0,0,0,0
+B05580,Instytut Adama Mickiewicza,office,Automated screen,,5580,127717713,1113,3903,85,,,157,-0.1,0.5,11,0,0,3,0,1
+B05591,Kamienica Wernera,apartments,Automated screen,,5591,190582442,1897,1350,85,,,111,-0.4,0.6,17,0,0,0,0,0
+B05669,Kamienica Baryczkowska,apartments,Automated screen,,5669,250302023,1804,702,85,,,132,0.6,0.8,2,0,8,0,1,7
+B05679,Sowy,aviary,Automated screen,,5679,38716100,2732,440,85,,,120,0.4,0.5,38,8,2,0,0,0
+B05686,Kamienica Fontany,apartments,Automated screen,,5686,169161635,1629,235,85,,,125,-0.2,0.4,10,0,0,1,0,1
+B05693,Podstacja Krucza,service,Automated screen,,5693,221908128,1242,3578,85,,,137,0.0,0.2,18,0,0,0,0,0
+B05704,"Budynek ""pod Wizytkami""",university,Automated screen,,5704,24881935,1839,1803,86,,,102,0.5,0.6,13,0,3,1,0,0
+B05745,Willa L. Jaroszczyńskiego,yes,Automated screen,,5745,964387199,1663,3573,85,,,134,-0.3,0.4,8,0,0,3,0,0
+B05752,Centrum Nauczania Języków Obcych UW,university,Automated screen,,5752,422341753,1816,1894,85,,,143,-0.6,0.9,17,0,43,5,0,7
+B05772,Chmielna,commercial,Automated screen,,5772,27568856,1538,2701,85,,,81,0.0,0.8,9,0,0,4,0,0
+B05774,Pałacyk Śleszyńskich,commercial,Automated screen,,5774,996681638,1563,3775,85,,,138,0.0,0.4,22,0,0,2,0,2
+B05785,Kamienica Gizińska,apartments,Automated screen,,5785,356466585,1870,773,85,,,143,-0.1,0.6,2,0,3,0,1,3
+B05820,Społeczna Szkoła Podstawowa nr 5 Społecznego Towarzystwa Oświatowego im. Zawiszy Czarnego w Warszawie,school,Automated screen, The camera is clamped near the map edge.,5820,126773880,3924,4002,85,,,139,-0.4,0.4,26,0,0,2,0,0
+B05885,Kamienica Mikulskiego przy Nowym Świecie 55,apartments,Automated screen,,5885,28513097,1668,2324,85,,,132,0.1,0.6,10,0,4,1,0,0
+B05903,Dom Szewców,apartments,Automated screen,,5903,25866236,1711,737,85,,,117,-0.7,0.8,10,0,0,0,1,1
+B05910,Latarnia,apartments,Automated screen,,5910,676273952,2876,1323,85,,,135,1.3,1.7,20,0,10,0,0,4
+B05915,Kamienica pod św. Anną,apartments,Automated screen,,5915,25866250,1759,747,85,,,128,0.3,0.5,3,0,7,0,1,5
+B05917,Kamienica Loupich,apartments,Automated screen,,5917,167036346,1821,913,85,,,139,0.1,1.3,2,0,0,0,0,3
+B05952,Dział hodowlany,yes,Automated screen,,5952,38716097,2819,416,85,,,133,0.9,1.3,50,0,6,0,0,0
+B05961,Zakład Gospodarowania Nieruchomościami w Dzielnicy Praga-Północ m.st. Warszawy,office,Automated screen,,5961,38115337,3291,946,85,,,134,-0.4,0.4,12,0,0,1,0,0
+B06004,Plebania,presbytery,Automated screen,,6004,94158114,91,812,85,,,123,-0.3,0.4,15,0,0,1,0,0
+B06022,Kamienica Fukierowska,apartments,Automated screen,,6022,25866273,1766,765,85,,,122,-0.0,0.4,3,0,6,0,1,3
+B06066,Kordegarda,retail,Automated screen,,6066,125747992,3514,895,85,,,117,-0.9,0.9,4,0,0,4,0,0
+B06161,Rezydencja Ambasadora Maroka,detached,Automated screen,,6161,118255663,528,3319,85,,,106,0.2,0.6,10,0,0,0,0,1
+B06166,Rezydencja ambasadora Portugalii,office,Automated screen,,6166,152217265,3838,3409,85,,,121,0.3,0.3,31,0,0,0,0,0
+B06169,Centralne Biuro Śledcze Policji,public,Automated screen,,6169,220628353,3056,1225,85,,,118,0.4,0.4,4,0,6,2,0,2
+B06248,Dwór Genzlów,detached,Automated screen,,6248,152223424,3579,3579,85,,,116,0.4,0.5,25,0,0,0,0,0
+B06249,Kamienica Gizińska,apartments,Automated screen,,6249,25866276,1762,756,85,,,106,0.3,0.9,3,0,6,0,1,3
+B06266,ZGN Wola,office,Automated screen,,6266,94158151,156,807,85,,,108,-0.1,0.1,14,0,0,2,0,0
+B06275,Dajemy Dzieciom Siłę,office,Automated screen,,6275,152220476,3704,3285,85,,,117,-0.2,0.4,31,0,0,0,0,0
+B06301,Małpiarnia,yes,Automated screen,,6301,38716103,2959,431,85,,,115,-0.3,0.3,28,1,5,0,1,2
+B06304,The Nest,office,Automated screen,,6304,661694873,688,3549,85,,,86,0.2,0.7,7,0,2,3,0,1
+B06319,Kamienica Falkiewiczowska,apartments,Automated screen,,6319,250302020,1819,697,85,,,100,0.8,0.8,3,0,9,1,1,5
+B06350,Kamienica Skalskiego,apartments,Automated screen,,6350,718193810,1717,1340,85,,,106,0.0,1.0,16,0,6,0,0,2
+B06361,Biblioteka Publiczna m. st. Warszawy,apartments,Automated screen,,6361,151852489,1838,959,85,,,120,0.7,0.8,4,0,0,0,0,3
+B06572,Kamienica Pod Murzynkiem,apartments,Automated screen,,6572,250302027,1792,708,85,,,89,-0.7,1.0,2,0,7,0,1,7
+B06599,Barbakan,yes,Automated screen,Too few unmasked cells for the height screen.,6599,249395313,1717,632,85,,,15,-1.6,1.6,7,0,6,1,0,5
+B06612,Hostel Tatamka,hotel,Automated screen,,6612,96507715,2197,2377,85,,,99,0.4,0.4,22,0,3,4,0,0
+B06617,Kamienica Balcerowska,apartments,Automated screen,,6617,101328640,1851,722,85,,,95,0.2,0.4,5,0,9,0,1,3
+B06640,Kamienica Kurowskiego,apartments,Automated screen,,6640,250302029,1785,713,85,,,92,0.2,0.3,1,0,7,0,1,7
+B06642,Willa Struvego,office,Automated screen,,6642,224630561,952,3541,85,,,88,0.4,0.5,11,0,0,0,0,0
+B06675,Muzeum Politechniki Warszawskiej,university,Automated screen,,6675,972583670,310,3691,85,,,107,0.4,0.5,26,0,4,3,0,3
+B06735,Kamienica Piotra Hawermana,yes,Automated screen,,6735,196700817,1615,397,85,,,95,-0.3,0.6,17,0,3,3,1,1
+B06741,Willa Antoniny i Jana Żabińskich,yes,Automated screen,,6741,38716096,2790,441,85,,,100,0.4,0.4,50,2,3,0,0,0
+B06777,Kamienica Mulmanów,apartments,Automated screen,,6777,34627285,428,1511,85,,,99,0.1,0.7,13,0,2,2,0,7
+B06805,Kamienica Montelupich,apartments,Automated screen,,6805,250302030,1771,720,85,,,88,-0.3,0.4,3,0,7,0,1,7
+B06849,Klasztor Ojców Redemptorystów,apartments,Automated screen,,6849,196700845,1801,284,85,,,91,-0.4,0.6,19,0,4,0,1,2
+B06851,Kamienica Kazubowska,apartments,Automated screen,,6851,250302017,1812,700,85,,,74,-0.3,1.0,3,0,9,0,1,5
+B06928,Staromiejski Dom Kultury Słowa,yes,Automated screen,,6928,196756162,1874,782,85,,,84,-0.3,0.5,2,0,3,0,1,3
+B06935,Autoreduta Powiśle,retail,Automated screen,,6935,89173355,2770,2939,85,,,77,-0.1,0.1,8,0,0,1,0,0
+B06960,Domek Holenderski,detached,Automated screen,,6960,221950431,1944,3250,85,,,75,0.4,0.5,50,0,0,0,0,0
+B06971,Orlen,retail,Automated screen,,6971,131641069,3654,1499,85,,,90,0.4,0.4,14,0,0,0,0,0
+B06994,Restauracja Dom Polski,detached,Automated screen, The camera is clamped near the map edge.,6994,151738858,3893,3548,85,,,90,-0.5,0.7,26,0,0,6,0,0
+B07050,Stara Prochownia,yes,Automated screen,,7050,320220424,1901,520,85,,,87,0.3,0.4,26,0,17,0,0,3
+B07057,Papugi,aviary,Automated screen,,7057,38716094,2792,478,85,,,31,0.4,0.4,49,5,3,0,0,0
+B07058,Plebania,presbytery,Automated screen,,7058,1092197709,438,1087,85,,,81,-0.4,0.4,25,0,0,2,0,0
+B07107,Kamienica Pod Okrętem,apartments,Automated screen,,7107,167036696,1798,855,85,,,85,1.1,1.7,3,0,0,0,0,4
+B07115,"Ośrodek Akademicki ""Przy Filtrowej""",dormitory,Automated screen, The camera is clamped near the map edge.,7115,947739560,10,3793,85,,,85,0.4,0.5,17,0,0,0,0,0
+B07146,Chata pod Strzechą,retail,Automated screen,Too few unmasked cells for the height screen. The camera is clamped near the map edge.,7146,41483319,2735,0,85,,,15,-3.5,3.5,52,0,4,0,0,4
+B07167,Kamienica Jasińskiego,apartments,Automated screen,,7167,27568845,1643,2712,85,,,86,-0.2,0.6,9,0,4,0,0,0
+B07252,Kiseki,retail,Automated screen,,7252,903197450,1122,2621,85,,,72,-0.1,0.1,7,0,3,6,0,0
+B07271,Spółdzielnia Budowlano-Mieszkaniowa,office,Automated screen,,7271,237455377,246,3887,85,,,79,-0.5,0.5,12,0,0,0,0,0
+B07277,Stacja elektroenergetyczna RPZ 110/15kV „Stadion”,outbuilding,Automated screen,,7277,254750853,3562,2418,85,,,72,-0.0,0.1,5,0,0,0,0,0
+B07320,Muzeum Karykatury,yes,Automated screen,,7320,139378330,1699,1289,85,,,66,-0.5,0.5,20,0,2,0,0,0
+B07354,Kamienica Schenka,yes,Automated screen,,7354,320600372,1618,505,85,,,74,-0.8,0.9,14,0,0,1,0,1
+B07357,Dom Strażaka,office,Automated screen,,7357,152122362,2142,2084,85,,,72,0.4,0.4,10,3,0,1,0,1
+B07378,Kalwaria,outbuilding,Automated screen,,7378,225662326,1902,1714,85,,,68,-1.1,1.1,14,0,5,0,0,0
+B07379,Kamienica Klemensowska,apartments,Automated screen,,7379,250302028,1778,717,85,,,64,0.2,0.4,2,0,7,0,1,7
+B07380,Kościół Niepokalanego Poczęcia Najświętszej Maryi Panny,church,Automated screen,,7380,858325685,1795,1295,85,,,71,0.1,0.4,10,0,8,1,0,3
+B07384,Dom parafialny,presbytery,Automated screen,,7384,196695124,1784,188,85,,,75,0.1,0.3,20,0,0,0,1,0
+B07417,Jednostka Ratownictwa Specjalistycznego s12,garage,Automated screen,,7417,478621044,1308,1124,85,,,82,1.1,1.1,9,0,0,1,0,0
+B07424,Mokotowska 69,retail,Automated screen,,7424,33760220,1606,3351,85,,,84,0.1,0.3,2,0,0,1,0,0
+B07427,Ambasada Tunezji,commercial,Automated screen,,7427,194448942,2120,3932,85,,,70,0.2,0.3,31,0,0,0,0,0
+B07530,"Wodozbiór ""Świątynia Vesty""",yes,Automated screen,,7530,35009306,1179,1543,85,,,77,0.7,0.8,53,5,16,0,0,1
+B07539,Kamienica Fukierowska,apartments,Automated screen,,7539,806226986,1743,773,85,,,61,0.5,0.5,6,0,2,0,0,2
+B07551,Galeria Twórczości Dzieci i Młodzieży,apartments,Automated screen,,7551,151852490,1833,949,85,,,66,0.6,0.6,4,0,0,0,0,3
+B07600,Ptaki wodne,aviary,Automated screen,,7600,41461171,2681,207,85,,,64,1.0,1.0,42,8,7,0,0,0
+B07607,Tu Lubię,semidetached_house,Automated screen,Too few unmasked cells for the height screen. The camera is clamped near the map edge.,7607,964346855,3856,4429,85,,,6,0.2,0.2,26,0,0,0,0,0
+B07636,Kamienica Kleinpoldowska,apartments,Automated screen,,7636,250302025,1798,707,85,,,45,0.2,0.2,2,0,8,0,1,7
+B07646,Biuro Podawcze Kancelarii Sejmu,government,Automated screen,,7646,266238062,2041,3512,85,,,64,-0.1,0.1,47,0,2,0,0,0
+B07688,Galeria Kordegarda,service,Automated screen,,7688,137087771,1709,1571,85,,,49,0.4,0.4,1,0,3,1,0,0
+B07695,Qchnia,retail,Automated screen,,7695,237994051,2330,4196,85,,,51,0.0,0.1,8,0,0,0,0,0
+B07721,Orlen,retail,Automated screen,,7721,89173245,2784,2917,85,,,56,-0.0,0.1,7,0,0,1,0,0
+B07744,Przy Kaśce,yes,Automated screen,,7744,200447002,1043,1011,85,,,63,0.4,0.4,14,0,0,1,0,0
+B07781,Kaplica pw. Świętej Barbary,chapel,Automated screen,,7781,118252383,640,3141,85,,,55,-0.2,0.5,36,0,0,0,0,0
+B07908,Restauracja Gruzja,apartments,Automated screen,,7908,905975463,1581,2700,85,,,51,0.3,0.3,12,0,0,1,0,0
+B07930,Ambasada Grecji,commercial,Automated screen,,7930,194448970,2175,3874,85,,,53,-0.9,0.9,22,0,0,0,0,0
+B07984,Yoga Beat,government,Automated screen,,7984,997591551,894,3406,85,,,43,0.3,0.4,8,0,0,7,0,2
+B08038,Club Boho 22,yes,Automated screen,,8038,1026554187,1252,3001,85,,,51,0.2,0.4,8,0,0,2,0,0
+B08229,Stołeczne Centrum Osób Niepełnosprawnych,public,Automated screen,,8229,907902421,831,1058,85,,,42,0.5,0.9,8,0,1,2,0,1
+B08231,Dom Funkcjonalny,semidetached_house,Automated screen,,8231,995963832,3660,2949,85,,,42,2.0,2.0,29,0,0,0,0,0
+B08241,soulmates,retail,Automated screen,"Inspect adjacent structures, canopy and the roof profile before interpreting the height difference.",8241,998253015,2260,3722,85,,,46,-10.2,10.2,43,1,9,0,0,8
+B08254,Grób Nieznanego Żołnierza,ruins,Automated screen,"Inspect adjacent structures, canopy and the roof profile before interpreting the height difference.",8254,72833763,1426,1667,85,,,45,3.4,3.4,28,0,14,0,0,0
+B08350,Hôtel de Saxe,apartments,Automated screen,,8350,328625310,1709,1395,85,,,37,0.0,0.5,11,1,4,2,0,0
+B08360,Ptaki drapieżne,aviary,Automated screen,Too few unmasked cells for the height screen.,8360,41483392,2677,176,85,,,27,-0.2,0.2,39,3,7,0,0,0
+B08361,Kinomuzeum,tower,Automated screen,,8361,1186504684,958,2376,85,,,36,0.1,0.1,9,0,0,2,0,0
+B08398,Kamienica Heyna,apartments,Automated screen,,8398,718193812,1709,1388,85,,,31,1.0,1.1,11,1,5,2,0,1
+B08481,Otwarta Pracownia,detached,Automated screen,"Inspect adjacent structures, canopy and the roof profile before interpreting the height difference.",8481,194448963,1786,4158,85,,,36,-11.0,11.0,55,0,0,2,0,0
+B08517,Orlen,retail,Automated screen,,8517,197338296,141,4219,85,,,38,0.4,0.5,33,0,0,0,0,1
+B08575,Pawilon I,office,Automated screen,,8575,996675164,1521,3984,85,,,35,0.6,0.6,24,0,4,0,0,1
+B08579,Dclog Sp. z o.o.,commercial,Automated screen,,8579,152325233,3787,4099,85,,,36,0.6,0.6,22,0,0,0,0,0
+B08592,Instytut Slawistyki Zachodniej i Południowej UW,university,Automated screen,,8592,24881930,1908,1801,85,,,34,-0.6,0.6,23,0,8,0,0,0
+B08597,Pawilon II,office,Automated screen,,8597,996675149,1510,4042,85,,,34,-0.5,0.5,24,0,4,1,0,0
+B08718,Szerokie Bary,yes,Automated screen,Too few unmasked cells for the height screen.,8718,888765994,2993,3309,85,,,13,1.8,1.8,25,11,0,1,0,0
+B08921,Stajnia,retail,Automated screen,Too few unmasked cells for the height screen.,8921,383149356,892,4336,85,,,20,0.4,0.4,13,0,0,5,0,0
+B09076,Pijana Wiśnia,retail,Automated screen,Too few unmasked cells for the height screen.,9076,424381950,628,2233,85,,,29,-0.1,0.5,24,0,11,3,0,8
+B09089,"Ekspedycja MZA ""Plac Hallera""",outbuilding,Automated screen,Too few unmasked cells for the height screen.,9089,278760647,3134,66,85,,,23,0.1,0.1,20,0,5,3,0,5
+B09123,Chata Numinosum,detached,Automated screen,Too few unmasked cells for the height screen.,9123,194448962,1793,4137,85,,,26,-0.1,0.2,58,0,1,2,0,0
+B09183,Ambasada Muzyki Tradycyjnej,detached,Automated screen,Too few unmasked cells for the height screen.,9183,194448959,1724,4103,85,,,23,0.2,0.2,61,0,8,0,0,0
+B09188,Państwomiasto,detached,Automated screen,Too few unmasked cells for the height screen.,9188,194448954,1755,4092,85,,,20,-0.4,0.5,53,0,1,0,0,0
+B09365,Żuraw mandżurski,yes,Automated screen,Too few unmasked cells for the height screen.,9365,852779742,2890,292,85,,,13,0.5,0.5,36,1,0,0,0,0
+B09410,Foto Express,retail,Automated screen,Too few unmasked cells for the height screen. The camera is clamped near the map edge.,9410,303482099,3945,3242,85,,,11,0.4,0.4,25,0,0,5,0,0
+B09472,Fioletowy Dom,semidetached_house,Automated screen,Too few unmasked cells for the height screen.,9472,152319333,3780,3902,85,,,25,0.4,0.4,22,0,0,0,0,0
+B09552,Puszczyk Mszarny,aviary,Automated screen,Too few unmasked cells for the height screen.,9552,41461189,2820,155,85,,,19,1.2,1.2,31,0,0,0,0,1
+B09596,Dawna portiernia,yes,Automated screen,Too few unmasked cells for the height screen.,9596,445070330,3512,1617,85,,,24,-0.0,0.0,17,13,0,1,0,0
+B09635,Rotacyjny Dom Kultury,detached,Automated screen,Too few unmasked cells for the height screen.,9635,194448957,1723,4139,85,,,15,-0.2,0.2,67,0,0,0,0,1
+B09650,Aayat Kebab,retail,Automated screen,Too few unmasked cells for the height screen.,9650,295437447,1336,3697,85,,,17,0.0,0.1,8,0,0,5,0,0
+B09691,Miejskie Pszczoły,detached,Automated screen,Too few unmasked cells for the height screen.,9691,194448964,1777,4063,85,,,16,-1.0,1.0,47,0,1,1,0,0
+B09746,Towarzystwo Polska-Finlandia,detached,Automated screen,Too few unmasked cells for the height screen.,9746,194448937,1870,4056,85,,,17,-8.7,8.7,48,0,0,1,0,0
+B09747,Solatorium,detached,Automated screen,Too few unmasked cells for the height screen.,9747,194448965,1765,4116,85,,,16,-0.2,0.3,56,0,1,0,0,0
+B09792,Ladom,detached,Automated screen,Too few unmasked cells for the height screen.,9792,194448992,1792,3962,85,,,14,-0.1,0.2,44,0,0,0,0,0
+B09807,La Viet,yes,Automated screen,Too few unmasked cells for the height screen.,9807,251459981,556,3518,85,,,12,-9.4,9.4,16,0,1,1,0,4
+B09935,roof_3,roof,Automated screen,Too few unmasked cells for the height screen.,9935,13125580,355,2163,85,,,15,0.3,0.3,1,0,6,5,0,3
+B09945,Tężnia solankowa,yes,Automated screen, The camera is clamped near the map edge.,9945,960187154,3321,13,85,,,60,0.1,0.1,23,0,30,3,0,2
+B09988,Fundacja Bullerbyn,detached,Automated screen,Too few unmasked cells for the height screen.,9988,194448982,1750,3980,85,,,14,-0.2,0.2,50,0,0,0,0,0
+B10020,Chopin's Room,yes,Automated screen,,10020,628931614,1720,1937,85,,,51,0.0,0.5,12,0,12,5,0,1
+B10079,Towarzystwo Opieki nad Zabytkami,detached,Automated screen,Too few unmasked cells for the height screen.,10079,194448983,1751,4024,85,,,13,-0.2,0.2,48,0,0,0,0,0
+B10083,Autonomiczna Przestrzeń Edukacyjna,detached,Automated screen,Too few unmasked cells for the height screen.,10083,194448984,1738,4034,85,,,12,-0.3,0.3,53,0,1,0,0,0
+B10092,Zaczarowany Ogród,detached,Automated screen,Too few unmasked cells for the height screen.,10092,964391300,1727,4122,85,,,13,-0.1,0.4,66,0,0,0,0,1
+B10128,Przystanek Wisła,commercial,Automated screen,Too few unmasked cells for the height screen.,10128,131479138,2668,614,85,,,11,-12.1,12.1,39,0,1,0,0,2
+B10145,Samo Centrum,retail,Automated screen,Too few unmasked cells for the height screen.,10145,259911051,871,2702,85,,,15,-0.4,0.4,18,0,2,0,0,0
+B10153,Plac Hallera,yes,Automated screen,,10153,278762398,3167,124,85,,,54,0.2,0.2,18,0,0,5,0,6
+B10158,Ruch,kiosk,Automated screen,Too few unmasked cells for the height screen.,10158,225658551,1835,1899,85,,,16,0.4,0.4,21,0,59,5,0,6
+B10163,Wentylatornia V14,service,Automated screen,,10163,305768752,3310,2108,85,,,51,0.0,0.4,20,0,0,0,0,0
+B10182,Wentylatornia szlakowa V-13,service,Automated screen,,10182,7437508,2259,2273,85,,,54,0.0,0.1,12,0,2,2,0,1
+B10236,roof_1,roof,Automated screen,,10236,13118502,310,2128,85,,,53,-0.0,0.6,1,0,3,6,0,8
+B10310,Piekarnia Warszawska,commercial,Automated screen,,10310,94014531,183,804,85,,,46,-0.3,0.3,12,0,0,2,0,0
+B10376,Va Bene,retail,Automated screen,,10376,316613218,926,3837,85,,,49,-0.0,0.3,10,0,0,4,0,2
+B10429,Orzeł bielik,aviary,Automated screen,Too few unmasked cells for the height screen.,10429,41461159,2755,132,85,,,13,0.4,0.4,40,3,3,0,0,0
+B10436,Tężnia solankowa,yes,Automated screen,Too few unmasked cells for the height screen.,10436,1012154009,3235,994,85,,,11,-0.4,0.4,17,0,8,0,0,0
+B10444,Tadeusz Kościuszko,yes,Automated screen,Too few unmasked cells for the height screen.,10444,337848189,808,1603,85,,,10,7.0,7.0,37,0,22,1,0,0
+B10488,roof_8,roof,Automated screen,,10488,13160116,228,2214,85,,,44,1.1,1.4,10,0,5,3,0,3
+B10492,roof_6,roof,Automated screen,,10492,13149821,290,2254,85,,,40,0.2,0.9,1,0,5,5,0,6
+B10495,roof_4,roof,Automated screen,,10495,13134402,352,2210,85,,,46,0.2,0.4,1,0,3,5,0,5
+B10547,Chałka Kawiarnia Bistro,retail,Automated screen,Too few unmasked cells for the height screen. The camera is clamped near the map edge.,10547,1154999230,3948,3500,85,,,12,0.5,0.5,22,0,0,9,0,0
+B10690,Altana ogrodowa,summer_house,Automated screen,,10690,423475731,1351,937,85,,,41,0.7,0.7,28,0,0,2,0,0
+B10740,Praski Ogródek,retail,Automated screen,,10740,304904542,3287,1077,85,,,41,0.2,0.2,16,0,5,3,0,5
+B10902,Schöller,yes,Automated screen,,10902,462904511,1555,4185,85,,,39,-0.1,0.1,30,0,20,2,0,3
+B11037,Solace,yes,Automated screen,"Inspect adjacent structures, canopy and the roof profile before interpreting the height difference.",11037,793924712,476,4069,85,,,36,-5.3,5.3,17,0,7,3,0,2
+B11042,Pawilon studni,yes,Automated screen,,11042,438036603,2134,3122,85,,,38,0.6,0.7,66,12,11,0,0,5
+B11157,No.37 Apparel,retail,Automated screen,,11157,922640489,2327,3895,85,,,36,0.1,0.2,18,0,0,6,0,5
+B11159,roof_5,roof,Automated screen,,11159,13108512,327,2252,85,,,32,0.0,0.8,1,0,2,4,0,7
+B11306,roof_11,roof,Automated screen,,11306,13092200,268,2122,85,,,32,-0.1,0.5,2,0,8,3,0,6
+B11308,roof_7,roof,Automated screen,,11308,13108313,268,2252,85,,,33,-0.0,0.7,4,0,7,2,0,4
+B11332,Pergola Laura,roof,Automated screen,,11332,1192417849,2391,1819,85,,,31,-0.0,0.3,8,0,12,0,0,1
+B11377,Pergola Petrarka,roof,Automated screen,,11377,1192417844,2407,1817,85,,,30,-0.9,0.9,11,0,12,0,0,0
+B11407,Kępa Kwiatów,retail,Automated screen,Too few unmasked cells for the height screen.,11407,291923751,3885,3264,85,,,28,-0.2,0.3,32,0,1,5,0,0
+B11419,Stacja Gazowa Nowy Zjazd,service,Automated screen,"Inspect adjacent structures, canopy and the roof profile before interpreting the height difference.",11419,62300475,2113,1200,85,,,30,-8.8,8.8,25,0,0,0,0,0
+B11432,Kebab Super King,retail,Automated screen,Too few unmasked cells for the height screen.,11432,279654883,308,1324,85,,,28,-0.2,0.2,18,0,0,4,0,1
+B11451,Bao Anh,retail,Automated screen,Too few unmasked cells for the height screen.,11451,1039573230,230,1199,85,,,28,-6.4,6.4,8,0,1,4,0,3
+B11523,Warzywa owoce,retail,Automated screen,Too few unmasked cells for the height screen.,11523,318195930,3411,1338,85,,,26,-0.1,0.1,5,0,0,1,0,0
+B11533,Wentylatornia V16,service,Automated screen,Too few unmasked cells for the height screen.,11533,673173754,3750,259,85,,,27,0.0,0.1,25,0,4,0,0,4
+B11584,Pielmieni Deli,retail,Automated screen,Too few unmasked cells for the height screen.,11584,127569050,629,3877,85,,,26,-5.8,5.8,35,0,12,3,0,5
+B11604,Tylko Ona,yes,Automated screen,Too few unmasked cells for the height screen.,11604,1188217298,175,759,85,,,24,0.0,0.2,15,0,0,1,0,0
+B11638,Jedna Miłość,retail,Automated screen,Too few unmasked cells for the height screen.,11638,834242780,100,1872,85,,,24,0.5,0.5,25,0,0,0,0,2
+B11671,Na Francuskiej,retail,Automated screen,Too few unmasked cells for the height screen. The camera is clamped near the map edge.,11671,495206087,3942,3368,85,,,20,-0.1,0.2,31,0,1,4,0,0
+B11728,BeKeF,retail,Automated screen,Too few unmasked cells for the height screen.,11728,427991453,246,2395,85,,,22,-10.5,10.5,8,0,6,1,0,1
+B11832,Zamkowa,kiosk,Automated screen,Too few unmasked cells for the height screen.,11832,404216451,1787,1003,85,,,21,0.4,0.4,2,0,2,1,0,1
+B11988,Premium Second Hand,retail,Automated screen,Too few unmasked cells for the height screen.,11988,739681700,2476,2476,85,,,21,0.4,0.4,8,0,0,0,0,0
+B12041,Handroll,retail,Automated screen,Too few unmasked cells for the height screen. The camera is clamped near the map edge.,12041,305150672,3942,3220,85,,,20,0.2,1.2,22,0,0,4,0,0
+B12109,Bosko,retail,Automated screen,Too few unmasked cells for the height screen.,12109,1518083478,3023,863,85,,,18,0.0,0.0,29,0,3,1,0,11
+B12246,Zdrowa Stopa,retail,Automated screen,Too few unmasked cells for the height screen.,12246,948482732,890,3917,85,,,19,-0.0,0.0,6,0,0,6,0,5
+B12284,Shawarma House,retail,Automated screen,Too few unmasked cells for the height screen. The camera is clamped near the map edge.,12284,834242784,53,1870,85,,,18,-9.0,9.0,24,0,0,1,0,2
+B12299,OKruch,kiosk,Automated screen,Too few unmasked cells for the height screen.,12299,328674314,1848,1116,85,,,17,0.2,0.2,1,0,11,0,0,6
+B12302,Vape & CBD,retail,Automated screen,Too few unmasked cells for the height screen.,12302,335690286,889,3921,85,,,17,0.2,0.4,5,0,0,6,0,5
+B12370,Lussi,retail,Automated screen,Too few unmasked cells for the height screen.,12370,237839064,754,2808,85,,,18,0.0,0.1,0,0,0,4,0,2
+B12498,ZOO,outbuilding,Automated screen,Too few unmasked cells for the height screen.,12498,584751939,3060,314,85,,,15,-8.9,8.9,30,2,0,1,0,1
+B12584,Fresh-Market,kiosk,Automated screen,Too few unmasked cells for the height screen.,12584,281174824,3019,864,85,,,13,0.0,0.1,30,0,3,1,0,11
+B12600,Per Artem Ad Deum,kiosk,Automated screen,Too few unmasked cells for the height screen.,12600,338647743,1653,591,85,,,12,0.6,1.6,7,0,0,4,0,1
+B12639,Jak Dawniej,kiosk,Automated screen,Too few unmasked cells for the height screen.,12639,279664601,341,1116,85,,,12,0.1,0.1,7,0,0,2,0,2
+B12770,Kołacze,kiosk,Automated screen,Too few unmasked cells for the height screen.,12770,1029028330,1718,1418,85,,,10,3.0,3.0,12,1,3,3,0,0
+B12780,Chance,kiosk,Automated screen,Too few unmasked cells for the height screen.,12780,825462224,1748,1277,85,,,10,3.0,3.0,11,0,11,0,0,4
+B12783,Automatyczna toaleta miejska,toilets,Automated screen,Too few unmasked cells for the height screen.,12783,1201210007,1592,4296,85,,,10,-13.7,13.7,37,0,2,0,0,2
+B12835,Miś,kiosk,Automated screen,Too few unmasked cells for the height screen.,12835,825403088,1748,1970,85,,,8,3.0,3.0,5,0,9,5,0,1
+B13112,Krzyż Papieski,plinth,Automated screen,Too few unmasked cells for the height screen.,13112,238663499,1560,1664,85,,,1,10.0,10.0,2,0,0,0,0,0
