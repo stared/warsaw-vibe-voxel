@@ -77,7 +77,10 @@ export class PlaceSearch {
     for (const it of this.items) {
       if (!words.every((w) => it.key.includes(w))) continue;
       const i = it.key.indexOf(q), j = it.key.indexOf(words[0]);
-      const rank = i === 0 ? 0 : i > 0 && it.key[i - 1] === ' ' ? 1 : j === 0 ? 2 : 3;
+      // A featured word match like Warszawa Centralna should beat a longer
+      // prefix such as Centralna Biblioteka, while exact names always win.
+      const word = i > 0 && it.key[i - 1] === ' ';
+      const rank = fold(it.name) === q ? -1 : i === 0 || (it.featured && word) ? 0 : word ? 1 : j === 0 ? 2 : 3;
       out.push([rank * 1e5 + it.order, it]);
     }
     return out.sort((a, b) => a[0] - b[0]).slice(0, this.max).map((r) => r[1]);
