@@ -22,13 +22,22 @@ export class PlaceSearch {
   private hits: Indexed[] = [];
   private sel = 0;
 
-  constructor(host: HTMLElement, placeholder: string, private readonly max = 9) {
-    const box = el('div', 'search', `<input type="text" spellcheck="false" autocomplete="off" placeholder="${placeholder}"><button class="x" title="Clear">✕</button><ol></ol>`, host);
+  constructor(host: HTMLElement, placeholder: string, private readonly max = 12) {
+    const box = el('div', 'search', `<input type="text" spellcheck="false" autocomplete="off" aria-label="Search Warsaw" role="combobox" aria-controls="places" aria-autocomplete="list" aria-expanded="false"><button class="x" aria-label="Clear search">✕</button><ol id="places" role="listbox" aria-label="Places"></ol>`, host);
     this.input = $<HTMLInputElement>('input', box);
+    this.input.placeholder = placeholder;
     this.list = $<HTMLOListElement>('ol', box);
-    this.input.addEventListener('input', () => { this.sel = 0; this.render(); });
+    // Keep focus while pressing a result. A touch scroll must not select it.
+    box.addEventListener('mousedown', e => {
+      if ((e.target as Element).closest('li, button')) e.preventDefault();
+    });
+    this.input.addEventListener('input', () => { this.sel = 0; this.list.scrollTop = 0; this.render(); });
     this.input.addEventListener('focus', () => this.render());
-    this.input.addEventListener('blur', () => setTimeout(() => { this.list.innerHTML = ''; }, 150));
+    this.input.addEventListener('blur', () => {
+      this.list.replaceChildren();
+      this.input.setAttribute('aria-expanded', 'false');
+      this.input.removeAttribute('aria-activedescendant');
+    });
     $('.x', box).addEventListener('click', () => { this.input.value = ''; this.sel = 0; this.input.focus(); this.render(); });
     this.input.addEventListener('keydown', (e) => {
       e.stopPropagation();
@@ -50,11 +59,14 @@ export class PlaceSearch {
       else first.set(k, { ...it, alts: [it.alt ?? '', it.kind] });
     }
     this.items = [...first.values()].map((it, i) => ({ ...it, key: fold(`${it.name} ${it.alts.join(' ')}`), order: i }));
+    if (this.input === document.activeElement) this.render();
   }
 
   private move(d: number) {
+    if (!this.hits.length) return;
     this.sel = Math.min(Math.max(this.sel + d, 0), this.hits.length - 1);
     this.render();
+    this.list.children[this.sel]?.scrollIntoView({ block: 'nearest' });
   }
 
   // every word must appear, in any order; whole-name and word-start matches first
@@ -73,14 +85,20 @@ export class PlaceSearch {
 
   private render() {
     this.hits = this.find(this.input.value);
-    if (!this.hits.length && this.input.value.trim()) { this.list.innerHTML = '<li class="none">no places match — try a street or building name</li>'; return; }
+    this.input.setAttribute('aria-expanded', 'true');
+    this.input.removeAttribute('aria-activedescendant');
+    if (!this.hits.length && this.input.value.trim()) { this.list.innerHTML = '<li class="none" role="option" aria-disabled="true">No matches. Try a street or building name.</li>'; return; }
     this.list.replaceChildren();
     this.hits.forEach((it, i) => {
       const row = el('li', i === this.sel ? 'sel' : '', '', this.list);
       row.dataset.i = String(i);
+      row.id = 'place-' + i;
+      row.setAttribute('role', 'option');
+      row.setAttribute('aria-selected', String(i === this.sel));
+      if (i === this.sel) this.input.setAttribute('aria-activedescendant', row.id);
       el('span', '', '', row).textContent = it.name;
-      el('em', '', '', row).textContent = it.kind === 'yes' ? '' : it.kind;
-      row.addEventListener('mousedown', (e) => { e.preventDefault(); this.pick(it); });
+      el('em', '', '', row).textContent = it.kind === 'yes' ? '' : it.kind.replaceAll('_', ' ');
+      row.addEventListener('click', () => this.pick(it));
     });
   }
 

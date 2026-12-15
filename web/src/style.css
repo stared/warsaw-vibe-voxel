@@ -128,3 +128,8 @@ body:not(.loading) #bar { transition: opacity .12s 1.2s; }
 #recovery { position: fixed; z-index: 20; top: 50%; left: 50%; transform: translate(-50%, -50%);
   width: min(90vw, 360px); background: #222630; color: white; padding: 18px; border-radius: 12px; font-size: 15px; }
 #recovery button { display: block; margin-top: 12px; padding: 8px 14px; cursor: pointer; }
+
+#bar .search ol { max-height: min(52dvh, 360px); overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+#bar .search li { min-height: 32px; align-items: center; }
+#bar .search li.sel { background: #476074; }
+#bar .search li em { font-size: 11px; }
