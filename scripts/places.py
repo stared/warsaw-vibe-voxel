@@ -95,7 +95,7 @@ for tags, facts, poly in jazdow.houses(osm):
     inside_ = [t["name"] for _, t, pt in osm.nodes if t.get("name") and poly.buffer(1.5).contains(pt)]
     alt = " ".join([facts["alt"], *[n for n in inside_ if n != name]])
     c = poly.representative_point()
-    for k in [k for k, r in best.items() if k[0] in [name, *inside_] and (r[2] - c.x) ** 2 + (r[3] - c.y) ** 2 < 30 ** 2]:
+    for k in [k for k, r in best.items() if k[0] in [name, tags.get("name"), *inside_] and (r[2] - c.x) ** 2 + (r[3] - c.y) ** 2 < 30 ** 2]:
         del best[k]
     add(name, "ruins" if tags["building"] == "ruins" else "domek fiński", poly, alt)
     domki.append(poly)

@@ -28,7 +28,9 @@ def houses(osm):
             continue
         address = f"Jazdów {number}"
         group = GROUPS.get(number.lower(), {})
-        name = group.get("name") or tags.get("name") or address
+        # Keep unconfirmed occupants as aliases. The association at 5A/3
+        # also has a separately mapped office under the same name.
+        name = group.get("name", address)
         kind = "fire-damaged ruins" if tags["building"] == "ruins" else group.get("kind", "Finnish house")
         aliases = [address, "domek fiński domki fińskie Finnish house", group.get("alt"), group.get("en"), tags.get("name")]
         if name != address:
