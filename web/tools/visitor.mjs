@@ -113,10 +113,16 @@ try {
   await capture(mobile, 'portrait-rain');
   await mobile.unroute(palacePack);
 
+  await mobile.route('**/data/places.json', route => route.abort());
   await mobile.reload({ waitUntil: 'domcontentloaded' });
   await mobile.waitForFunction(() => window.__ready && window.__three.city().complete);
   await selected(mobile, 'zlota44');
   assert.equal(new URL(mobile.url()).searchParams.get('weather'), 'rain');
+  const search = mobile.getByRole('combobox');
+  await search.fill('nowhere-unknown');
+  await mobile.getByText('Only landmarks are available.', { exact: false }).waitFor();
+  await search.fill('centralna');
+  await mobile.getByRole('option', { name: /Warszawa Centralna/ }).first().waitFor();
   await mobile.route(palacePack, route => route.abort());
   await mobile.goto(base + '?view=pkin&date=invalid&hour=bad&weather=constructor', { waitUntil: 'domcontentloaded' });
   await mobile.getByRole('button', { name: 'Reload map' }).waitFor();

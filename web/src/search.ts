@@ -20,6 +20,7 @@ export class PlaceSearch {
   private readonly list: HTMLOListElement;
   private items: Indexed[] = [];
   private hits: Indexed[] = [];
+  private emptyMessage = 'Loading more places…';
   private sel = 0;
 
   constructor(host: HTMLElement, placeholder: string, private readonly max = 12) {
@@ -51,7 +52,10 @@ export class PlaceSearch {
   }
 
   // one entry per name: the first (a view or landmark) wins and takes the others' alternative names
-  setItems(items: SearchItem[]) {
+  setItems(items: SearchItem[], status: 'loading' | 'ready' | 'offline') {
+    this.emptyMessage = status === 'loading' ? 'Loading more places…' :
+      status === 'offline' ? 'Only landmarks are available. Reload the map to search all places.' :
+      'No matches. Try a street or building name.';
     const first = new Map<string, SearchItem & { alts: string[] }>();
     for (const it of items) {
       const k = fold(it.name), f = first.get(k);
@@ -88,10 +92,17 @@ export class PlaceSearch {
 
   private render() {
     this.hits = this.find(this.input.value);
+    this.sel = Math.min(this.sel, Math.max(0, this.hits.length - 1));
     this.input.setAttribute('aria-expanded', 'true');
     this.input.removeAttribute('aria-activedescendant');
-    if (!this.hits.length && this.input.value.trim()) { this.list.innerHTML = '<li class="none" role="option" aria-disabled="true">No matches. Try a street or building name.</li>'; return; }
     this.list.replaceChildren();
+    if (!this.hits.length && this.input.value.trim()) {
+      const row = el('li', 'none', '', this.list);
+      row.setAttribute('role', 'option');
+      row.setAttribute('aria-disabled', 'true');
+      row.textContent = this.emptyMessage;
+      return;
+    }
     this.hits.forEach((it, i) => {
       const row = el('li', i === this.sel ? 'sel' : '', '', this.list);
       row.dataset.i = String(i);
