@@ -50,9 +50,19 @@ try {
   browser = await chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--ignore-gpu-blocklist',
     ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])] });
   const page = await pageFor(1200, 750);
+  await page.route('**/data/places.json', async route => {
+    const response = await route.fetch();
+    const json = await response.json();
+    json.places.push(['Sample <b>shop</b>', 'cafe', 750, 2510, 20, '']);
+    await route.fulfill({ response, json });
+  });
   await open(page, 'overview');
   await capture(page, 'overview');
   const input = page.getByRole('combobox');
+  await input.fill('Sample <b>');
+  await page.getByRole('option', { name: /Sample <b>shop<\/b>/ }).waitFor();
+  assert.equal(await page.locator('#places b').count(), 0);
+  await input.press('Escape');
   for (const [key, query] of Object.entries({ pkin: 'pkin', zlota44: 'zlota 44', station: 'centralna', vistula: 'vistula', stadium: 'pge narodowy' })) {
     await input.fill(query);
     await page.keyboard.press('Enter');
@@ -67,15 +77,17 @@ try {
     }
     if (key === 'pkin') await inFrame(page, [[749, 280, 2509], [749, 44, 2509]]);
     if (key === 'zlota44') await inFrame(page, [[486, 233, 2501], [486, 41, 2501]]);
-    if (key === 'vistula') await inFrame(page, [[3000, 100, 2080]]);
+    if (key === 'vistula') {
+      await inFrame(page, [[3000, 100, 2080]]);
+      await page.getByRole('slider', { name: 'Vistula water level' }).waitFor();
+      for (const width of [1200, 320]) {
+        await page.setViewportSize({ width, height: 750 });
+        assert.ok(await page.locator('#scene .val, #bar .tools').evaluateAll(nodes =>
+          nodes.every(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)));
+      }
+      await page.setViewportSize({ width: 1200, height: 750 });
+    }
   }
-  await page.getByRole('slider', { name: 'Vistula water level' }).waitFor();
-  for (const width of [1200, 320]) {
-    await page.setViewportSize({ width, height: 750 });
-    assert.ok(await page.locator('#scene .val').evaluateAll(nodes =>
-      nodes.every(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)));
-  }
-  await page.setViewportSize({ width: 1200, height: 750 });
   await page.getByRole('button', { name: 'Help' }).click();
   await page.getByRole('button', { name: 'Graphics settings' }).click();
   const detail = page.getByRole('slider', { name: 'Map detail' });
