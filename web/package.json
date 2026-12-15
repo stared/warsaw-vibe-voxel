@@ -8,7 +8,8 @@
     "preview": "vite preview",
     "shot": "node tools/shot.mjs",
     "check": "tsc --noEmit",
-    "check:data": "node tools/check-data.mjs"
+    "check:data": "node tools/check-data.mjs",
+    "check:visitor": "node tools/visitor.mjs"
   },
   "dependencies": {
     "n8ao": "^2.0.1",

@@ -1,0 +1,105 @@
+// Run after pnpm build. Set OUT to keep the screenshots in a chosen directory.
+import assert from 'node:assert/strict';
+import { mkdirSync, mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { chromium } from 'playwright-core';
+import { preview } from 'vite';
+
+const out = process.env.OUT ?? mkdtempSync(join(tmpdir(), 'warsaw-views-'));
+mkdirSync(out, { recursive: true });
+const meta = JSON.parse(readFileSync('dist/data/meta.json'));
+const server = await preview({ preview: { host: '127.0.0.1', port: 0 } });
+const base = server.resolvedUrls.local[0];
+const errors = [];
+let browser;
+async function pageFor(width, height, touch = false) {
+  const page = await browser.newPage({ viewport: { width, height }, isMobile: touch, hasTouch: touch });
+  page.on('pageerror', error => errors.push(error.message));
+  page.setDefaultTimeout(15000);
+  return page;
+}
+const open = async (page, view, hour = 9) => {
+  await page.goto(`${base}?view=${view}&date=10-12&hour=${hour}`, { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => window.__ready && window.__three.city().complete, null, { timeout: 90000 });
+};
+async function capture(page, name) {
+  await page.waitForFunction(() => {
+    const s = window.__streamer;
+    return s.inflight === 0 && !s.queue.length && window.__three.city().settled;
+  }, null, { timeout: 60000 });
+  await page.waitForTimeout(650);
+  assert.equal(await page.locator('#recovery').count(), 0);
+  assert.ok(await page.evaluate(() => window.__three.renderer.info.render.triangles > 10000));
+  await page.screenshot({ path: join(out, name + '.jpg'), quality: 93 });
+}
+async function selected(page, key) {
+  await page.waitForFunction(target => window.__three.controls.target.toArray()
+    .every((x, i) => Math.abs(x - target[i]) < .02), meta.views[key].target);
+}
+async function inFrame(page, points) {
+  const coords = await page.evaluate(points => points.map(p => {
+    const c = window.__three.camera;
+    return c.position.clone().fromArray(p).project(c).toArray();
+  }), points);
+  for (const [x, y, z] of coords)
+    assert.ok(Math.abs(x) < .98 && Math.abs(y) < .98 && z < 1, JSON.stringify(coords));
+}
+
+try {
+  browser = await chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--ignore-gpu-blocklist',
+    ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])] });
+  const page = await pageFor(1200, 750);
+  await open(page, 'overview');
+  await capture(page, 'overview');
+  const input = page.getByRole('combobox');
+  for (const [key, query] of Object.entries({ pkin: 'pkin', zlota44: 'zlota 44', station: 'centralna', vistula: 'vistula', stadium: 'pge narodowy' })) {
+    await input.fill(query);
+    await page.keyboard.press('Enter');
+    await selected(page, key);
+    await capture(page, key);
+    if (key === 'pkin') await inFrame(page, [[749, 280, 2509], [749, 44, 2509]]);
+    if (key === 'zlota44') await inFrame(page, [[486, 233, 2501], [486, 41, 2501]]);
+    if (key === 'vistula') await inFrame(page, [[3000, 100, 2080]]);
+  }
+  await page.getByRole('button', { name: 'Help' }).click();
+  await page.getByRole('button', { name: 'Graphics settings' }).click();
+  const detail = page.getByRole('slider', { name: 'Map detail' });
+  await detail.press('Home');
+  await page.waitForFunction(() => window.__three.level() === 0 && window.__streamer.nodes.size < 100);
+  assert.ok(await page.evaluate(() => window.__three.city().realTris > 0));
+  await page.getByRole('button', { name: 'Help' }).click();
+  await capture(page, 'minimum');
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await page.locator('#hud .row').isVisible(), false);
+  await page.close();
+
+  const mobile = await pageFor(390, 844, true);
+  const palacePack = '**/packs/' + meta.tiles.packs['1/1_4'].id + '.bin';
+  let tries = 0;
+  await mobile.route(palacePack, route => ++tries === 1 ? route.abort() : route.continue());
+  await open(mobile, 'pkin');
+  assert.equal(tries, 2);
+  assert.ok(await mobile.evaluate(() => !!window.__streamer.nodes.get('1/5_19')?.mesh));
+  await capture(mobile, 'portrait');
+  await inFrame(mobile, [[749, 280, 2509], [749, 44, 2509]]);
+  await mobile.getByRole('button', { name: 'Time & weather' }).tap();
+  await mobile.getByRole('button', { name: 'Rain' }).tap();
+  await mobile.getByRole('button', { name: 'Labels' }).tap();
+  assert.equal(await mobile.locator('#labels').isVisible(), false);
+  await mobile.getByRole('combobox').tap();
+  await mobile.getByRole('option', { name: /Złota 44/ }).tap();
+  await selected(mobile, 'zlota44');
+  await capture(mobile, 'portrait-rain');
+  await mobile.unroute(palacePack);
+  await mobile.route(palacePack, route => route.abort());
+  await mobile.reload({ waitUntil: 'domcontentloaded' });
+  await mobile.getByRole('button', { name: 'Reload map' }).waitFor();
+  assert.equal(await mobile.evaluate(() => window.__streamer.nodes.get('1/5_19')?.state), 'failed');
+  assert.equal(await mobile.evaluate(() => window.__three.city().complete), false);
+  assert.deepEqual(errors, []);
+  console.log('Visitor checks passed. Screenshots in', out);
+} finally {
+  await browser?.close();
+  await server.close();
+}
