@@ -100,9 +100,9 @@ export class Labels {
       this.setLevel(L, L === this.picked || (innerWidth > 600 && d < 550) ? levelAt(d, L.far) : 0);
       [L.w, L.h] = L.dims[L.level];
       let fits = false, side = L.side, pinned = false;
-      // A pinned label over a tall landmark can obscure the very spire
-      // the visitor came to see. Keep its silhouette clear on narrow screens.
-      const behindPanel = narrow && under(x) && y < bar.bottom + STEM + L.h + 8;
+      // Moving a pin from behind the controls can put a name over a
+      // different landmark or even the river. Only shift a search result.
+      const behindPanel = under(x) && y < bar.bottom + STEM + L.h + 8;
       if (shown < limit && (!behindPanel || L === this.picked) && !L.occluded && inFront && x > -20 && x < innerWidth + 20 && this.gate(L.p.x, L.p.z)) {
         // the roof above the screen but the building in view: the label pinned to the top edge
         if (y < TOP + STEM + L.h && y > -innerHeight * 0.8) {
