@@ -7,8 +7,6 @@ garden that steps between terraces keeps its steps, and the LiDAR's bumps of pla
 that is a garden whole is drawn whole: one mostly covered by mapped lawns at one level (the Kubicki Arcades), or one
 in WHOLE that OSM maps no garden on (Kopernik), its beds, skylights and paths read off the ortho.
 """
-import json
-
 import numpy as np
 from affine import Affine
 from rasterio.features import rasterize
@@ -17,9 +15,11 @@ from scipy.sparse.csgraph import dijkstra
 from shapely.geometry import LineString
 from shapely.strtree import STRtree
 
+from phenology import leaf_tint
+
 M_LEAF, M_GLASS, M_GRASS = 3, 2, 8
 # the viewer tints every leaf voxel by the city's leaf colour: a bed in the ortho's colour is stored without it
-LEAF_TINT = np.array(json.load(open("web/public/data/phenology.json"))["leaf"])
+LEAF_TINT = np.array(leaf_tint())
 PLANTS = ["#76a24a", "#618f43", "#4f7c3c", "#689655", "#56834c"]  # the street trees' own greens (voxelize LEAVES)
 # roofs that are a garden whole though OSM maps none on them, and their paths: junctions read off the 2025 ortho (grid
 # x, y) or the OSM nodes where a ramp reaches the roof, each link routed along the ortho's paving between its ends.
