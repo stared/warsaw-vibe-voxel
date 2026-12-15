@@ -16,6 +16,7 @@ from scipy import ndimage
 from shapely.geometry import Point
 from shapely.strtree import STRtree
 
+import jazdow
 import landmarks
 from aoi import RAW, W, D
 from osm import to_grid
@@ -751,7 +752,7 @@ def greens(osm, labels, top_at, wd):
 
 def assemble(curated, osm, top_at):
     curated = list(curated)
-    for facts, poly in landmarks.jazdow_houses(osm):
+    for _, facts, poly in jazdow.houses(osm):
         p = poly.representative_point()
         curated.append(dict(facts, x=int(p.x), y=int(p.y), z=top_at(int(p.y), int(p.x))))
     wd = json.loads(NOTABLE.read_text())

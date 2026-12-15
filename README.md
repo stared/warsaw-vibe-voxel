@@ -188,7 +188,7 @@ Data the model is built from:
 - **Labels** (`scripts/notable.py`, `scripts/wikidata.py`, `scripts/labels.py`):
   - **[Wikidata](https://www.wikidata.org/)** ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)): the places on the map, their Polish and English names and official websites.
   - **[Wikimedia pageviews](https://wikimedia.org/api/rest_v1/)** for Polish and English Wikipedia, Oct 2025 – Sep 2026, to rank them.
-  - The groups in the Jazdów Finnish houses from the [Wolny Jazdów](https://jazdow.pl) map (Feb 2026) and the estate's 80th-anniversary programme (Aug 2025); websites checked by hand.
+  - Jazdów has 26 Finnish houses and one fire-damaged site (3/4) in the OSM data. Search and labels share the same addresses in `scripts/jazdow.py`. Group names draw on the [Wolny Jazdów](https://jazdow.pl) map (February 2026), the August 2025 anniversary programme and the [December 2026 programme](https://jazdow.pl/plakaty/aktualny.png) for Domek Pod Palmą (10/2).
 
 References used to check and curate details (these are not redistributed):
 - **[Wikimedia Commons](https://commons.wikimedia.org/)** photos of each landmark. They are compared side by side with renders: facades, colours, bridge structure.
