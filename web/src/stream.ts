@@ -119,7 +119,8 @@ export class TileStreamer implements ColumnSource {
   }
 
   reprioritize(prio: (n: TileNode) => number) {
-    for (const j of this.queue) if (!j.dataOnly && j.node.pinned <= performance.now()) j.prio = prio(j.node);
+    const now = performance.now();
+    for (const j of this.queue) if (!j.dataOnly && j.node.pinned <= now) j.prio = prio(j.node);
     this.dirty = true;
   }
 

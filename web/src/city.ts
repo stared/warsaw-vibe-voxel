@@ -99,13 +99,21 @@ export async function installCity({ streamer: S, uniforms: U, meta, scene, focus
   const lmPrio = new Map<number, number>();
   landmarks.forEach((b, j) => tilesOf[b].forEach((k) => { if (!lmPrio.has(k)) lmPrio.set(k, 1e6 - j); }));
 
+  const foliage = new Uint8Array(total);
   const seen = new Uint8Array(total), frustum = new THREE.Frustum(), box = new THREE.Box3(), pm = new THREE.Matrix4();
   const look = () => {
     camera.updateMatrixWorld();
     frustum.setFromProjectionMatrix(pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     for (let ty = 0; ty < d.ny; ty++) for (let tx = 0; tx < d.nx; tx++) {
       box.min.set(tx * T, 0, ty * T); box.max.set((tx + 1) * T, 330, (ty + 1) * T);
-      seen[index(tx, ty)] = frustum.intersectsBox(box) ? 1 : 0;
+      const i = index(tx, ty);
+      seen[i] = frustum.intersectsBox(box) ? 1 : 0;
+      // Trees and grass account for most vertex bytes. Keep a two-tile
+      // margin for shadows and turns, and retire distant greenery after 4 s.
+      box.min.x -= 2 * T; box.min.z -= 2 * T;
+      box.max.x += 2 * T; box.max.z += 2 * T;
+      box.max.y = 120;
+      foliage[i] = frustum.intersectsBox(box) ? 1 : 0;
     }
   };
   const away = (i: number, f: THREE.Vector3) => Math.hypot((i % d.nx + 0.5) * T - f.x, (Math.floor(i / d.nx) + 0.5) * T - f.z);
@@ -150,8 +158,8 @@ export async function installCity({ streamer: S, uniforms: U, meta, scene, focus
   S.pump();
 
   // the caption's parts of the long building stage: what you see, then rings around you
-  const progress = (f: THREE.Vector3, wanted: number, tilesNow: number, folNow: number) => {
-    const base = clay === 'none' ? 0 : n8, all = base + 2 * wanted;
+  const progress = (f: THREE.Vector3, wanted: number, tilesNow: number, folWanted: number, folNow: number) => {
+    const base = clay === 'none' ? 0 : n8, all = base + wanted + folWanted;
     if (stage === 4 && clay !== 'loading') { caption.finish('Foliage', all); return; }
     if (clay === 'loading' && claysIn < n8) { caption.show('Ground', claysIn, all); return; }
     if (stage >= 3) { caption.show('Foliage', base + wanted + folNow, all); return; }
@@ -184,9 +192,9 @@ export async function installCity({ streamer: S, uniforms: U, meta, scene, focus
     for (const n of [...S.nodes.values()]) {
       if (n.s !== 1 || n.state !== 'ready') continue;
       const i = index(n.tx, n.ty);
-      if (!want[i]) {
-        if (n.mesh && clay === 'ready') n.mesh.visible = false;
-        if (clay === 'ready' && now - n.used > 4000 && !(n.pinned > now)) {
+      if (!want[i] || (n.foliage && !foliage[i])) {
+        if (n.mesh && !want[i] && clay === 'ready') n.mesh.visible = false;
+        if ((n.foliage || clay === 'ready') && now - n.used > 4000 && !(n.pinned > now)) {
           if (counted.delete(n.key)) { if (n.foliage) folTile[i] = 0; else inTile[i] = 0; }
           S.free(n);
         }
@@ -203,16 +211,19 @@ export async function installCity({ streamer: S, uniforms: U, meta, scene, focus
         if (isLandmark.has(b) || stage >= 2) { show(b); changed = true; }
       }
     }
-    let wanted = 0, tilesNow = 0, folNow = 0;
-    for (let i = 0; i < total; i++) if (want[i]) { wanted++; tilesNow += inTile[i]; folNow += folTile[i]; }
+    let wanted = 0, tilesNow = 0, folWanted = 0, folNow = 0;
+    for (let i = 0; i < total; i++) if (want[i]) {
+      wanted++; tilesNow += inTile[i];
+      if (foliage[i]) { folWanted++; folNow += folTile[i]; }
+    }
     settled = tilesNow === wanted;
     if (stage === 1 && lmShown === landmarks.length) toStage2();
     if (stage === 2 && tilesNow === wanted) stage = U.uStage.value = 3;
     if (stage >= 3) for (let ty = 0; ty < d.ny; ty++) for (let tx = 0; tx < d.nx; tx++) {
       const i = index(tx, ty);
-      if (want[i] && inTile[i] && !folTile[i]) S.requestFoliage(tx, ty, prio(i, f));
+      if (want[i] && foliage[i] && inTile[i] && !folTile[i]) S.requestFoliage(tx, ty, prio(i, f));
     }
-    if (stage === 3 && folNow === wanted) stage = 4;
+    if (stage === 3 && folNow === folWanted) stage = 4;
     if (terrain && stage >= 2) terrain.dropUnder(inTile);
     if (terrain && stage >= 3 && whole) terrain.dispose();
     if (changed) shownTex.needsUpdate = true;
@@ -225,9 +236,13 @@ export async function installCity({ streamer: S, uniforms: U, meta, scene, focus
     if (clay === 'ready') {
       const key = flags.join('');
       if (key !== flagKey) { flagKey = key; flagTex.needsUpdate = true; }
-      S.dropQueued((n) => n.s === 8 || want[index(n.tx, n.ty)] > 0 || n.pinned > now);
     }
-    progress(f, wanted, tilesNow, folNow);
+    S.dropQueued(n => {
+      if (n.s === 8 || n.pinned > now) return true;
+      const i = index(n.tx, n.ty);
+      return !!want[i] && (!n.foliage || !!foliage[i]);
+    });
+    progress(f, wanted, tilesNow, folWanted, folNow);
     S.pump();
   };
 
