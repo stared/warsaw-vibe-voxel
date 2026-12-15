@@ -369,6 +369,24 @@ const SURFACE = `
     gRough = mix(gRough, mix(0.5, 0.03, pud), uWet * mix(0.5, 1.0, flat_));
   }
   if (uNight > 0.0) { // street lamps light what is near the ground; water reflects them instead
+    // Architectural lighting, limited to the surveyed structures and their
+    // materials. References in the README show the cool stays and lit panels.
+    if (cell.y > 21.0 && abs(cell.x - 2984.0) < 165.0 && abs(cell.z - 2090.0) < 65.0) {
+      // Most Świętokrzyski. The cable fan fades towards the deck.
+      if (m == ${MAT.SOLID} || m == ${MAT.CONCRETE}) {
+        float spot = mix(0.20, 0.90, smoothstep(21.0, 62.0, cell.y));
+        gEmissive += base * vec3(0.76, 0.86, 1.0) * spot * uNight;
+      }
+    }
+    if (cell.y > 30.0 && abs(cell.x - 3579.0) < 160.0 && abs(cell.z - 2621.0) < 174.0) {
+      // PGE Narodowy. Backlight the steel panels and pick out the masts.
+      if (m == ${MAT.METAL}) {
+        float panels = smoothstep(30.0, 39.0, cell.y) * (1.0 - smoothstep(53.0, 64.0, cell.y));
+        gEmissive += base * (vec3(0.12, 0.16, 0.22) + panels * vec3(0.96, 0.70, 0.84)) * uNight;
+      } else if (m == ${MAT.SOLID} && cell.y >= 55.0 && base.g > 0.65) {
+        gEmissive += base * vec3(0.025, 0.034, 0.05) * uNight;
+      }
+    }
     vec3 lm = texture2D(uLampMap, vVox.xz / uSize).rgb;
     float fall = clamp(1.0 - (vVox.y - gz) / 16.0, 0.0, 1.0);
     float up = m == ${MAT.LEAF} ? (vN.y < -0.5 ? 2.6 : 1.7) : 1.0;
