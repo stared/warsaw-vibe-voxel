@@ -47,6 +47,7 @@ const ceiling = phone ? 0.75e6 : Infinity;
 let level = 0.75;
 const budget = () => (level >= 1 ? ceiling : Math.min(ceiling, 0.2e6 * ((city?.cityTris ?? 14e6) / 0.2e6) ** level));
 const pixelsAt = (l: number) => Math.max(0.5, Math.min(1, 0.4 + 0.8 * l)) * Math.min(devicePixelRatio, 2);
+const caption = new Caption();
 const renderer = makeRenderer();
 if (statsEnabled) always({ gpu: gpu(renderer.getContext()), cores: navigator.hardwareConcurrency ?? null,
   memory: (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? null });
@@ -75,7 +76,6 @@ let preset: View | undefined;
 let fly: ((now: number) => void) | null = null;
 let barRect: DOMRect | null = null;
 let climate: Climate | null = null;
-const caption = new Caption();
 const perf = new Perf(setLevel);
 const back = el('button', 'back', '↑ Back to map', bar.el);
 back.onclick = () => nav.flyUp();
@@ -112,7 +112,13 @@ function showRecovery(message: string) {
 }
 
 function makeRenderer() {
-  const r = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  let r: THREE.WebGLRenderer;
+  try {
+    r = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  } catch (error) {
+    showRecovery('The 3D map needs WebGL 2. Enable hardware acceleration or try another browser.');
+    throw error;
+  }
   r.info.autoReset = false;
   r.setPixelRatio(pixelsAt(level));
   r.setSize(innerWidth, innerHeight);

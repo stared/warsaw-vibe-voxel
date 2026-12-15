@@ -98,6 +98,16 @@ try {
   assert.equal(await mobile.evaluate(() => window.__streamer.nodes.get('1/5_19')?.state), 'failed');
   assert.equal(await mobile.evaluate(() => window.__three.city().complete), false);
   assert.deepEqual(errors, []);
+  const unavailable = await browser.newPage();
+  await unavailable.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
+      return kind === 'webgl2' ? null : original.call(this, kind, ...args);
+    };
+  });
+  await unavailable.goto(base, { waitUntil: 'domcontentloaded' });
+  await unavailable.getByRole('alert').filter({ hasText: 'WebGL 2' }).waitFor();
+  assert.equal(await unavailable.locator('#loading').isVisible(), false);
   console.log('Visitor checks passed. Screenshots in', out);
 } finally {
   await browser?.close();
