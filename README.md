@@ -1,40 +1,69 @@
-# Warszawa Śródmieście in voxels
+# Warsaw in voxels
 
-A 3950 × 3150 m diorama of central Warsaw at 1 m voxels, anchored on the PKiN spire and rotated 21.5° to the Palace axes (so walls and the street grid are not staircased), in the style of MagicaVoxel renders (ephtracy). It covers:
-- the Palace of Culture and Science (PKiN), Złota 44, Złote Tarasy and the newly greened Złota
-- Warszawa Centralna station and the Rondo ONZ towers
-- Powiśle and the Vistula: Centrum Nauki Kopernik, Most Świętokrzyski and Most Poniatowskiego, the boulevards
-- Praga's bank with PGE Narodowy
-- north to Ogród Saski and Teatr Wielki, south past Trasa Łazienkowska (Politechnika, Plac Konstytucji, Sejm, Most Łazienkowski)
+[Explore central Warsaw in 3D](https://p.migdal.pl/warsaw-vibe-voxel/) · [Palace of Culture](https://p.migdal.pl/warsaw-vibe-voxel/?view=pkin&date=10-12&hour=9) · [Centralna at night](https://p.migdal.pl/warsaw-vibe-voxel/?view=station&date=10-12&hour=22) · [National Stadium](https://p.migdal.pl/warsaw-vibe-voxel/?view=stadium&date=06-10&hour=12)
 
-Golden hour, midday and night are presets on a time-of-day slider.
+Explore the streets around the Palace, cross the Vistula or follow a tram. The 3,950 × 4,430 m model reaches from the Old and New Towns to Trasa Łazienkowska, and from the Rondo ONZ towers to PGE Narodowy. Each detailed voxel measures one metre. The grid follows the Palace axes, rotated 21.5° to keep the central street grid straight.
+
+![The Palace of Culture and Science on an October morning, with map controls and labels](docs/palace.jpg)
+
+## Finding your way
+
+- **Search** for a place or select a suggested view. Try `pkin`, `zlota 44` or `centralna`. On a keyboard press `/`, use the arrow keys and press Enter. Selecting a viewpoint updates the address so you can share it.
+- **Move** by dragging. Right-drag to turn and scroll to zoom. On a touchscreen, pinch to zoom and turn with two fingers.
+- **Walk** takes you to a nearby street. Drag to look around and select a spot to walk there. Select a pedestrian, car or tram to follow it. Choose **↑ Map** or press Escape to fly up.
+- **Time & weather** changes the date, Warsaw local time and sky. Near the Vistula you can also change the river level. Weather, traffic and water levels are simulations.
+- **Labels** hides or shows place names. Select a name to visit the place. An explicit **Website ↗** link opens a separate tab.
+- **Help → Graphics settings** adjusts map detail. **Auto** adapts it to frame times. Pale blocks outside the detailed area gain colour as you approach.
+
+## Run locally
+
+Use Node.js 22.18 or newer, pnpm and a browser with WebGL 2. The map data is checked in. Local builds can leave `VITE_POSTHOG_PROJECT_TOKEN` and `VITE_BUILD` unset. Vite warns about the missing placeholders and the viewer skips analytics.
 
 ```sh
-cd web && pnpm install && pnpm dev     # http://localhost:5173  (?view=pkin&hour=22.6&tilt=0&ui=0)
+cd web
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-## Streaming (web/src/stream.ts)
+Open the local address printed by Vite. Try `?view=pkin&date=10-12&hour=9&ui=0` for a clean render.
 
-The city is in tiles (`web/public/data/tiles/{1,1f,8}/x_y.bin`): 128 × 128 cells of 1 m (buildings and ground;
-foliage in `1f`) or 8 m. One engine (`web/src/city.ts`) draws as much of the city at 1 m as a budget allows: triangles
-of 1 m buildings, city blocks nearest to the focus first (`scripts/zones.py`). On most computers the budget covers the
-whole map; where it does not (phones), the 8 m level stands in as clay, and a block turns real once every tile under it
-is in. Tiles are meshed in workers. The city's shadow map is redrawn only when the city or the light changes; traffic
-and people cast into a second one, every frame. The traffic simulation runs within ~900 m of the camera.
+## Verify a production build
 
-Older measurements, of a level-of-detail quadtree since removed (`tools/mem.mjs`, `tools/bench.mjs`, `tools/jank.mjs`,
-`tools/longtasks.mjs`; headless Chrome on an M-series Mac, same six views):
+From `web/`, run these in order.
 
-| | 1.5 km, all in memory | 4 × 3 km, streamed |
-|---|---|---|
-| total process memory | 1.84–2.28 GB | 1.87–2.07 GB |
-| JS heap | ~280 MB | 90–230 MB |
-| triangles on screen | 5.0 M | 3.1–6.2 M |
-| CPU at 60 fps | 52% of a core | 52% of a core |
-| frame time while flying between views, p99 | 16.8 ms | 16.8 ms |
-| first view fully loaded | 3.8 s | 2.7 s |
+```sh
+pnpm build
+pnpm check:data
+pnpm check:visitor
+```
 
-Blind A/B on 16 views of the old area: judges couldn't tell the two apart (7 vs 9, p = 0.8).
+The build type-checks the viewer. The data check verifies every deployed tile against its source, dimensions, palette indices, labels, block costs and traffic. The visitor check starts a local preview and uses installed Google Chrome with WebGL 2. It exercises desktop and touch controls, reloads a shared view and simulates network and graphics failures. Set `OUT` to choose where to save screenshots. Inspect the images for framing, detail and label placement. The checks use geometry and browser state, so they can miss visual regressions.
+
+## Streaming and detail
+
+The production build groups 2,190 independently compressed tiles into 146 files of up to 4 × 4 neighbours. The viewer fetches packs on demand and shares pending downloads. Workers unpack and mesh the requested tiles. Ground and buildings have a 1 m layer and an 8 m fallback. Grass and tree crowns use a separate 1 m layer, retained around the view with a 256 m margin for shadows and turns.
+
+The detail budget uses measured base mesh triangles allocated to city blocks by area. The block at the focus always gets priority, even if a single large landmark exceeds the budget. The phone budget tops out at 750,000 triangles, before foliage and moving objects. The city shadow map updates when geometry or lighting changes. Moving traffic and people use a separate shadow map.
+
+### Measuring a fixed view
+
+Run this from `web/` after the build. Set `DIST` to the path of another production build for a comparison.
+
+```sh
+pnpm bench:map 'cam=3172.5,225,2973.5,3579.5,58,2621.5&date=06-10&hour=12'
+```
+
+Local Chrome, 1,100 × 700, maximum desktop detail, looking at PGE Narodowy. Both builds used the same installed dependencies. Tile requests are cumulative from page load through the maximum detail measurement.
+
+| Metric | Baseline `9104d330f` | Updated viewer |
+|---|---:|---:|
+| Tile requests | 2,190 | 88 |
+| Tile response bodies | 16.4 MB | 7.7 MB |
+| Ground and building vertex attributes | 420.4 MB | 419.4 MB |
+| Foliage vertex attributes | 1,303.8 MB | 129.5 MB |
+| Median frame interval over 120 frames | 16.7 ms | 16.7 ms |
+
+Vertex sizes are estimates from the tile meshes. They exclude indices, textures, framebuffers, CPU column data and driver overhead. Actual usage varies with the view, hardware and detail setting. In the terminal, the second row shows minimum detail after the previous meshes retire.
 
 ## How the data is fused (scripts/)
 
@@ -43,7 +72,7 @@ Blind A/B on 16 views of the old area: judges couldn't tell the two apart (7 vs 
 | **GUGiK NMPT 2025** (LiDAR surface model, 0.5 m) | Building heights and roof shapes, tree crowns, parked vehicles |
 | **GUGiK NMT 2025** (terrain model, 1 m) | Ground relief, including the rail cut by Varso |
 | **GUGiK orthophoto 2025** (5 cm) | Roof colours, green roofs, foliage tones, vehicle colours, grass OSM doesn't map |
-| **OpenStreetMap** (fetched the day of the build) | Footprints and 3D parts, facade and roof colours and materials, road and sidewalk surfaces, bike paths, zebras, lane counts, tram tracks, 3 000+ trees, street lamps, shelters, fountains |
+| **OpenStreetMap** (cached or refreshed extract) | Footprints and 3D parts, facade and roof colours and materials, road and sidewalk surfaces, bike paths, zebras, lane counts, tram tracks, 3 000+ trees, street lamps, shelters, fountains |
 | **research.md** | Facts about what changed after the 2025 flight, with sources |
 
 Cross-checks that run at build time, logged to `data/debug/report.json`:
@@ -64,6 +93,8 @@ Curated details are in `scripts/landmarks.py`:
 - the PKiN Millennium Clock, on the plain shaft at ~170 m
 - the Złote Tarasy glass canopy
 - the Marriott's dark glass
+- the station canopy, glazed hall and illuminated lettering in `scripts/centralna.py`
+- the stadium membrane and 72 perimeter masts
 
 Labels (`scripts/labels.py`, `uv run python scripts/labels.py` refreshes them in `meta.json` from the cached build):
 - The curated landmarks in `scripts/landmarks.py`, including the groups in the Jazdów Finnish houses.
@@ -72,15 +103,36 @@ Labels (`scripts/labels.py`, `uv run python scripts/labels.py` refreshes them in
 
 ## Rebuild the data
 
+From the repository root, use uv, Python 3.13+ and Node.js. The first run downloads large survey files and needs tens of gigabytes of free disk space and memory. Rebuilding replaces generated files under `web/public/data`.
+
 ```sh
-sh scripts/build_data.sh      # ~11 GB of GUGiK downloads on first run (cached in data/raw), then ~6 min, ~26 GB RAM peak
+sh scripts/build_data.sh
 ```
 
+With a populated `data/raw`, use `REUSE_SURVEY=1 sh scripts/build_data.sh` to keep the OSM and GUGiK inputs. Other missing source caches can still require network access. The last step measures the meshes and writes the cost digest. For a tile-only change with unchanged block boundaries, run `uv run --locked python scripts/costs.py` before rebuilding the viewer.
+
 OSM comes from the daily Geofabrik extract for Mazowieckie, cut to the AOI by `scripts/osm_pbf.py` into the same JSON
-as Overpass `out geom(bbox)` (the 4 × 3 km query is too heavy for the public Overpass servers; `OVERPASS=1` uses them).
+as Overpass `out geom(bbox)` (the full query is too heavy for the public Overpass servers; `OVERPASS=1` uses them).
 GUGiK sheet ids come from the orthophoto index WFS (`PZGIK/ORTO/WFS/Skorowidze`).
 
+## Comparing the model to photographs
+
+Use the following viewpoints in the search box. Check the building silhouette with labels off, then turn them on to check that each pin belongs to its building.
+
+| View | What to check | Reference photographs |
+|---|---|---|
+| Pałac Kultury i Nauki | The spire stays above the clock and clear of the controls in portrait and landscape. | [Tower](https://commons.wikimedia.org/wiki/File:IMG_Pa%C5%82ac_Kultury_i_Nauki_5.jpg) |
+| Warszawa Centralna | The canopy projects beyond the glass hall. The sign is enlarged so the letters remain legible on a 1 m grid. | [Entrance](https://commons.wikimedia.org/wiki/File:Warszawa_Centralna_01.jpg), [side elevation](https://commons.wikimedia.org/wiki/File:Warszawa_Centralna_railway_station_2018.jpg) |
+| PGE Narodowy | Check the red and white exterior, roof opening and ring of angled masts. The label belongs over the stadium bowl. | [Exterior](https://commons.wikimedia.org/wiki/File:Stadion_Narodowy_-_panoramio.jpg), [night silhouette](https://commons.wikimedia.org/wiki/File:Stadion_narodowy_noc%C4%85.jpg) |
+| Vistula | Check the bridge pylon and cable fan against the far bank. | [Most Świętokrzyski](https://commons.wikimedia.org/wiki/File:Varsovio,_most_%C5%9Awi%C4%99tokrzyski_kaj_stadiono_3.jpeg) |
+| Złota 44 | The view should include the asymmetric crown. The voxel steps approximate the curved facade. | [View from the Palace](https://commons.wikimedia.org/wiki/File:Z%C5%82ota_44_from_Palace_of_Culture_and_Science_observation_deck.jpg) |
+
+| [Świętokrzyski Bridge at 22:00](docs/bridge-night.jpg) | [Stadium at 22:00](docs/stadium-night.jpg) |
+|---|---|
+| ![Bridge stays above the Vistula at night](docs/bridge-night.jpg) | ![Stadium masts and illuminated red and white panels](docs/stadium-night.jpg) |
+
 ## Known limits
+- Architectural lighting is an interpretation of the reference photographs. The stadium shows its red and white display every night.
 - Windows are procedural, generated in the shader from floor height and material. They are not real window positions.
 - OSM maps 44 of the 81 elms reported on Złota, and only those 44 are drawn.
 - OSM maps almost no lamps on the Vistula bridges; they get one every 32 m on each kerb (inferred, like Złota's).
@@ -91,7 +143,7 @@ GUGiK sheet ids come from the orthophoto index WFS (`PZGIK/ORTO/WFS/Skorowidze`)
 
 ## Curating a building (scripts/overrides.json)
 
-Hand-curated detail goes in **one data file, keyed by OSM id**, never as one-off code. Each entry can set:
+Use **overrides.json**, keyed by OSM id, for standard facade and roof details. Each entry can set:
 - facade zones along the footprint's long axis
 - wall and roof colour and material
 - a crown or sign band
@@ -150,7 +202,7 @@ Software:
 
 ## Usage stats
 
-Anonymous, cookieless performance and usage events to PostHog (EU); see web/src/stats.ts and the script in web/index.html. To enable, set the repository's Actions variable `POSTHOG_PROJECT_TOKEN` to a PostHog project key; builds without it (forks, local) send nothing.
+The hosted viewer can send cookieless usage and performance events to PostHog (EU). They include the page path, browser and graphics information, timing and interaction categories. Search text and camera parameters are excluded. The viewer respects Do Not Track and Global Privacy Control. See `web/src/stats.ts` and `web/index.html`. Set the Actions variable `POSTHOG_PROJECT_TOKEN` to enable analytics on the hosted site. Builds without a project key skip analytics.
 
 ## License
 
