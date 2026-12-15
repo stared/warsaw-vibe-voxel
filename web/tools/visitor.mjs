@@ -97,6 +97,12 @@ try {
   assert.ok(await mobile.evaluate(() => !!window.__streamer.nodes.get('1/5_19')?.mesh));
   await capture(mobile, 'portrait');
   await inFrame(mobile, [[749, 280, 2509], [749, 44, 2509]]);
+  await mobile.getByRole('button', { name: 'Walk', exact: true }).tap();
+  await mobile.waitForFunction(() => window.__three.nav.mode === 'walk');
+  await mobile.waitForTimeout(1000);
+  await capture(mobile, 'street');
+  await mobile.getByRole('button', { name: '↑ Map' }).tap();
+  await mobile.waitForFunction(() => window.__three.nav.mode === 'orbit');
   await mobile.getByRole('button', { name: 'Time & weather' }).tap();
   await mobile.getByRole('button', { name: 'Rain' }).tap();
   await mobile.getByRole('button', { name: 'Labels' }).tap();

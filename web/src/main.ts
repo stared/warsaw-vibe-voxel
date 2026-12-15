@@ -77,8 +77,18 @@ let fly: ((now: number) => void) | null = null;
 let barRect: DOMRect | null = null;
 let climate: Climate | null = null;
 const perf = new Perf(setLevel);
-const back = el('button', 'back', '↑ Back to map', bar.el);
-back.onclick = () => nav.flyUp();
+bar.walk.onclick = async () => {
+  if (nav.mode !== 'orbit') { nav.flyUp(); return; }
+  nav.cancelFly();
+  bar.walk.disabled = true;
+  bar.walk.textContent = '…';
+  try {
+    await nav.setWalk();
+  } finally {
+    bar.walk.disabled = false;
+    bar.walk.textContent = nav.mode === 'orbit' ? 'Walk' : '↑ Map';
+  }
+};
 perf.show(level);
 let setWindows: ((hour: number, day: number) => void) | null = null;
 
@@ -157,7 +167,7 @@ function onResize() {
 }
 
 function onMode(m: Mode, ride: Ride | null) {
-  document.body.classList.toggle('walking', m !== 'orbit');
+  bar.walk.textContent = m === 'orbit' ? 'Walk' : '↑ Map';
   hud?.set(m, ride);
   track('mode', { mode: m, kind: ride?.kind ?? null });
 }

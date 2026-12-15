@@ -65,6 +65,7 @@ const choices = (cls: string, label: string, names: string[], host: HTMLElement)
 export class Bar {
   readonly el = el('div', '');
   readonly search: PlaceSearch;
+  readonly walk: HTMLButtonElement;
   readonly river: Slider;
   private readonly time: Slider;
   private readonly date: Slider;
@@ -85,13 +86,15 @@ export class Bar {
     const tools = el('div', 'tools', `
       <button aria-controls="scene" aria-expanded="false">Time &amp; weather</button>
       <button aria-controls="labels" aria-pressed="true">Labels</button>
+      <button class="walk">Walk</button>
       <button aria-controls="help" aria-expanded="false">Help</button>`, this.el);
+    this.walk = $('button.walk', tools);
     const scene = el('div', '', '', this.el);
     scene.id = 'scene';
     const help = el('div', '', `
       <p>${coarsePointer() ? 'Drag to move. Pinch to zoom. Turn with two fingers.' :
         'Drag to move, right-drag to turn and scroll to zoom. Press / to search.'}</p>
-      <p>Zoom to street level to walk. Select a person, tram or car to follow them. Use Back to map to fly up.</p>
+      <p>Choose Walk to land near the centre of the view. Drag to look around and select a spot to walk there. Select a person, tram or car to follow them. Choose Map to fly up.</p>
       <p>Time follows Warsaw. Typical weather is a seasonal simulation. The river slider appears near the Vistula.</p>
       <button class="quality" aria-controls="perf" aria-expanded="false">Graphics settings</button>`, this.el);
     help.id = 'help';
@@ -108,6 +111,7 @@ export class Bar {
     this.search.input.addEventListener('focus', () => {
       if (!help.hidden || innerWidth < 760) toggle('');
     });
+    this.walk.addEventListener('click', () => toggle(''));
     toggle(innerWidth >= 760 && innerHeight >= 550 ? 'scene' : '');
     const quality = $('.quality', help);
     quality.onclick = () => quality.setAttribute('aria-expanded', String(document.body.classList.toggle('show-perf')));
