@@ -115,7 +115,7 @@ export class Bar {
       if (e.key === 'Escape') { toggle(''); e.stopPropagation(); }
     });
     this.date = new Slider(scene, { name: 'Date', min: 1, max: 365, step: 1, marks: days, near: 3, log: false, show: dayMonth, onInput: onDay, onChange: onDayEnd });
-    this.time = new Slider(scene, { name: 'Warsaw time', min: 4, max: 23.5, step: 1 / 60, marks: {}, near: 1 / 3, log: false, show: hhmm, onInput: onHour });
+    this.time = new Slider(scene, { name: 'Warsaw time', min: 0, max: 24 - 1 / 60, step: 1 / 60, marks: {}, near: 1 / 3, log: false, show: hhmm, onInput: onHour });
     this.sky = choices('sky', 'Weather', weathers, scene);
     this.sky.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest('button'); if (b) onWeather(b.dataset.v!); });
     this.river = new Slider(scene, { name: 'Vistula water level', min: Math.min(...Object.values(river)), max: 1150, step: 1, marks: river, near: 20, log: true, shift: 460, show: (cm) => `Vistula ${cm} cm`, onInput: onRiver });

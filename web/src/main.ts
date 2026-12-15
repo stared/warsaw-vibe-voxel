@@ -263,6 +263,12 @@ function goView(v: View) {
   labels?.pin(null);
   flyTo(framed(v));
   preset = v;
+  const key = Object.keys(views).find(key => views[key] === v);
+  if (key) {
+    qs.set('view', key);
+    qs.delete('cam');
+    share();
+  }
 }
 
 function landmarkView(l: Label) {
@@ -327,8 +333,9 @@ async function boot() {
   map.set(new THREE.Vector3(0, 0, 0), new THREE.Vector3(meta.W, meta.H, meta.D));
   const key = qs.get('view') ?? '';
   const selected = Object.hasOwn(views, key) ? views[key] : views.overview;
-  const raw = qs.get('cam')?.split(',').map(Number);
-  const cam = raw?.length === 6 && raw.every(Number.isFinite) ? raw : null;
+  const raw = qs.get('cam')?.split(',').map(v => v.trim() ? Number(v) : NaN);
+  const cam = raw?.length === 6 && raw.every(v => Math.abs(v) <= 2 * camera.far) &&
+    raw.slice(0, 3).some((v, i) => v !== raw[i + 3]) ? raw : null;
   if (!cam) preset = selected;
   const v0 = framed(selected);
   camera.position.set(...(cam ? [cam[0], cam[1], cam[2]] as const : v0.pos));
@@ -337,10 +344,13 @@ async function boot() {
   daylight.bloom = post.bloom;
   daylight.ao = post.n8.configuration;
   daylight.theta = (meta.theta_deg || 0) * Math.PI / 180;
-  const md = qs.get('date')?.split('-').map(Number);
-  setDay(md ? dayOfYear(new Date(new Date().getFullYear(), md[0] - 1, md[1])) : TODAY);
-  setWeather((qs.get('weather') ?? '') in WEATHERS ? qs.get('weather')! : 'typical', true);
-  setHour(qs.get('hour') ? +qs.get('hour')! : timesOf(daylight.day)['golden hour']);
+  const [month, day] = (qs.get('date') ?? '').split('-').map(Number);
+  const date = new Date(new Date().getFullYear(), month - 1, day);
+  setDay(date.getMonth() + 1 === month && date.getDate() === day ? dayOfYear(date) : TODAY);
+  const weather = qs.get('weather') ?? '';
+  setWeather(Object.hasOwn(WEATHERS, weather) && (weather !== 'snow' || climate.snowy[daylight.day - 1]) ? weather : 'typical', true);
+  const hour = Number(qs.get('hour')?.trim() || NaN);
+  setHour(hour >= 0 && hour <= 24 - 1 / 60 ? hour : timesOf(daylight.day)['golden hour']);
   city = await installCity({ streamer, uniforms, meta, scene, focus, camera, caption, budget });
   labels = new Labels(meta.labels, onLabel);
   labels.gate = city.gate;

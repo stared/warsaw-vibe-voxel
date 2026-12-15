@@ -57,6 +57,7 @@ try {
     await input.fill(query);
     await page.keyboard.press('Enter');
     await selected(page, key);
+    assert.equal(new URL(page.url()).searchParams.get('view'), key);
     await capture(page, key);
     if (key === 'pkin') await inFrame(page, [[749, 280, 2509], [749, 44, 2509]]);
     if (key === 'zlota44') await inFrame(page, [[486, 233, 2501], [486, 41, 2501]]);
@@ -99,11 +100,20 @@ try {
   await selected(mobile, 'zlota44');
   await capture(mobile, 'portrait-rain');
   await mobile.unroute(palacePack);
-  await mobile.route(palacePack, route => route.abort());
+
   await mobile.reload({ waitUntil: 'domcontentloaded' });
+  await mobile.waitForFunction(() => window.__ready && window.__three.city().complete);
+  await selected(mobile, 'zlota44');
+  assert.equal(new URL(mobile.url()).searchParams.get('weather'), 'rain');
+  await mobile.route(palacePack, route => route.abort());
+  await mobile.goto(base + '?view=pkin&date=invalid&hour=bad&weather=constructor', { waitUntil: 'domcontentloaded' });
   await mobile.getByRole('button', { name: 'Reload map' }).waitFor();
   assert.equal(await mobile.evaluate(() => window.__streamer.nodes.get('1/5_19')?.state), 'failed');
   assert.equal(await mobile.evaluate(() => window.__three.city().complete), false);
+  assert.ok(await mobile.evaluate(() => {
+    const { day, hour, weather } = window.__three.daylight;
+    return [day, hour, weather.cloud].every(Number.isFinite);
+  }));
   assert.deepEqual(errors, []);
   const unavailable = await browser.newPage();
   await unavailable.addInitScript(() => {
