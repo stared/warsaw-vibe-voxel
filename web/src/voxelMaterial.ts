@@ -6,7 +6,7 @@ import { dataTexture } from './util';
 
 // material ids, as in scripts/voxelize.py
 export const MAT = { SOLID: 0, WALL: 1, GLASS: 2, LEAF: 3, WATER: 4, LAMP: 5, METAL: 6, PKIN: 7, GRASS: 8, MARK: 9, SOIL: 10, CAR: 11,
-  ROOF: 12, CONCRETE: 13, CLOCK: 14, BRONZE: 15, SIGN: 16, JET: 17, SIGNBAND: 18, RIBBON: 19, CLASSIC: 20, WINDOW: 21, TENEMENT: 22 } as const;
+  ROOF: 12, CONCRETE: 13, CLOCK: 14, BRONZE: 15, SIGN: 16, JET: 17, SIGNBAND: 18, RIBBON: 19, CLASSIC: 20, WINDOW: 21, TENEMENT: 22, CENTRALNA: 23, CONCOURSE: 24 } as const;
 
 type U<T> = { value: T };
 export interface VoxelUniforms {
@@ -47,6 +47,8 @@ const tiny = (format: THREE.PixelFormat, data: Uint8Array | Uint16Array, type?: 
 export function makeUniforms(meta: Meta): VoxelUniforms {
   return {
     uPalette: { value: makePaletteTexture(meta.palette) },
+    uStationName: { value: stationName() },
+    uStationBase: { value: meta.labels.find(l => l.name === 'Warszawa Centralna')?.g ?? 43 },
     uLampMap: { value: makeLampTexture(meta) },
     uSize: { value: new THREE.Vector2(meta.W, meta.D) },
     uNight: { value: 0 },
@@ -76,6 +78,21 @@ export function makeUniforms(meta: Meta): VoxelUniforms {
     uZBlk: { value: tiny(THREE.RedIntegerFormat, new Uint16Array(1), THREE.UnsignedShortType) },
     uZFBlk: { value: tiny(THREE.RedFormat, new Uint8Array(1)) },
   };
+}
+
+// Map the lettering onto the 30 × 3 m nameplate in scripts/centralna.py.
+// Mipmaps keep the strokes from flickering in aerial views.
+function stationName() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 96;
+  const ctx = canvas.getContext('2d')!;
+  const text = 'WARSZAWA CENTRALNA';
+  ctx.font = '74px Arial, sans-serif';
+  ctx.letterSpacing = '5px';
+  ctx.scale(992 / ctx.measureText(text).width, 1);
+  ctx.fillText(text, 16, 75);
+  return new THREE.CanvasTexture(canvas);
 }
 
 function makePaletteTexture(palette: Meta['palette']) {
@@ -175,6 +192,7 @@ const ZONES_PARS = `
 const FRAG_PARS = `
   ${RIPPLES}
   uniform sampler2D uPalette; uniform sampler2D uLampMap;
+  uniform sampler2D uStationName; uniform float uStationBase;
   uniform vec2 uSize; uniform float uNight; uniform float uTime; uniform vec3 uHorizon;
   uniform float uDrop; uniform sampler2D uFlood; uniform float uWet; uniform float uSnow; uniform float uAlbedo; uniform vec3 uPkinLight;
   varying vec3 vVox; varying vec3 vN; varying float vAO; varying float vGz; flat varying int vPal; varying float vHide;
@@ -335,6 +353,20 @@ const SURFACE = `
     }
   } else if (m == ${MAT.SIGNBAND}) {
     col = base; gRough = 0.35; gMetal = 0.7;
+  } else if (m == ${MAT.CONCOURSE} && vert) {
+    // Tall glazed panels separated by narrow silver mullions.
+    float across = abs(vN.x) > 0.5 ? vVox.z : vVox.x;
+    float seam = abs(mod(across + 1.5, 3.0) - 1.5);
+    float pane = smoothstep(0.0, 0.13 + fwidth(across), seam);
+    col = mix(vec3(0.4), base, pane);
+    gRough = 0.22;
+    float interior = 0.06 + 0.22 * hash12(vec2(floor(across / 3.0), wpos));
+    gEmissive = mix(vec3(0.035), vec3(1.0, 0.92, 0.8) * interior, pane) * uNight;
+  } else if (m == ${MAT.CENTRALNA} && vN.x > 0.5) {
+    vec2 uv = vec2((2762.0 - vVox.z) / 30.0, (vVox.y - uStationBase - 11.0) / 3.0);
+    float letters = texture2D(uStationName, uv).a;
+    col = mix(base, vec3(0.74, 0.73, 0.69), letters);
+    gEmissive = letters * (vec3(0.12) + vec3(1.6, 1.95, 2.2) * uNight);
   } else if (m == ${MAT.SIGN}) {
     col = base; gRough = 0.3; gMetal = 0.6;
     gEmissive = base * (0.15 + 2.2 * uNight);
@@ -369,6 +401,13 @@ const SURFACE = `
     gRough = mix(gRough, mix(0.5, 0.03, pud), uWet * mix(0.5, 1.0, flat_));
   }
   if (uNight > 0.0) { // street lamps light what is near the ground; water reflects them instead
+    // Centralna's entrance lighting reaches the canopy from below.
+    if (abs(cell.x - 445.0) < 72.0 && abs(cell.z - 2747.0) < 46.0) {
+      if (cell.y >= uStationBase + 15.0 && m == ${MAT.SOLID})
+        gEmissive += base * (vN.y < -0.5 ? 0.38 : 0.085) * uNight;
+      if (cell.y >= uStationBase + 4.0 && (m == ${MAT.SOLID} || m == ${MAT.METAL} || m == ${MAT.CENTRALNA}))
+        gEmissive += base * 0.1 * uNight;
+    }
     // Architectural lighting, limited to the surveyed structures and their
     // materials. References in the README show the cool stays and lit panels.
     if (cell.y > 21.0 && abs(cell.x - 2984.0) < 165.0 && abs(cell.z - 2090.0) < 65.0) {

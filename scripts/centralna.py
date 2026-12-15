@@ -1,19 +1,9 @@
-"""Warszawa Centralna, main hall. References in window_photos.json, 0896 and 0897.
-
-Use the surveyed roof outline. At metre resolution the curved canopy is
-represented by stepped strips, and the glazed hall by a recessed curtain wall.
+"""Warszawa Centralna, Emilii Plater entrance. See README for the April 2026
+front view and August 2025 side view. Dimensions are estimates on the 1 m grid.
 """
 import numpy as np
 
 BOX = (2701, 2793, 373, 517)
-
-# Five rows of three pixels (five for W), most significant bit on the left.
-LETTERS = {
-    "W": (17, 17, 21, 21, 10), "A": (2, 5, 7, 5, 5), "R": (6, 5, 6, 5, 5),
-    "S": (7, 4, 7, 1, 7), "Z": (7, 1, 2, 4, 7), "C": (7, 4, 4, 4, 7),
-    "E": (7, 4, 6, 4, 7), "N": (9, 13, 11, 9, 9), "T": (7, 2, 2, 2, 2),
-    "L": (4, 4, 4, 4, 7), " ": (0,) * 5,
-}
 
 
 def station(vol, g, pal, note):
@@ -24,45 +14,41 @@ def station(vol, g, pal, note):
     if roof.sum() < 9000:
         note("Centralna: roof missing, keeping input geometry")
         return
-    glass = pal((80, 112, 132), 2)
+    glass = pal((80, 100, 116), 24)
     steel = pal((176, 184, 188), 6)
     trim = pal((236, 236, 224), 0)
     skin = pal((160, 176, 176), 12)
-    dark = pal((32, 52, 72), 0)
-    neon = pal((176, 224, 252), 16)
+    panel = pal((64, 68, 72), 0)
+    nameplate = pal((64, 68, 72), 23)
 
-    # Keep the existing ground-level passages and pillars. Above them the
-    # concourse glazing sits back from the projecting white fascia.
+    # Keep the ground-level passages. The continuous window strip sits
+    # between two dark bands, with the clerestory set back above them.
     y, x = np.mgrid[r0:r1, c0:c1]
     hall[4:, roof] = 0
-    inner = roof & (x >= 388) & (x <= 503) & (y >= 2719) & (y <= 2775)
-    hall[4:19, inner] = glass
-    hall[4, inner] = hall[11, inner] = steel
-    hall[5:17, inner & ((x - 388) % 8 == 0) & ((y == 2719) | (y == 2775))] = steel
-    # A shallow barrel spanning north to south, with a slim projecting lip.
+    inner = roof & (x >= 388) & (x <= 506) & (y >= 2719) & (y <= 2775)
+    hall[4:12, inner] = panel
+    hall[6:9, inner] = glass
+    upper = inner & (y >= 2725) & (y <= 2769)
+    hall[12:19, upper] = glass
+    hall[12:14, upper & (x == 506)] = panel
+    # The east sign spans about a third of the 88 m canopy. Its thin strokes
+    # are drawn on the east faces of this strip by voxelMaterial.ts.
+    hall[11:14, (x == 506) & (y >= 2732) & (y < 2762)] = nameplate
+
+    # The middle vault dips over the two supports, then the outer wings
+    # sweep upward. Fill the space between the arch and the straight fascia.
     rr, cc = np.nonzero(roof)
-    top = 20 - np.rint(3 * ((rr + r0 - 2747) / 44) ** 2).astype(int)
-    hall[top - 1, rr, cc] = trim
-    hall[top, rr, cc] = skin
-    for r in (2713, 2781):
-        for c in range(393, 503, 18):
-            vol[int(g[r, c]):ground + 18, r, c] = steel
-            vol[ground + 16:ground + 18, r, c - 2:c + 3] = trim
-    # The glazed east end above the main entrance, facing Emilii Plater.
+    d = abs(rr + r0 - 2747)
+    soffit = np.rint(np.where(d <= 21, 19 - 2 * (d / 21) ** 2,
+                              17 + 2 * ((d - 21) / 23) ** 2)).astype(int)
+    for h in range(17, 20):
+        mask = soffit <= h
+        hall[h, rr[mask], cc[mask]] = trim
+    hall[20, roof] = skin
+    for r in (2726, 2768):
+        for c in (381, 510):
+            vol[int(g[r, c]):ground + 17, r, c] = steel
+            vol[ground + 16, r - 1:r + 2, c - 1:c + 2] = trim
     for r in (2720, 2733, 2761, 2774):
-        vol[int(g[r, 503]):ground + 5, r:r + 2, 502:504] = steel
-    # Keep the lettering in one plane beneath the projecting lip.
-    vol[ground + 9:ground + 16, 2708:2786, 504:511] = dark
-    vol[ground + 16:ground + 18, 2708:2786, 504:511] = glass
-    text = "WARSZAWA CENTRALNA"
-    widths = [max(LETTERS[ch]).bit_length() or 3 for ch in text]
-    # Facing west, left to right runs south to north.
-    left = 2747 + sum(w + 1 for w in widths) // 2
-    for ch, width in zip(text, widths):
-        for j, bits in enumerate(LETTERS[ch]):
-            for i in range(width):
-                if bits & (1 << (width - 1 - i)):
-                    r = left - i
-                    vol[ground + 14 - j, r, 510] = neon
-        left -= width + 1
-    note("Centralna: glazed hall and canopy", int(roof.sum()), "m²")
+        vol[int(g[r, 506]):ground + 5, r:r + 2, 505:507] = steel
+    note("Centralna: recessed entrance and canopy", int(roof.sum()), "m²")
