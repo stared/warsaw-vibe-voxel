@@ -390,6 +390,8 @@ renderer.setAnimationLoop((now) => {
   if (stillChanged()) stillDue = true;
   if (stillDue && now - redrawnAt > 300) { stillDue = false; redrawnAt = now; daylight.redrawShadow(); }
   renderer.info.reset();
+  // Daylight contrast crushes the darkest façades after sunset.
+  post.grading.contrast = 0.06 * (1 - daylight.night);
   post.composer.render();
   if (daylight.redraws !== redraws) busy = true;
   perf.frame(now, document.hidden, renderer.info.render.triangles);

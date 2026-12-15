@@ -39,6 +39,7 @@ class DepthBlur extends Effect {
 }
 
 export function makePost(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
+  const grading = new BrightnessContrastEffect({ brightness: 0, contrast: 0.06 });
   const tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
   const composer = new EffectComposer(renderer, { frameBufferType: THREE.HalfFloatType, multisampling: 0 });
   composer.addPass(new RenderPass(scene, camera));
@@ -53,7 +54,7 @@ export function makePost(renderer: THREE.WebGLRenderer, scene: THREE.Scene, came
   composer.addPass(new EffectPass(camera,
     tone,
     new HueSaturationEffect({ saturation: 0.12 }),
-    new BrightnessContrastEffect({ brightness: 0, contrast: 0.06 }),
+    grading,
     new VignetteEffect({ offset: 0.3, darkness: 0.45 }),
     new SMAAEffect()));
   // focused on what the camera looks at; the blur fades out towards the street, and eases over the whole map
@@ -61,5 +62,5 @@ export function makePost(renderer: THREE.WebGLRenderer, scene: THREE.Scene, came
     tiltPass.enabled = enabled && h > 60;
     tilt.set(focus, clamp((h - 60) / 250, 0, 1) * (1 - 0.5 * clamp((h - 1200) / 1500, 0, 1)), renderer.domElement.height);
   };
-  return { composer, n8, bloom, tone, setHeight };
+  return { composer, n8, bloom, tone, grading, setHeight };
 }
