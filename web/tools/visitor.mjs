@@ -62,6 +62,13 @@ try {
     if (key === 'zlota44') await inFrame(page, [[486, 233, 2501], [486, 41, 2501]]);
     if (key === 'vistula') await inFrame(page, [[3000, 100, 2080]]);
   }
+  await page.getByRole('slider', { name: 'Vistula water level' }).waitFor();
+  for (const width of [1200, 320]) {
+    await page.setViewportSize({ width, height: 750 });
+    assert.ok(await page.locator('#scene .val').evaluateAll(nodes =>
+      nodes.every(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)));
+  }
+  await page.setViewportSize({ width: 1200, height: 750 });
   await page.getByRole('button', { name: 'Help' }).click();
   await page.getByRole('button', { name: 'Graphics settings' }).click();
   const detail = page.getByRole('slider', { name: 'Map detail' });

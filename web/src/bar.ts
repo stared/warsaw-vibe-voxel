@@ -51,7 +51,7 @@ class Slider {
   private show(v: number) {
     const { marks, near } = this.spec;
     const mark = Object.keys(marks).filter((k) => Math.abs(marks[k] - v) <= near).sort((a, b) => Math.abs(marks[a] - v) - Math.abs(marks[b] - v))[0];
-    this.input.setAttribute('aria-valuetext', this.spec.show(v));
+    this.input.setAttribute('aria-valuetext', [this.spec.show(v), mark].filter(Boolean).join(', '));
     this.val.innerHTML = `${this.spec.show(v)}${mark ? ` <span class="mark">${mark}</span>` : ''}`;
   }
 

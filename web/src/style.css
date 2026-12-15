@@ -33,9 +33,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1d22; fon
 #bar .search li.sel, #bar .search li:hover { background: rgba(255,255,255,.1); }
 #bar .search li.none { color: var(--t2); cursor: default; white-space: normal; }
 #bar .row { display: flex; align-items: center; gap: 10px; padding-top: 4px; }
-#bar .val { flex: 0 0 110px; color: #fff; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#bar .track, #bar .choices { position: relative; flex: 1; display: flex; align-items: center; height: 24px; min-width: 0; }
-#bar .val .mark { color: var(--t2); margin-left: 4px; }
+#bar .val { flex: 0 0 110px; color: #fff; font-weight: 500; line-height: 14px; }
+#bar .track, #bar .choices { position: relative; flex: 1; display: flex; align-items: center; height: 28px; min-width: 0; }
+#bar .val .mark { display: block; color: var(--t2); font-size: 11px; }
 #scene input[type=range] { position: absolute; inset: 0; width: 100%; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: pointer; }
 #bar input[type=range]::-webkit-slider-runnable-track { height: 2px; background: rgba(255,255,255,.55); border-radius: 1px; box-shadow: 0 0 2px rgba(0,0,0,.6); }
 #bar input[type=range]::-moz-range-track { height: 2px; background: rgba(255,255,255,.55); box-shadow: 0 0 2px rgba(0,0,0,.6); }
@@ -48,7 +48,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1d22; fon
 #bar .choices button.on { background: #ffda99; color: #19212a; }
 @media (max-width: 600px), (max-height: 500px) {
   #bar { left: 8px; top: 8px; width: min(390px, calc(100vw - 16px)); }
-  #bar .val { flex-basis: 34%; }
+  #bar .val { flex-basis: max(100px, 34%); }
   #bar .sky { display: block; }
   #bar .sky .val { display: none; }
   #bar .choices button { padding: 5px 4px; }
