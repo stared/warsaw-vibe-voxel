@@ -71,6 +71,7 @@ let world: World | null = null, labels: Labels | null = null, hud: Hud | null = 
 let life: StreetLife | null = null, flood: Flood | null = null, fountains: Fountains | null = null;
 let city: Awaited<ReturnType<typeof installCity>> | null = null;
 let uniforms: ReturnType<typeof makeUniforms> | null = null, streamer: TileStreamer | null = null, views: Record<string, View> = {};
+let preset: View | undefined;
 let fly: ((now: number) => void) | null = null;
 let barRect: DOMRect | null = null;
 let climate: Climate | null = null;
@@ -79,7 +80,8 @@ const perf = new Perf(setLevel);
 perf.show(level);
 let setWindows: ((hour: number, day: number) => void) | null = null;
 
-nav.cancelFly = () => { fly = null; };
+nav.cancelFly = () => { fly = null; preset = undefined; };
+controls.addEventListener('start', nav.cancelFly);
 bar.setRiver(RIVER.typical);
 bar.showRiver(false);
 new ResizeObserver(() => { barRect = null; }).observe(bar.el);
@@ -139,6 +141,8 @@ function tamePinch(dom: HTMLElement) {
 function onResize() {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
+  if (preset?.span && nav.mode === 'orbit' && !fly && controls.target.distanceToSquared(new THREE.Vector3(...preset.target)) < 0.01)
+    camera.position.fromArray(framed(preset).pos);
   renderer.setSize(innerWidth, innerHeight);
   post.composer.setSize(innerWidth, innerHeight);
   barRect = null;
@@ -207,6 +211,7 @@ function share() {
 }
 
 function flyTo(v: Pick<View, 'pos' | 'target' | 'ms'>) {
+  preset = undefined;
   const p0 = camera.position.clone(), q0 = controls.target.clone(), t0 = performance.now();
   const p1 = new THREE.Vector3(...v.pos), q1 = new THREE.Vector3(...v.target);
   fly = (now) => {
@@ -233,15 +238,35 @@ function goPlace(x: number, y: number, size: number, pin: Facts | null, name = p
   flyTo({ pos: pos.toArray(), target: t.toArray() });
 }
 
+// Use the narrower screen dimension to fit a landmark. Leave street-level
+// views and explicit camera links exactly where their authors put them.
+function framed(v: View): View {
+  if (!v.span) return v;
+  const target = new THREE.Vector3(...v.target);
+  const direction = new THREE.Vector3(...v.pos).sub(target);
+  const portrait = camera.aspect < 0.8;
+  const height = Math.max(v.span[0] / camera.aspect, v.span[1] * (portrait ? 1.13 : 1));
+  const distance = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  return { ...v, pos: target.add(direction.setLength(distance)).toArray() };
+}
+
 function goView(v: View) {
   nav.setOrbit();
   labels?.pin(null);
-  flyTo(v);
+  flyTo(framed(v));
+  preset = v;
+}
+
+function landmarkView(l: Label) {
+  if (l.name === 'Pałac Kultury i Nauki') return views.pkin;
+  if (l.name === 'Warszawa Centralna') return views.station;
+  if (l.name === 'Most Świętokrzyski') return views.vistula;
+  return Object.values(views).find(v => v.label === l.name);
 }
 
 function onLabel(l: Label) {
   track('label', { kind: l.kind });
-  const v = Object.values(views).find((w) => w.label === l.name);
+  const v = landmarkView(l);
   if (v && nav.mode === 'orbit') goView(v);
   else goPlace(l.x, l.y, 60, null, l.name);
 }
@@ -255,7 +280,11 @@ function followNearest(kind: Kind) {
 function searchItems(meta: Meta): SearchItem[] {
   return [
     ...Object.values(meta.views).map((v) => ({ name: v.label, kind: 'viewpoint', featured: true, go: () => goView(v) })),
-    ...meta.labels.map((l) => ({ name: l.name, alt: [l.en, l.alt].join(' '), kind: l.kind, go: () => goPlace(l.x, l.y, Math.max(40, (l.R ?? 20) * 1.4), null, l.name) })),
+    ...meta.labels.map((l) => ({ name: l.name, alt: [l.en, l.alt].join(' '), kind: l.kind, go: () => {
+      const v = landmarkView(l);
+      if (v && nav.mode === 'orbit') goView(v);
+      else goPlace(l.x, l.y, Math.max(40, (l.R ?? 20) * 1.4), null, l.name);
+    } })),
     { name: 'Follow a tram', alt: 'tramwaj tram ride follow jedź', kind: 'action', go: () => followNearest('tram') },
     { name: 'Follow a car', alt: 'samochód car bus autobus ride follow jedź', kind: 'action', go: () => followNearest('car') },
     { name: 'Zouk at Kopernik', alt: 'dance taniec zouk Centrum Nauki Kopernik evening wieczór', kind: 'action',
@@ -288,7 +317,12 @@ async function boot() {
   daylight.casters(streamer.group, () => life?.group ?? null);
   nav.streamer = streamer;
   map.set(new THREE.Vector3(0, 0, 0), new THREE.Vector3(meta.W, meta.H, meta.D));
-  const v0 = views[qs.get('view') ?? ''] ?? views.overview, cam = qs.get('cam')?.split(',').map(Number);
+  const key = qs.get('view') ?? '';
+  const selected = Object.hasOwn(views, key) ? views[key] : views.overview;
+  const raw = qs.get('cam')?.split(',').map(Number);
+  const cam = raw?.length === 6 && raw.every(Number.isFinite) ? raw : null;
+  if (!cam) preset = selected;
+  const v0 = framed(selected);
   camera.position.set(...(cam ? [cam[0], cam[1], cam[2]] as const : v0.pos));
   controls.target.set(...(cam ? [cam[3], cam[4], cam[5]] as const : v0.target));
   daylight.uniforms = uniforms;

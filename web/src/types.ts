@@ -4,6 +4,7 @@ export interface View {
   label: string;
   pos: Vec3Tuple;
   target: Vec3Tuple;
+  span?: [number, number]; // minimum width and height in metres at the target
   ms?: number;
 }
 
