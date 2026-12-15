@@ -44,7 +44,7 @@ export class Labels {
       const pin = this.add(`label${(l.far ?? 0) >= 9000 ? ' major' : ''}`, l,
         new THREE.Vector3(l.x + 0.5, l.z + 1, l.y + 0.5), new THREE.Vector3(l.x + 0.5, (l.g ?? 0) + 2, l.y + 0.5), (l.R ?? 30) + 6);
       pin.txt.addEventListener('click', () => {
-        if (l.site && pin.level === 2) open(l.site, '_blank', 'noopener');
+        if (l.site && /^https?:\/\//i.test(l.site) && pin.level === 2) open(l.site, '_blank', 'noopener');
         else onClick(l);
       });
       this.pins.push(pin);
@@ -53,9 +53,16 @@ export class Labels {
   }
 
   private add(cls: string, f: Facts, p: THREE.Vector3, base: THREE.Vector3, R: number): Pin {
-    const facts = details(f).map((d) => `<span>${d}</span>`).join('');
-    const e = el('div', cls, `<i class="dot"></i><i class="stem"></i><div class="txt"><b>${f.name}</b><span>${f.en ?? f.kind}</span>${facts ? `<p>${facts}</p>` : ''}</div>`, this.host);
-    return { el: e, txt: $('.txt', e), p, base, R, occluded: false, w: 0, h: 0, far: f.far ?? 1300, level: -1, dims: [], shift: 0, on: false, side: 'r', since: -1 };
+    const e = el('div', cls, '<i class="dot"></i><i class="stem"></i>', this.host);
+    const txt = el('div', 'txt', '', e);
+    el('b', '', '', txt).textContent = f.name;
+    el('span', '', '', txt).textContent = f.en ?? f.kind;
+    const facts = details(f);
+    if (facts.length) {
+      const line = el('p', '', '', txt);
+      for (const fact of facts) el('span', '', '', line).textContent = String(fact);
+    }
+    return { el: e, txt, p, base, R, occluded: false, w: 0, h: 0, far: f.far ?? 1300, level: -1, dims: [], shift: 0, on: false, side: 'r', since: -1 };
   }
 
   // a temporary label on a searched place

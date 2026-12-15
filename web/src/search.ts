@@ -74,9 +74,14 @@ export class PlaceSearch {
   private render() {
     this.hits = this.find(this.input.value);
     if (!this.hits.length && this.input.value.trim()) { this.list.innerHTML = '<li class="none">no places match — try a street or building name</li>'; return; }
-    this.list.innerHTML = this.hits.map((it, i) =>
-      `<li class="${i === this.sel ? 'sel' : ''}" data-i="${i}"><span>${it.name}</span><em>${it.kind === 'yes' ? '' : it.kind}</em></li>`).join('');
-    this.list.querySelectorAll<HTMLElement>('li').forEach((li) => li.addEventListener('mousedown', (e) => { e.preventDefault(); this.pick(this.hits[+li.dataset.i!]); }));
+    this.list.replaceChildren();
+    this.hits.forEach((it, i) => {
+      const row = el('li', i === this.sel ? 'sel' : '', '', this.list);
+      row.dataset.i = String(i);
+      el('span', '', '', row).textContent = it.name;
+      el('em', '', '', row).textContent = it.kind === 'yes' ? '' : it.kind;
+      row.addEventListener('mousedown', (e) => { e.preventDefault(); this.pick(it); });
+    });
   }
 
   private pick(it: SearchItem) {
