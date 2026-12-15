@@ -57,27 +57,37 @@ export async function installCity({ streamer: S, uniforms: U, meta, scene, focus
 
   // city blocks [cx, cy, n, x0, y0, x1, y1, triangles] (scripts/zones.py), each real or clay as a whole
   const blocks = zones.blocks, nk = blocks.length, cityTris = blocks.reduce((a, b) => a + (b[7] || 0), 0);
+  if (!blocks.length || blocks.some(b => !Number.isFinite(b[7]) || b[7] < 0) || cityTris <= 0)
+    throw new Error('Invalid map detail costs. Regenerate zones.json.');
   const blockTiles = blocks.map((b) => tilesIn(b[3], b[4], b[5], b[6]));
   const blkWant = new Uint8Array(nk + 1).fill(1), want = new Uint8Array(total).fill(1);
   const flags = new Uint8Array(64 * Math.ceil((nk + 1) / 64)), flagTex = dataTexture(flags, 64, flags.length / 64, THREE.RedFormat);
   U.uZFBlk.value = flagTex;
-  const blkIds = dataTexture(new Uint16Array(zbuf, 0, W * D), W, D, THREE.RedIntegerFormat, THREE.UnsignedShortType);
+  const blockAt = new Uint16Array(zbuf, 0, W * D);
+  const blkIds = dataTexture(blockAt, W, D, THREE.RedIntegerFormat, THREE.UnsignedShortType);
   blkIds.internalFormat = 'R16UI';
   U.uZBlk.value = blkIds;
   const bdist = (b: number[], f: THREE.Vector3) => Math.hypot(Math.max(b[3] - f.x, 0, f.x - b[5]), Math.max(b[4] - f.z, 0, f.z - b[6]));
   const order = blocks.map((_, k) => k);
+  const distances = new Float64Array(nk);
+  const next = new Uint8Array(nk + 1);
   let whole = true;
   const choose = (f: THREE.Vector3) => {
     const B = budget();
     whole = B >= cityTris;
     if (whole) { blkWant.fill(1); want.fill(1); return; }
-    order.sort((a, b) => bdist(blocks[a], f) - bdist(blocks[b], f));
+    // Several bounding boxes can contain the focus. Prefer its actual block,
+    // even when that single landmark exceeds the smallest budget (stadium).
+    const current = blockAt[Math.floor(f.z) * W + Math.floor(f.x)] - 1;
+    for (let k = 0; k < nk; k++) distances[k] = k === current ? -1 : bdist(blocks[k], f);
+    order.sort((a, b) => distances[a] - distances[b] || a - b);
+    next.fill(0);
     let sum = 0;
-    const next = new Uint8Array(nk + 1);
     for (const k of order) {
-      sum += blocks[k][7] || 0;
-      if (sum > B * (blkWant[k + 1] ? 1.1 : 1)) break;
+      const cost = blocks[k][7];
+      if (sum && sum + cost > B * (blkWant[k + 1] ? 1.1 : 1)) break;
       next[k + 1] = 1;
+      sum += cost;
     }
     blkWant.set(next);
     want.fill(0);
