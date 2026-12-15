@@ -26,7 +26,19 @@ const post = (msg: MeshReply, transfer: Transferable[] = []) =>
   (self as unknown as { postMessage(m: MeshReply, t: Transferable[]): void }).postMessage(msg, transfer);
 
 async function fetchGzip(url: string) {
-  const res = await fetch(url);
+  for (const delay of [0, 400, 1600]) {
+    if (delay) await new Promise(resolve => setTimeout(resolve, delay));
+    try {
+      return await readTile(url, delay > 0);
+    } catch (error) {
+      if (delay === 1600) throw error;
+    }
+  }
+  throw new Error('Tile unavailable');
+}
+
+async function readTile(url: string, retry: boolean) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(15000), cache: retry ? 'reload' : 'default' });
   if (!res.ok || !res.body) throw new Error(`${res.status} ${url}`);
   return new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
@@ -36,6 +48,7 @@ function decode(buf: ArrayBuffer, N: number) {
   const counts = new Uint16Array(buf, 0, n2), ground = new Uint8Array(buf, n2 * 2, n2);
   let nr = 0;
   for (let i = 0; i < n2; i++) nr += counts[i];
+  if (buf.byteLength !== n2 * 3 + nr * 6) throw new Error("Incomplete tile");
   const runs = new Uint16Array(buf.slice(n2 * 3, n2 * 3 + nr * 6));
   return { counts, ground, runs };
 }

@@ -9,13 +9,12 @@ export interface TileNode {
   tx: number;
   ty: number;
   foliage: boolean;
-  state: 'queued' | 'loading' | 'ready';
+  state: 'queued' | 'loading' | 'ready' | 'failed';
   keep: boolean;
   used: number;
   pinned: number;
   mesh?: THREE.Mesh;
   data?: ColumnData;
-  empty?: boolean;
   dataJob?: Job;
   ready: Promise<void>;
   job: Job;
@@ -50,11 +49,13 @@ export class TileStreamer implements ColumnSource {
   readonly group = new THREE.Group();
   readonly world: World;
   version = 0;
+  onFailure: (message: string) => void = () => {};
   bldMap: { data: Uint16Array; W: number } | null = null;
   update: (camera: THREE.Camera) => void = () => {};
   private queue: Job[] = [];
   private inflight = 0;
   private readonly maxWorkers = Math.min(Math.max(2, (navigator.hardwareConcurrency || 4) - 2), 10);
+  private stopped = false;
   private readonly pool: Pooled[] = [];
   private quadIdx: THREE.BufferAttribute | null = null;
 
@@ -80,7 +81,7 @@ export class TileStreamer implements ColumnSource {
   request(s: number, tx: number, ty: number, prio: number, keep = false): Promise<void> {
     const key = this.key(s, tx, ty);
     let n = this.nodes.get(key);
-    if (n && keep && n.state === 'ready' && !n.data && !n.empty) {
+    if (n && keep && n.state === 'ready' && !n.data) {
       n.keep = true;
       if (!n.dataJob) { n.dataJob = makeJob(n, true, prio); this.queue.push(n.dataJob); }
       n.dataJob.prio = prio;
@@ -116,7 +117,7 @@ export class TileStreamer implements ColumnSource {
   dropQueued(keep: (n: TileNode) => boolean) {
     this.queue = this.queue.filter((j) => {
       if (j.state !== 'queued' || keep(j.node)) return true;
-      if (j.dataOnly) { j.node.dataJob = undefined; j.resolve(); } else this.nodes.delete(j.node.key);
+      if (j.dataOnly) { j.node.dataJob = undefined; j.resolve(); } else { this.nodes.delete(j.node.key); j.resolve(); }
       return false;
     });
   }
@@ -125,6 +126,16 @@ export class TileStreamer implements ColumnSource {
     const worker = new Worker(new URL('./mesher.worker.ts', import.meta.url), { type: 'module' });
     const p: Pooled = { worker, busy: 0, idle: performance.now() };
     worker.onmessage = (e: MessageEvent<MeshReply>) => this.onReply(e.data, p);
+    worker.onerror = worker.onmessageerror = () => {
+      this.stopped = true;
+      for (const entry of this.pool) entry.worker.terminate();
+      for (const n of this.nodes.values()) {
+        if (n.state === 'queued' || n.state === 'loading') n.state = 'failed';
+        n.job.resolve();
+        n.dataJob?.resolve();
+      }
+      this.onFailure('The map stopped loading.');
+    };
     this.pool.push(p);
   }
 
@@ -140,6 +151,7 @@ export class TileStreamer implements ColumnSource {
   }
 
   pump() {
+    if (this.stopped) return;
     this.queue.sort((a, b) => b.prio - a.prio);
     while (this.queue.length > this.pool.length * 2 && this.pool.length < this.maxWorkers) this.spawn();
     while (this.queue.length && this.inflight < this.pool.length * 2) {
@@ -148,6 +160,7 @@ export class TileStreamer implements ColumnSource {
       const p = this.pool.reduce((a, b) => (a.busy <= b.busy ? a : b));
       p.busy++; this.inflight++;
       job.state = 'loading';
+      if (!job.dataOnly) job.node.state = 'loading';
       const { msg, transfer } = this.requestFor(job);
       p.worker.postMessage(msg, transfer);
     }
@@ -186,7 +199,8 @@ export class TileStreamer implements ColumnSource {
       job?.resolve();
     } else if (n && m.type === 'error') {
       console.warn(m.error);
-      n.state = 'ready'; n.empty = true;
+      n.state = 'failed';
+      this.onFailure('Some parts of the map could not load. Check your connection.');
       n.job.resolve();
     } else if (n && m.type === 'node') {
       if (m.quads) n.mesh = this.makeMesh(m.pos, m.attr, m.pal, m.bld, m.quads);
@@ -244,11 +258,14 @@ export class TileStreamer implements ColumnSource {
 
   // full detail around (x, z) with its column data, e.g. before landing there
   ensure(x: number, z: number, r = 120) {
+    const needed: TileNode[] = [];
     const fine = this.levels[this.levels.length - 1], L = this.N * fine, d = this.dims[fine], ps = [];
     for (let ty = Math.max(0, Math.floor((z - r) / L)); ty <= Math.min(d.ny - 1, Math.floor((z + r) / L)); ty++)
-      for (let tx = Math.max(0, Math.floor((x - r) / L)); tx <= Math.min(d.nx - 1, Math.floor((x + r) / L)); tx++)
+      for (let tx = Math.max(0, Math.floor((x - r) / L)); tx <= Math.min(d.nx - 1, Math.floor((x + r) / L)); tx++) {
         ps.push(this.request(fine, tx, ty, 1e8, true));
+        needed.push(this.nodes.get(this.key(fine, tx, ty))!);
+      }
     this.pump();
-    return Promise.all(ps);
+    return Promise.all(ps).then(() => needed.every(n => n.data));
   }
 }

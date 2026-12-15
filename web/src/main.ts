@@ -50,7 +50,10 @@ const pixelsAt = (l: number) => Math.max(0.5, Math.min(1, 0.4 + 0.8 * l)) * Math
 const renderer = makeRenderer();
 always({ gpu: gpu(renderer.getContext()), cores: navigator.hardwareConcurrency ?? null,
   memory: (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? null });
-renderer.domElement.addEventListener('webglcontextlost', () => track('contextlost'));
+renderer.domElement.addEventListener('webglcontextlost', () => {
+  track('contextlost');
+  showRecovery('The graphics connection was lost.');
+});
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(28, innerWidth / innerHeight, 0.5, 9000);
 const controls = makeControls();
@@ -89,7 +92,21 @@ addEventListener('keydown', (e) => {
   if (e.key === '/' && !(e.metaKey || e.ctrlKey || e.altKey) && !(e.target as Element).closest?.('input')) { bar.search.input.focus(); e.preventDefault(); }
 });
 tamePinch(renderer.domElement);
-boot();
+boot().catch(error => {
+  console.error(error);
+  showRecovery('Warsaw could not load. Check your connection.');
+});
+
+function showRecovery(message: string) {
+  if (document.getElementById('recovery')) return;
+  const panel = el('div', '', '<span></span> <button type="button">Reload map</button>');
+  panel.id = 'recovery';
+  panel.setAttribute('role', 'alert');
+  $('span', panel).textContent = message;
+  $('button', panel).onclick = () => location.reload();
+  $('#loading').classList.add('hidden');
+  caption.hide();
+}
 
 function makeRenderer() {
   const r = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
@@ -268,6 +285,7 @@ async function boot() {
     .catch((e) => console.warn('foliage', e));
   loadWindows(meta, uniforms).then((set) => { setWindows = set; }).catch((e) => console.warn('windows', e));
   streamer = new TileStreamer(meta, makeVoxelMaterial(uniforms), scene);
+  streamer.onFailure = showRecovery;
   world = nav.world = streamer.world;
   daylight.casters(streamer.group, () => life?.group ?? null);
   nav.streamer = streamer;
