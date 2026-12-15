@@ -1,12 +1,10 @@
-import type { Rect } from './hud';
 import { $, el } from './util';
 
-// top right: frames per second and triangles drawn, and the one knob under it, the render size (main.ts); it follows
+// Graphics settings, in Help. frames per second and triangles drawn, and the one knob under it, the render size (main.ts); it follows
 // the automatic setting until the visitor moves it
 export class Perf {
-  rects: Rect[] = [];
   manual = false;
-  private readonly box = el('div', '', '<div class="fps"></div><label class="row"><span>Render size</span><input type="range" min="0" max="1" step="0.001"></label>');
+  private readonly box = el('div', '', '<div class="fps"></div><label class="row"><span>Map detail</span><input type="range" min="0" max="1" step="0.001"></label><button aria-pressed="true">Auto</button>');
   private readonly fps = $('.fps', this.box);
   private readonly input = $<HTMLInputElement>('input', this.box);
   private n = 0;
@@ -14,10 +12,15 @@ export class Perf {
 
   constructor(onInput: (level: number) => void) {
     this.box.id = 'perf';
-    this.input.addEventListener('input', () => { this.manual = true; onInput(+this.input.value); });
-    const measure = () => { const r = this.box.getBoundingClientRect(); this.rects = [{ x0: r.left - 6, x1: r.right + 6, y0: r.top - 6, y1: r.bottom + 6 }]; };
-    new ResizeObserver(measure).observe(this.box);
-    addEventListener('resize', measure);
+    $('#help').appendChild(this.box);
+    const auto = $('button', this.box);
+    auto.onclick = () => { this.manual = false; auto.setAttribute('aria-pressed', 'true'); };
+    this.input.addEventListener('input', () => {
+      this.manual = true;
+      auto.setAttribute('aria-pressed', 'false');
+      onInput(+this.input.value);
+    });
+
   }
 
   show(level: number) {

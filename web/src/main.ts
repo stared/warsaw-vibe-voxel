@@ -77,6 +77,8 @@ let barRect: DOMRect | null = null;
 let climate: Climate | null = null;
 const caption = new Caption();
 const perf = new Perf(setLevel);
+const back = el('button', 'back', '↑ Back to map', bar.el);
+back.onclick = () => nav.flyUp();
 perf.show(level);
 let setWindows: ((hour: number, day: number) => void) | null = null;
 
@@ -245,7 +247,7 @@ function framed(v: View): View {
   const target = new THREE.Vector3(...v.target);
   const direction = new THREE.Vector3(...v.pos).sub(target);
   const portrait = camera.aspect < 0.8;
-  const height = Math.max(v.span[0] / camera.aspect, v.span[1] * (portrait ? 1.13 : 1));
+  const height = Math.max(v.span[0] / camera.aspect, v.span[1] * (portrait ? 1.36 : 1));
   const distance = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
   return { ...v, pos: target.add(direction.setLength(distance)).toArray() };
 }
@@ -398,7 +400,7 @@ renderer.setAnimationLoop((now) => {
     bar.showRiver(now - riverSeen < 2000);
   }
   barRect ??= bar.rect;
-  labels?.update(camera, world, barRect, [...(hud?.rects ?? []), ...perf.rects]);
+  if (!document.body.classList.contains('no-labels') && !document.body.classList.contains('noui')) labels?.update(camera, world, barRect, hud?.rects ?? []);
 });
 
 window.__three = { camera, controls, nav, bar, scene, renderer, flyTo, setHour, setDay, setWeather, map, daylight, post, budget, level: () => level, city: () => city };

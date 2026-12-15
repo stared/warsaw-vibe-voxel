@@ -26,7 +26,7 @@ export interface Placed extends Facts { x: number; y: number; z: number }
 const details = (f: Facts) => [f.en && f.kind, f.height && `${f.height} m`, f.year, f.rebuilt && `rebuilt ${f.rebuilt}`, f.by, f.building && 'under construction'].filter(Boolean);
 const levelAt = (d: number, far: number) => d < Math.max(250, Math.min(far * 0.3, 900)) ? 2 : 0;
 
-const STEM = 20, TOP = 8, MAX = 12, SETTLE = 150;
+const STEM = 20, TOP = 8, MAX = 7, SETTLE = 150;
 const overlap = (r: Rect, q: Rect) => r.x0 < q.x1 + 6 && r.x1 + 6 > q.x0 && r.y0 < q.y1 + 2 && r.y1 + 2 > q.y0;
 
 // Map pins: a dot on the roof, a hairline stem, the name above. Hidden when something else is in the way (a voxel
@@ -80,15 +80,21 @@ export class Labels {
     const under = (x: number) => bar.width > 0 && x > bar.left - 8 && x - 4 < bar.right;
     const v = new THREE.Vector3(), now = performance.now();
     let shown = 0;
+    const narrow = innerWidth < 600;
+    const limit = narrow ? 3 : MAX;
+    const center = { x0: innerWidth * .4, x1: innerWidth * .6, y0: innerHeight * .2, y1: innerHeight * .72 };
     const rank = (p: Pin) => (p.far >= 9000 ? 0 : 2) + (p.on ? 0 : 1);
     for (const L of this.pins.map((p, i) => [rank(p), i, p] as const).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((e) => e[2])) {
       v.copy(L.p).project(camera);
       const inFront = v.z < 1, d = camera.position.distanceTo(L.p);
       let x = (v.x * 0.5 + 0.5) * innerWidth, y = (-v.y * 0.5 + 0.5) * innerHeight;
-      this.setLevel(L, levelAt(d, L.far));
+      this.setLevel(L, L === this.picked || (innerWidth > 600 && d < 550) ? levelAt(d, L.far) : 0);
       [L.w, L.h] = L.dims[L.level];
       let fits = false, side = L.side, pinned = false;
-      if (shown < MAX && !L.occluded && inFront && x > -20 && x < innerWidth + 20 && this.gate(L.p.x, L.p.z)) {
+      // A pinned label over a tall landmark can obscure the very spire
+      // the visitor came to see. Keep its silhouette clear on narrow screens.
+      const behindPanel = narrow && under(x) && y < bar.bottom + STEM + L.h + 8;
+      if (shown < limit && (!behindPanel || L === this.picked) && !L.occluded && inFront && x > -20 && x < innerWidth + 20 && this.gate(L.p.x, L.p.z)) {
         // the roof above the screen but the building in view: the label pinned to the top edge
         if (y < TOP + STEM + L.h && y > -innerHeight * 0.8) {
           v.copy(L.base).project(camera);
@@ -103,7 +109,8 @@ export class Labels {
           const sx = Math.min(Math.max(x - L.w / 2, 4), innerWidth - L.w - 4);
           const rects = { r: { x0: x - 4, x1: x + L.w, y0, y1 }, l: { x0: x - L.w, x1: x + 4, y0, y1 }, s: { x0: sx, x1: sx + L.w, y0, y1 } };
           const order = (L.on ? [L.side, 'r', 'l', 's'] : ['r', 'l', 's']) as ('r' | 'l' | 's')[];
-          const pick = order.find((k) => (k !== 's' || L.w < innerWidth - 8) && free(rects[k]));
+          const pick = order.find(k => (k !== 's' || L.w < innerWidth - 8) && free(rects[k])
+            && (!shown || L === this.picked || !overlap(center, rects[k])));
           if (pick) { fits = true; side = pick; placed.push(rects[pick]); if (pick === 's') L.shift = sx - x; }
         }
       }
