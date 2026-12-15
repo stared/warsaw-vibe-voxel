@@ -5,7 +5,7 @@
 set -e
 cd "$(dirname "$0")/../data/raw"
 O=https://opendata.geoportal.gov.pl
-get() { [ -s "$2" ] || { for i in 1 2 3 4 5; do curl -sS -m 3600 -C - -o "$2.part" "$1" && mv "$2.part" "$2" && break; sleep 15; done; }; ls -la "$2"; }
+get() { [ -s "$2" ] || { for i in 1 2 3 4 5; do curl --fail -sS -m 3600 -C - -o "$2.part" "$1" && mv "$2.part" "$2" && break; sleep 15; done; }; ls -la "$2"; }
 #     sheet              DSM id  DTM id  ortho id
 SHEETS="N-34-138-B-d-2-2 1744473 1744657 1485374
 N-34-138-B-d-2-4 1744475 1744659 1485376

@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
+import costs
 import debris
 import landmarks
 import tiles
@@ -114,8 +115,10 @@ if "bkind" in st:  # the whole-city support pass, as in the full build (its fixe
     debris.support_floating(vol, g, pal, st["bkind"], note, st["trunk"], st["pole"], trunk_ok=st.get("trunk_ok"))
 for b in boxes:
     tiles.export_region(vol, g, OUT / "tiles", b, note, **ids)
+meta["tiles"]["bytes"] = sum(f.stat().st_size for s in tiles.LEVELS for f in (OUT / "tiles" / str(s)).glob("*.bin"))
 meta["palette"] = [list(e) for e in pal.entries]
 json.dump(meta, open(OUT / "meta.json", "w"))
+costs.update(json.loads((OUT / "zones.json").read_text()))
 if os.environ.get("DUMP"):  # DUMP=r0,r1,c0,c1: the patched volume over that box, for inspection
     r0_, r1_, c0_, c1_ = (int(v) for v in os.environ["DUMP"].split(","))
     np.savez_compressed("data/debug/dump_box.npz", vol=vol[:, r0_:r1_, c0_:c1_], g=g[r0_:r1_, c0_:c1_],

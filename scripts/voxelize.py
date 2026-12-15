@@ -1,6 +1,6 @@
 """Fuse GUGiK 2025 LiDAR (DSM/DTM) + orthophoto + current OSM into a 1 m voxel volume.
 
-Output (web/public/data/): voxels.vxl (column runs), meta.json (palette, lamps, labels), ground.bin.
+Output (web/public/data/): tiles (column runs), meta.json (palette, lamps, labels), trees.json and traffic.json.
 Volume axes: vol[z, row, col]; row grows south, col grows east, z up.
 """
 import colorsys

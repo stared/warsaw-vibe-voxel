@@ -29,7 +29,7 @@ function decompress(gzip: ArrayBuffer) {
   return new Response(new Blob([gzip]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 
-function decode(buf: ArrayBuffer, N: number) {
+export function decode(buf: ArrayBuffer, N: number) {
   const n2 = (N + 2) * (N + 2);
   const counts = new Uint16Array(buf, 0, n2), ground = new Uint8Array(buf, n2 * 2, n2);
   let nr = 0;
@@ -42,7 +42,7 @@ function decode(buf: ArrayBuffer, N: number) {
 const copyColumns = (c: Columns): Columns => ({ counts: c.counts.slice(), ground: c.ground.slice(), runs: c.runs });
 const columnBuffers = (c: Columns) => [c.counts.buffer, c.ground.buffer, c.runs.buffer];
 
-self.onmessage = async (e: MessageEvent<MeshRequest>) => {
+if (typeof self !== 'undefined') self.onmessage = async (e: MessageEvent<MeshRequest>) => {
   const m = e.data;
   try {
     const { counts, ground, runs } = decode(await decompress(m.gzip), m.N);
@@ -107,7 +107,7 @@ function topOf(c: RawColumns, off: Uint32Array, n: number) {
 }
 
 // bldIds (1 m tiles): the building of each column (scripts/zones.py, 0: none); faces never merge across buildings
-function meshTile(N: number, s: number, x0: number, y0: number, cols: Columns, bldIds: Uint16Array | null, under: RawColumns | null) {
+export function meshTile(N: number, s: number, x0: number, y0: number, cols: Columns, bldIds: Uint16Array | null, under: RawColumns | null) {
   const S = N + 2, SS = S * S, { ground } = cols;
   const off = offsetsOf(cols.counts, SS), uoff = under && offsetsOf(under.counts, SS);
   const zmax = Math.max(topOf(cols, off, SS), under && uoff ? topOf(under, uoff, SS) : 0);

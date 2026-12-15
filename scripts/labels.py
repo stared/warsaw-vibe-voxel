@@ -796,6 +796,8 @@ if __name__ == "__main__":
             curated.append({**{k: v for k, v in l.items() if k not in ("g", "R", "far")}, **{k: src[k] for k in ("site", "far", "kind", "alt", "en") if k in src}})
     labels = assemble(curated, osm, top_at)
     radii(labels, g, top)
+    from viewpoints import frame_landmarks
+    frame_landmarks(meta["views"], labels)
     meta["labels"] = labels
     META.write_text(json.dumps(meta))
     print(len(labels), "labels;", {f: sum(l["far"] == f for l in labels) for f in sorted({l["far"] for l in labels})})
