@@ -40,13 +40,12 @@ export class Labels {
   private frame = 0;
 
   constructor(labels: Label[], onClick: (l: Label) => void) {
+    // Keep search and map controls before the visible pins in the tab order.
+    document.body.appendChild(this.host);
     labels.forEach((l) => {
       const pin = this.add(`label${(l.far ?? 0) >= 9000 ? ' major' : ''}`, l,
         new THREE.Vector3(l.x + 0.5, l.z + 1, l.y + 0.5), new THREE.Vector3(l.x + 0.5, (l.g ?? 0) + 2, l.y + 0.5), (l.R ?? 30) + 6);
-      pin.txt.addEventListener('click', () => {
-        if (l.site && /^https?:\/\//i.test(l.site) && pin.level === 2) open(l.site, '_blank', 'noopener');
-        else onClick(l);
-      });
+      $('button', pin.txt).onclick = () => onClick(l);
       this.pins.push(pin);
     });
     document.fonts?.ready.then(() => { for (const p of this.pins) p.dims = []; });
@@ -55,12 +54,22 @@ export class Labels {
   private add(cls: string, f: Facts, p: THREE.Vector3, base: THREE.Vector3, R: number): Pin {
     const e = el('div', cls, '<i class="dot"></i><i class="stem"></i>', this.host);
     const txt = el('div', 'txt', '', e);
-    el('b', '', '', txt).textContent = f.name;
-    el('span', '', '', txt).textContent = f.en ?? f.kind;
+    e.inert = true;
+    const name = cls === 'label pick' ? txt : el('button', '', '', txt);
+    el('b', '', '', name).textContent = f.name;
+    el('span', '', '', name).textContent = f.en ?? f.kind;
     const facts = details(f);
-    if (facts.length) {
+    const site = f.site && /^https?:\/\//i.test(f.site) ? f.site : null;
+    if (facts.length || site) {
       const line = el('p', '', '', txt);
       for (const fact of facts) el('span', '', '', line).textContent = String(fact);
+      if (site) {
+        const link = el('a', '', 'Website ↗', line);
+        link.href = site;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.setAttribute('aria-label', f.name + ' website (opens in a new tab)');
+      }
     }
     return { el: e, txt, p, base, R, occluded: false, w: 0, h: 0, far: f.far ?? 1300, level: -1, dims: [], shift: 0, on: false, side: 'r', since: -1 };
   }
@@ -117,6 +126,7 @@ export class Labels {
       if (fits) { shown++; if (L.since < 0) L.since = now; } else L.since = -1;
       const vis = fits && (L.on || now - L.since >= SETTLE);
       if (vis) { L.side = side; L.el.classList.toggle('left', side === 'l'); L.el.classList.toggle('pinned', pinned); L.txt.style.left = side === 's' ? `${L.shift.toFixed(0)}px` : ''; }
+      if (L.on !== vis) L.el.inert = !vis;
       L.on = vis;
       L.el.classList.toggle('off', !vis);
       if (inFront) L.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;

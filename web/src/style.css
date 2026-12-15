@@ -69,10 +69,14 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1d22; fon
 #labels { position: fixed; inset: 0; pointer-events: none; user-select: none; -webkit-user-select: none; }
 .label { position: absolute; left: 0; top: 0; transition: opacity .35s ease-out; }
 .label.off { opacity: 0; transition-duration: .5s; }
+.label .txt button { display: block; padding: 0; color: inherit; background: none; border: 0; cursor: pointer;
+  font: inherit; text-align: inherit; text-shadow: inherit; }
+.label .txt a { font: 600 11px Inter, system-ui, sans-serif; color: #ffda99; }
+.label .txt :focus-visible { background: #18212b; outline: 2px solid #ffda99; }
 .label.off .txt { pointer-events: none; }
 .label .dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgba(0,0,0,.8); }
 .label .stem { position: absolute; left: -.5px; bottom: 3px; width: 1px; height: 17px; background: #fff; box-shadow: 0 0 0 .5px rgba(0,0,0,.5); }
-.label .txt { position: absolute; left: -1px; bottom: 20px; white-space: nowrap; color: #fff; pointer-events: auto; cursor: pointer;
+.label .txt { position: absolute; left: -1px; bottom: 20px; white-space: nowrap; color: #fff; pointer-events: auto;
   text-shadow: 0 0 2px #000, 0 0 2px #000, 0 1px 3px rgba(0,0,0,.9), 0 0 10px rgba(0,0,0,.45); }
 .label.left .txt { left: auto; right: -1px; text-align: right; }
 .label.pinned .dot, .label.pinned .stem { display: none; }
@@ -140,7 +144,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #1b1d22; fon
 .caption .bar i { display: block; height: 100%; width: 0; border-radius: 6px; background: #fff; transition: width .3s; }
 @media (max-width: 600px) { .caption { left: 8px; right: 8px; top: 8px; width: auto; max-width: none; } }
 #bar, #labels, #hud { transition: opacity .6s; }
-.loading #bar, .loading #labels, .loading #hud { opacity: 0; pointer-events: none; }
+.loading #bar, .loading #labels, .loading #hud { visibility: hidden; opacity: 0; pointer-events: none; }
 body:not(.loading) #bar { transition: opacity .2s; }
 
 #recovery { position: fixed; z-index: 20; top: 50%; left: 50%; transform: translate(-50%, -50%);

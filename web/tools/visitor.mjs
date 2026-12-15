@@ -59,6 +59,12 @@ try {
     await selected(page, key);
     assert.equal(new URL(page.url()).searchParams.get('view'), key);
     await capture(page, key);
+    if (key === 'station') {
+      const station = page.getByRole('button', { name: /Warszawa Centralna/ });
+      await station.press('Enter');
+      await page.getByRole('link', { name: /Warszawa Centralna website/ }).waitFor();
+      assert.equal(browser.contexts()[0].pages().length, 1);
+    }
     if (key === 'pkin') await inFrame(page, [[749, 280, 2509], [749, 44, 2509]]);
     if (key === 'zlota44') await inFrame(page, [[486, 233, 2501], [486, 41, 2501]]);
     if (key === 'vistula') await inFrame(page, [[3000, 100, 2080]]);
