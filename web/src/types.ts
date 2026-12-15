@@ -42,7 +42,8 @@ export interface Meta {
   H: number;
   base: number;
   theta_deg: number;
-  tiles: { N: number; levels: TileLevel[] };
+  trafficGzip?: boolean;
+  tiles: { N: number; levels: TileLevel[]; packs?: Record<string, { id: string; offsets: number[] }> };
   palette: [number, number, number, number][];
   lamps: [number, number, number][];
   floods?: [number, number, number][];

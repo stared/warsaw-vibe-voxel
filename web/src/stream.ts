@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { ColumnData, Meta, TileLevel } from './types';
 import type { MeshRequest, MeshReply, RawColumns } from './mesher.worker';
+import { TileFiles } from './tileFiles';
 import { World, type ColumnSource } from './world';
 
 export interface TileNode {
@@ -53,6 +54,8 @@ export class TileStreamer implements ColumnSource {
   bldMap: { data: Uint16Array; W: number } | null = null;
   update: (camera: THREE.Camera) => void = () => {};
   private queue: Job[] = [];
+  private dirty = false;
+  private files: TileFiles;
   private inflight = 0;
   private readonly maxWorkers = Math.min(Math.max(2, (navigator.hardwareConcurrency || 4) - 2), 10);
   private stopped = false;
@@ -60,6 +63,7 @@ export class TileStreamer implements ColumnSource {
   private quadIdx: THREE.BufferAttribute | null = null;
 
   constructor(private readonly meta: Meta, private readonly material: THREE.Material, scene: THREE.Scene) {
+    this.files = new TileFiles(meta.tiles.packs);
     this.N = meta.tiles.N;
     this.levels = meta.tiles.levels.map((l) => l.s).sort((a, b) => b - a);
     this.dims = Object.fromEntries(meta.tiles.levels.map((l) => [l.s, l]));
@@ -84,10 +88,12 @@ export class TileStreamer implements ColumnSource {
     if (n && keep && n.state === 'ready' && !n.data) {
       n.keep = true;
       if (!n.dataJob) { n.dataJob = makeJob(n, true, prio); this.queue.push(n.dataJob); }
+      this.dirty = true;
       n.dataJob.prio = prio;
       return n.dataJob.done;
     }
     n ??= this.addNode(key, s, tx, ty, false, keep);
+    if (n.state === 'queued' && n.job.prio !== prio) this.dirty = true;
     n.job.prio = prio;
     if (prio >= 1e8) n.pinned = performance.now() + 15000;
     return n.ready;
@@ -97,6 +103,7 @@ export class TileStreamer implements ColumnSource {
   requestFoliage(tx: number, ty: number, prio: number): Promise<void> {
     const key = `f/${tx}_${ty}`;
     const n = this.nodes.get(key) ?? this.addNode(key, 1, tx, ty, true, false);
+    if (n.state === 'queued' && n.job.prio !== prio) this.dirty = true;
     n.job.prio = prio;
     return n.ready;
   }
@@ -106,12 +113,14 @@ export class TileStreamer implements ColumnSource {
     n.job = makeJob(n, false, 0);
     n.ready = n.job.done;
     this.nodes.set(key, n);
+    this.dirty = true;
     this.queue.push(n.job);
     return n;
   }
 
   reprioritize(prio: (n: TileNode) => number) {
-    for (const j of this.queue) if (!j.dataOnly) j.prio = prio(j.node);
+    for (const j of this.queue) if (!j.dataOnly && j.node.pinned <= performance.now()) j.prio = prio(j.node);
+    this.dirty = true;
   }
 
   dropQueued(keep: (n: TileNode) => boolean) {
@@ -152,33 +161,43 @@ export class TileStreamer implements ColumnSource {
 
   pump() {
     if (this.stopped) return;
-    this.queue.sort((a, b) => b.prio - a.prio);
+    if (this.dirty) this.queue.sort((a, b) => a.prio - b.prio);
+    this.dirty = false;
     while (this.queue.length > this.pool.length * 2 && this.pool.length < this.maxWorkers) this.spawn();
     while (this.queue.length && this.inflight < this.pool.length * 2) {
-      const job = this.queue.shift()!;
+      const job = this.queue.pop()!;
       if (job.state !== 'queued') continue;
       const p = this.pool.reduce((a, b) => (a.busy <= b.busy ? a : b));
       p.busy++; this.inflight++;
       job.state = 'loading';
       if (!job.dataOnly) job.node.state = 'loading';
-      const { msg, transfer } = this.requestFor(job);
-      p.worker.postMessage(msg, transfer);
+      void this.dispatch(job, p);
     }
   }
 
-  private requestFor({ node: n, dataOnly }: Job): { msg: MeshRequest; transfer: Transferable[] } {
-    const [x0, y0] = this.bounds(n.s, n.tx, n.ty);
-    const file = (k: string) => new URL(`data/tiles/${k}.bin`, location.href).href;
-    const base = { key: n.key, N: this.N, s: n.s, x0, y0 };
-    if (n.foliage) {
-      // the base tile's column data is still here: hand over a copy instead of fetching it again
-      const b = this.nodes.get(this.key(1, n.tx, n.ty))?.data;
-      const under: RawColumns | string = b ? { counts: b.counts.slice(), runs: b.runs.slice() } : file(`1/${n.tx}_${n.ty}`);
-      return { msg: { ...base, url: file(`1f/${n.tx}_${n.ty}`), under, keep: false, dataOnly: false, bld: null },
-        transfer: typeof under === 'string' ? [] : [under.counts.buffer, under.runs.buffer] };
+  private async dispatch({ node: n, dataOnly }: Job, p: Pooled) {
+    try {
+      const gzip = await this.files.read(n.foliage ? '1f' : String(n.s), n.tx, n.ty);
+      const [x0, y0] = this.bounds(n.s, n.tx, n.ty);
+      const transfer: Transferable[] = [gzip];
+      const bld = !n.foliage && !dataOnly && n.s === 1 ? this.buildingIds(x0, y0) : null;
+      if (bld) transfer.push(bld.buffer);
+      let under: RawColumns | ArrayBuffer | undefined;
+      if (n.foliage) {
+        const base = this.nodes.get(this.key(1, n.tx, n.ty))?.data;
+        if (base) {
+          under = { counts: base.counts.slice(), runs: base.runs.slice() };
+          transfer.push(under.counts.buffer, under.runs.buffer);
+        } else {
+          under = await this.files.read('1', n.tx, n.ty);
+          transfer.push(under);
+        }
+      }
+      const msg: MeshRequest = { key: n.key, N: this.N, s: n.s, x0, y0, gzip, under, keep: n.keep || n.s > 1, dataOnly, bld };
+      if (!this.stopped) p.worker.postMessage(msg, transfer);
+    } catch (error) {
+      this.onReply({ type: 'error', key: n.key, dataOnly, error: String(error) }, p);
     }
-    const bld = !dataOnly && n.s === 1 ? this.buildingIds(x0, y0) : null;
-    return { msg: { ...base, url: file(n.key), keep: n.keep || n.s > 1, dataOnly, bld }, transfer: bld ? [bld.buffer] : [] };
   }
 
   private buildingIds(x0: number, y0: number) {

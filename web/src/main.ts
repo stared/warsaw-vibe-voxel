@@ -20,7 +20,7 @@ import type { Kind, TrafficData } from './sim/types';
 import { TileStreamer } from './stream';
 import type { Facts, Label, Meta, Place, View } from './types';
 import { dateOf, dayOfYear, hourAt, solarNoon } from './sun';
-import { $, coarsePointer, ease, el, fetchJson, lerp } from './util';
+import { $, coarsePointer, ease, el, fetchGzip, fetchJson, lerp } from './util';
 import { pkinLight } from './sky';
 import { type Climate, Precip, typical, type Weather, WEATHERS } from './weather';
 import type { World } from './world';
@@ -343,11 +343,14 @@ async function boot() {
   fountains = new Fountains(scene, meta.jets ?? []);
   flood = new Flood(scene, uniforms, meta);
   flood.load().then(() => { bar.river.input.disabled = false; flood!.setGauge(RIVER.typical); }).catch((e) => console.warn('flood', e));
-  fetchJson<TrafficData>('data/traffic.json').then((td) => {
+  const traffic = meta.trafficGzip
+    ? fetchGzip('data/traffic.bin').then(buf => JSON.parse(new TextDecoder().decode(buf)) as TrafficData)
+    : fetchJson<TrafficData>('data/traffic.json');
+  traffic.then((td) => {
     life = nav.life = new StreetLife(scene, td);
     life.world = world;
     window.__life = life;
-  });
+  }).catch(error => console.warn("Traffic unavailable", error));
   $('#loading').classList.add('hidden');
   window.__streamer = streamer;
   window.__ready = true;

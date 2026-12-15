@@ -1,4 +1,4 @@
-// Fetches, unzips and greedy-meshes one tile (scripts/tiles.py), with baked ambient occlusion.
+// Unzips and greedy-meshes one tile (scripts/tiles.py), with baked ambient occlusion.
 // Data coordinates: x east, y south, z up. Positions go out in three.js axes (x, z, y), metres.
 // A tile is N x N cells of s metres plus a 1-cell apron.
 
@@ -7,8 +7,8 @@ export interface Columns extends RawColumns { ground: Uint8Array }
 
 export interface MeshRequest {
   key: string;
-  url: string;
-  under?: RawColumns | string;
+  gzip: ArrayBuffer;
+  under?: RawColumns | ArrayBuffer;
   N: number;
   s: number;
   x0: number;
@@ -25,22 +25,8 @@ export type MeshReply =
 const post = (msg: MeshReply, transfer: Transferable[] = []) =>
   (self as unknown as { postMessage(m: MeshReply, t: Transferable[]): void }).postMessage(msg, transfer);
 
-async function fetchGzip(url: string) {
-  for (const delay of [0, 400, 1600]) {
-    if (delay) await new Promise(resolve => setTimeout(resolve, delay));
-    try {
-      return await readTile(url, delay > 0);
-    } catch (error) {
-      if (delay === 1600) throw error;
-    }
-  }
-  throw new Error('Tile unavailable');
-}
-
-async function readTile(url: string, retry: boolean) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(15000), cache: retry ? 'reload' : 'default' });
-  if (!res.ok || !res.body) throw new Error(`${res.status} ${url}`);
-  return new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+function decompress(gzip: ArrayBuffer) {
+  return new Response(new Blob([gzip]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 
 function decode(buf: ArrayBuffer, N: number) {
@@ -59,13 +45,13 @@ const columnBuffers = (c: Columns) => [c.counts.buffer, c.ground.buffer, c.runs.
 self.onmessage = async (e: MessageEvent<MeshRequest>) => {
   const m = e.data;
   try {
-    const { counts, ground, runs } = decode(await fetchGzip(m.url), m.N);
+    const { counts, ground, runs } = decode(await decompress(m.gzip), m.N);
     const keep = m.keep || m.dataOnly ? copyColumns({ counts, ground, runs }) : null;
     if (m.dataOnly) {
       post({ type: 'node', key: m.key, dataOnly: true, data: keep, pos: new Int16Array(), attr: new Uint8Array(), pal: new Uint16Array(), bld: null, quads: 0 }, columnBuffers(keep!));
       return;
     }
-    const under = typeof m.under === 'string' ? decode(await fetchGzip(m.under), m.N) : m.under ?? null;
+    const under = m.under instanceof ArrayBuffer ? decode(await decompress(m.under), m.N) : m.under ?? null;
     const out = meshTile(m.N, m.s, m.x0, m.y0, { counts, ground, runs }, m.bld, under);
     const transfer: Transferable[] = [out.pos.buffer, out.attr.buffer, out.pal.buffer];
     if (out.bld) transfer.push(out.bld.buffer);
