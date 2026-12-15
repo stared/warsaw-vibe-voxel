@@ -1959,6 +1959,13 @@ import labels as labels_mod
 from viewpoints import frame_landmarks
 labels = labels_mod.assemble(labels, osm, lambda r, c: max(int(g[r, c] + (topi[r, c] if bmask[r, c] else 0)),
                                                             int(landmarks.MON_TOP[max(r - 1, 0):r + 2, max(c - 1, 0):c + 2].max())))
+# The building height raster omits elevated decks. Use the finished column
+# for crossings, just as the cached labels.py refresh uses final_top.
+for label in labels:
+    if label["kind"] in ("bridge", "footbridge", "railway bridge", "viaduct"):
+        column = np.flatnonzero(vol[:, label["y"], label["x"]])
+        if column.size:
+            label["z"] = int(column[-1]) + 1
 labels_mod.radii(labels, g, g + np.where(bmask, topi, 0))
 frame_landmarks(views, labels)
 

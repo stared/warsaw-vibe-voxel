@@ -38,6 +38,7 @@ for (const [file, size] of Object.entries({
   }
 }
 assert.deepEqual(gunzipSync(built('traffic.bin')), source('traffic.json'));
+const crossings = labels.filter(l => ['bridge', 'railway bridge', 'footbridge', 'viaduct'].includes(l.kind));
 const cache = new Map();
 let count = 0, bytes = 0;
 for (const { s, nx, ny } of tiles.levels) {
@@ -61,6 +62,15 @@ for (const { s, nx, ny } of tiles.levels) {
         const z = data.readUInt16LE(j), length = data.readUInt16LE(j + 2);
         if (!length || z + length > Math.ceil(H / s) || data.readUInt16LE(j + 4) >= palette.length)
           throw Error('Invalid run in ' + key);
+      }
+      if (layer === '1') for (const pin of crossings) {
+        if (Math.floor(pin.x / tiles.N) !== x || Math.floor(pin.y / tiles.N) !== y) continue;
+        // A one-cell apron surrounds each tile. Runs within a column go bottom to top.
+        const cell = (pin.y % tiles.N + 1) * (tiles.N + 2) + pin.x % tiles.N + 1;
+        assert.ok(data.readUInt16LE(cell * 2), pin.name);
+        let end = 3 * columns;
+        for (let j = 0; j <= cell; j++) end += 6 * data.readUInt16LE(j * 2);
+        assert.equal(pin.z, data.readUInt16LE(end - 6) + data.readUInt16LE(end - 4), pin.name);
       }
       count++;
     }
