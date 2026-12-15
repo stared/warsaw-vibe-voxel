@@ -8,6 +8,7 @@
     "preview": "vite preview",
     "shot": "node tools/shot.mjs",
     "check": "tsc --noEmit",
+    "bench:map": "node tools/loadcost.mjs",
     "check:data": "node tools/check-data.mjs",
     "check:visitor": "node tools/visitor.mjs"
   },
