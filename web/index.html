@@ -19,8 +19,8 @@
   <script>
     (() => {
       const key = '%VITE_POSTHOG_PROJECT_TOKEN%', build = '%VITE_BUILD%';
-      const on = key.startsWith('phc_') && !navigator.webdriver && (location.hostname === 'p.migdal.pl' || /[?&]stats\b/.test(location.search));
-      const common = { distinct_id: '$posthog_cookieless', $cookieless_mode: true, $host: location.host, $current_url: location.href,
+      const on = key.startsWith('phc_') && !navigator.webdriver && navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl && (location.hostname === 'p.migdal.pl' || /[?&]stats\b/.test(location.search));
+      const common = { distinct_id: '$posthog_cookieless', $cookieless_mode: true, $host: location.host, $current_url: location.origin + location.pathname,
         $raw_user_agent: navigator.userAgent, pid: Math.random().toString(36).slice(2, 10), build: build.startsWith('%') ? 'dev' : build.slice(0, 7) };
       const send = (event, props) => {
         if (!on) return;
@@ -30,12 +30,14 @@
         } catch {}
       };
       let errors = 0;
-      addEventListener('error', (e) => {
-        if (errors++ >= 5) return;
-        const src = e.target && e.target !== window ? e.target.src || e.target.href : null;
-        send('error', src ? { message: 'failed to load', source: String(src).split('/').pop() } : { message: String(e.message).slice(0, 200), source: String(e.filename).split('/').pop() });
-      }, true);
-      addEventListener('unhandledrejection', (e) => { if (errors++ < 5) send('error', { message: String(e.reason).slice(0, 200) }); });
+      const reportError = (reason, source) => {
+        if (!on || errors++ >= 5) return;
+        const message = /WebGL context/i.test(reason) ? 'WebGL context' :
+          /allocation failed|out of memory/i.test(reason) ? 'out of memory' : 'load or runtime error';
+        send('error', { message, source });
+      };
+      addEventListener('error', e => reportError(e.message, e.target === window ? 'script' : 'resource'), true);
+      addEventListener('unhandledrejection', e => reportError(e.reason, 'promise'));
       window.__stats = { on, key, common, send };
       send('open', { connection: navigator.connection?.effectiveType ?? null, width: innerWidth, height: innerHeight, dpr: devicePixelRatio });
     })();

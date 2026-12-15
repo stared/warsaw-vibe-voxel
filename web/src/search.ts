@@ -88,7 +88,7 @@ export class PlaceSearch {
     this.list.innerHTML = '';
     this.input.value = '';
     this.input.blur();
-    track('search', { name: it.name, kind: it.kind });
+    track('search', { kind: it.kind });
     it.go();
   }
 }

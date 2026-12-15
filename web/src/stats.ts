@@ -3,6 +3,8 @@ interface Sender { on: boolean; key: string; common: Props; send(event: string, 
 
 const S = (window as unknown as { __stats?: Sender }).__stats;
 
+export const statsEnabled = !!S?.on;
+
 export function track(event: string, props: Props = {}) {
   S?.send(event, props);
 }
@@ -13,6 +15,7 @@ export function always(props: Props) {
 
 const timers: Record<string, number> = {};
 export function trackLater(event: string, props: Props) {
+  if (!statsEnabled) return;
   clearTimeout(timers[event]);
   timers[event] = setTimeout(() => track(event, props), 1500);
 }
@@ -36,6 +39,15 @@ export function startStats() {
       defaults: '2026-08-30',
       cookieless_mode: 'always',
       autocapture: false,
+      before_send: event => {
+        if (event?.properties) {
+          event.properties.$current_url = location.origin + location.pathname;
+          delete event.properties.$referrer;
+          delete event.properties.$initial_referrer;
+          delete event.properties.$initial_current_url;
+        }
+        return event;
+      },
       capture_pageview: false,
       capture_pageleave: false,
       disable_session_recording: true,

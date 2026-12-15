@@ -10,7 +10,7 @@ import { loadWindows } from './windows';
 import { Fountains } from './fountains';
 import { Hud } from './hud';
 import { Labels } from './labels';
-import { always, blank, gpu, remember, startStats, track, trackLater } from './stats';
+import { always, blank, gpu, remember, startStats, statsEnabled, track, trackLater } from './stats';
 import { Nav, type Mode, type Ride } from './nav/nav';
 import { Perf } from './perf';
 import { makePost } from './post';
@@ -48,7 +48,7 @@ let level = 0.75;
 const budget = () => (level >= 1 ? ceiling : Math.min(ceiling, 0.2e6 * ((city?.cityTris ?? 14e6) / 0.2e6) ** level));
 const pixelsAt = (l: number) => Math.max(0.5, Math.min(1, 0.4 + 0.8 * l)) * Math.min(devicePixelRatio, 2);
 const renderer = makeRenderer();
-always({ gpu: gpu(renderer.getContext()), cores: navigator.hardwareConcurrency ?? null,
+if (statsEnabled) always({ gpu: gpu(renderer.getContext()), cores: navigator.hardwareConcurrency ?? null,
   memory: (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? null });
 renderer.domElement.addEventListener('webglcontextlost', () => {
   track('contextlost');
@@ -74,7 +74,6 @@ let uniforms: ReturnType<typeof makeUniforms> | null = null, streamer: TileStrea
 let fly: ((now: number) => void) | null = null;
 let barRect: DOMRect | null = null;
 let climate: Climate | null = null;
-let places: Label[] = [];
 const caption = new Caption();
 const perf = new Perf(setLevel);
 perf.show(level);
@@ -241,7 +240,7 @@ function goView(v: View) {
 }
 
 function onLabel(l: Label) {
-  track('label', { name: l.name });
+  track('label', { kind: l.kind });
   const v = Object.values(views).find((w) => w.label === l.name);
   if (v && nav.mode === 'orbit') goView(v);
   else goPlace(l.x, l.y, 60, null, l.name);
@@ -279,7 +278,6 @@ async function boot() {
   let meta: Meta;
   [meta, climate] = await Promise.all([fetchJson<Meta>('data/meta.json'), fetchJson<Climate>('data/climate.json')]);
   views = meta.views;
-  places = meta.labels;
   uniforms = makeUniforms(meta);
   loadFoliage(meta, uniforms).then((city) => bar.setDays({ 'leaves out': city.leaf, 'trees in colour': city.colour, 'leaves down': city.fall, ...DAYS }))
     .catch((e) => console.warn('foliage', e));
@@ -356,7 +354,7 @@ renderer.setAnimationLoop((now) => {
   post.composer.render();
   if (daylight.redraws !== redraws) busy = true;
   perf.frame(now, document.hidden, renderer.info.render.triangles);
-  report(now);
+  if (statsEnabled) report(now);
   if (flood && now - riverT > 250) {
     riverT = now;
     if (flood.inView(camera, 2500) || Math.abs(bar.river.value - RIVER.typical) > 20) riverSeen = now;
@@ -449,19 +447,12 @@ function pulse(due: number) {
     const heap = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize;
     track('pulse', { n: ++pulses, phase: phase(), stage: loadedAt ? null : caption.at.stage, share: progress(), frames: t.length,
       median: q(0.5), p95: q(0.95), worst: q(1), slow: t.filter((x) => x > 50).length, late: Math.round(late),
-      ratio: renderer.getPixelRatio(), budget: Number.isFinite(budget()) ? Math.round(budget() / 1e3) : null, level: +level.toFixed(2), mode: nav.mode, near: nearest(), heap: heap ? Math.round(heap / 1e6) : null });
+      ratio: renderer.getPixelRatio(), budget: Number.isFinite(budget()) ? Math.round(budget() / 1e3) : null, level: +level.toFixed(2), mode: nav.mode, heap: heap ? Math.round(heap / 1e6) : null });
     remember({ last_t: +(performance.now() / 1000).toFixed(1), last_phase: phase(), last_share: progress(), last_stage: caption.at.stage });
   }
   times.length = 0;
   const next = (PULSES[++step] ?? (Math.floor(performance.now() / 60000) + 1) * 60) * 1000;
   setTimeout(() => pulse(next), Math.max(0, next - performance.now()));
 }
-setTimeout(() => pulse(1000), Math.max(0, 1000 - performance.now()));
+if (statsEnabled) setTimeout(() => pulse(1000), Math.max(0, 1000 - performance.now()));
 addEventListener('pagehide', () => track('leave', { phase: phase(), share: progress(), pulses }));
-
-function nearest() {
-  const f = focus();
-  let best: Label | null = null, d = 400 ** 2;
-  for (const l of places) { const e = (l.x - f.x) ** 2 + (l.y - f.z) ** 2; if (e < d) { d = e; best = l; } }
-  return best?.name ?? null;
-}
