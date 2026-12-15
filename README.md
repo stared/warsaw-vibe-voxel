@@ -94,6 +94,7 @@ Curated details are in `scripts/landmarks.py`:
 - the Złote Tarasy glass canopy
 - the dark glass of Centrum LIM, home to the [Warsaw Presidential Hotel](https://www.presidential.pl/) (formerly Marriott)
 - the station canopy, glazed hall and illuminated lettering in `scripts/centralna.py`
+- Jazdów’s [timber cottages](https://jazdow.pl/images/dsc04022-large.jpeg) and the [pale facade at 3/5](https://domkifinskie.etnograficzna.pl/?p=783). Each roof in `scripts/jazdow.py` has an estimated ridge, height and colour from the 2025 GUGiK data. Where trees obscure the ridge, nearby cottages guide the estimate. Door positions follow nearby paths and the window spacing is approximate.
 - the stadium membrane and 72 perimeter masts
 
 Labels (`scripts/labels.py`, `uv run python scripts/labels.py` refreshes them in `meta.json` from the cached build):

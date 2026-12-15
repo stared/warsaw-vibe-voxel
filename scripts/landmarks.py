@@ -8,6 +8,7 @@ from shapely.geometry import Point
 from scipy import ndimage
 
 import centralna
+import jazdow
 import monuments
 import roofgardens
 
@@ -625,6 +626,7 @@ def classic_buildings(vol, g, feats, pal, note):
 
 def details(vol, g, top, topi, bmask, feats, pal, C, osm, cells_of, note, leaf_ids=()):
     details_geometry(vol, g, feats, pal, note)
+    jazdow.build(vol, g, pal, osm, cells_of, note, topi)
     roofgardens.build(vol, g, bmask, pal, osm, cells_of, _orto(), C["garden"], note)
     polin(vol, g, feats, pal, note)
     sigismund_column(vol, g, feats, osm, pal, note)

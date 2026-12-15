@@ -6,7 +6,7 @@ import { dataTexture } from './util';
 
 // material ids, as in scripts/voxelize.py
 export const MAT = { SOLID: 0, WALL: 1, GLASS: 2, LEAF: 3, WATER: 4, LAMP: 5, METAL: 6, PKIN: 7, GRASS: 8, MARK: 9, SOIL: 10, CAR: 11,
-  ROOF: 12, CONCRETE: 13, CLOCK: 14, BRONZE: 15, SIGN: 16, JET: 17, SIGNBAND: 18, RIBBON: 19, CLASSIC: 20, WINDOW: 21, TENEMENT: 22, CENTRALNA: 23, CONCOURSE: 24 } as const;
+  ROOF: 12, CONCRETE: 13, CLOCK: 14, BRONZE: 15, SIGN: 16, JET: 17, SIGNBAND: 18, RIBBON: 19, CLASSIC: 20, WINDOW: 21, TENEMENT: 22, CENTRALNA: 23, CONCOURSE: 24, BOARDS: 25, SASH: 26 } as const;
 
 type U<T> = { value: T };
 export interface VoxelUniforms {
@@ -353,6 +353,20 @@ const SURFACE = `
     }
   } else if (m == ${MAT.SIGNBAND}) {
     col = base; gRough = 0.35; gMetal = 0.7;
+  } else if (m == ${MAT.BOARDS} && vert) {
+    // Vertical timber cladding. Fade the seams before the boards become subpixel.
+    float board = (abs(vN.x) > 0.5 ? vVox.z : vVox.x) * 6.0;
+    float seam = abs(fract(board) - 0.5);
+    col *= 1.0 - 0.38 * (1.0 - smoothstep(0.01, 0.07, seam)) * (1.0 - smoothstep(0.1, 0.6, fwidth(board)));
+  } else if (m == ${MAT.SASH} && vert) {
+    vec2 uv = fract(vec2(abs(vN.x) > 0.5 ? vVox.z : vVox.x, vVox.y));
+    vec2 edge = min(uv, 1.0 - uv);
+    float d = min(min(edge.x, edge.y) - 0.08, min(abs(uv.x - 0.5), abs(uv.y - 0.68)) - 0.026);
+    float aa = max(0.001, fwidth(d));
+    float glass = smoothstep(-aa, aa, d);
+    col = mix(vec3(0.89, 0.86, 0.78), base, glass);
+    gRough = mix(0.8, 0.18, glass);
+    gEmissive = windowLight(cell, cell.xz, 0.0) * uNight * glass;
   } else if (m == ${MAT.CONCOURSE} && vert) {
     // Tall glazed panels separated by narrow silver mullions.
     float across = abs(vN.x) > 0.5 ? vVox.z : vVox.x;

@@ -20,6 +20,7 @@ import tiles
 
 BOXES = {  # rows, cols of the 1 m grid around each landmark's curated work
     "stadium": landmarks.PGE_BOX,
+    "jazdow": (3940, 4173, 1710, 1905),
     "station": landmarks.centralna.BOX,
     "pkin": (2360, 2660, 600, 900),
     "zacheta": (1805, 1955, 1310, 1410),
@@ -89,6 +90,7 @@ note("loaded", vol.shape)
 landmarks.details_geometry(vol, g, st["feats"], pal, note)
 from osm import OSM
 _osm = OSM()
+landmarks.jazdow.build(vol, g, pal, _osm, lambda gm: landmarks._cells_geom(gm, *g.shape), note)
 if "gardens" in sys.argv[1:]:
     import roofgardens
     roofgardens.build(vol, g, st["bkind"] > 0, pal, _osm, lambda gm: landmarks._cells_geom(gm, *g.shape), landmarks._orto(),
