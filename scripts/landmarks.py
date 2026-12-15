@@ -732,7 +732,7 @@ def make_views(found, osm, g, top_at, note, bmask, vol=None, leaf_ids=()):
     views = {}
     pk = at("Pałac Kultury i Nauki")
     views["overview"] = dict(label="Overview", target=[pk[0], 20, pk[2]], pos=add([pk[0], 20, pk[2]], (-420, 860, 1180)))
-    views["pkin"] = dict(label="Palace", target=[pk[0], 110, pk[2]], pos=add([pk[0], 110, pk[2]], (420, 160, 300)))
+    views["pkin"] = dict(label="Pałac Kultury i Nauki", target=[pk[0], 110, pk[2]], pos=add([pk[0], 110, pk[2]], (420, 160, 300)))
     z44 = at("Złota 44", 90)
     views["zlota44"] = dict(label="Złota 44", target=z44, pos=add(z44, (260, 140, 240)))
     # Złota at street level: the renovated stretch east of Marszałkowska, looking east along the street
@@ -804,7 +804,7 @@ def make_views(found, osm, g, top_at, note, bmask, vol=None, leaf_ids=()):
                                 pos=[float(v) for v in best])
         note("viewpoint for", o["label"]["name"], "at", [round(float(v)) for v in best])
     st = at("Warszawa Centralna", 15)
-    views["station"] = dict(label="Centralna", target=st, pos=add(st, (300, 120, 40)))
+    views["station"] = dict(label="Warszawa Centralna", target=st, pos=add(st, (300, 120, 40)))
     views["skyline"] = dict(label="Skyline", target=[pk[0], 130, pk[2]], pos=add([pk[0], 130, pk[2]], (1150, -10, 520)))
     if "Centrum Nauki Kopernik" in found and "Most Świętokrzyski" in found:
         k, b = at("Centrum Nauki Kopernik"), at("Most Świętokrzyski")
@@ -814,10 +814,10 @@ def make_views(found, osm, g, top_at, note, bmask, vol=None, leaf_ids=()):
         st = at("PGE Narodowy")
         tgt = [st[0], g[int(st[2]), int(st[0])] + 20.0, st[2]]
         views["stadium"] = dict(label="PGE Narodowy", target=tgt, pos=add(tgt, (-420, 190, 260)))
-    # the whole map, steep from the south: PKiN and the towers on the left, the river, Kopernik and PGE Narodowy right
+    # City panorama, steep from the south: PKiN and the towers on the left, the river, Kopernik and PGE Narodowy right
     H_, W_ = g.shape
     mid = [W_ * 0.56, float(np.median(g)) + 10, H_ * 0.4]
-    views["city"] = dict(label="Whole map", target=mid, pos=add(mid, (0, 3500, 2100)))
+    views["city"] = dict(label="City panorama", target=mid, pos=add(mid, (0, 3500, 2100)))
     return views
 
 
