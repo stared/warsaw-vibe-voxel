@@ -15,7 +15,7 @@ def frame_landmarks(views, labels):
         if name in by_name:
             l = by_name[name]
             frame(key, [l["x"] + .5, (l["g"] + l["z"]) / 2 + 5, l["y"] + .5], offset, width, height)
-    frame("station", [446, 53, 2747], (191, 82, 195), 210, 115)
+    frame("station", [446, 53, 2747], (235, 76, 145), 210, 115)
     # Include the central pylon and cable fan as well as the Kopernik waterfront.
     frame("vistula", [2850, 29, 2105], (-280, 225, 608), 570, 245)
     # The tangent to the far roof edge placed the label above the railway.

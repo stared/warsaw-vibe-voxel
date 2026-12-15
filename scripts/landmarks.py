@@ -7,6 +7,7 @@ import numpy as np
 from shapely.geometry import Point
 from scipy import ndimage
 
+import centralna
 import monuments
 import roofgardens
 
@@ -538,6 +539,7 @@ def details_geometry(vol, g, feats, pal, note):
     poniatowski(vol, g, pal, note)
     bridges(vol, g, pal, note)
     pge_spire(vol, g, pal, note)
+    centralna.station(vol, g, pal, note)
     aviation_masts(vol, g, pal, note)
     zlota44(vol, g, feats, pal, note)
     castle_tower(vol, g, feats, pal, note)

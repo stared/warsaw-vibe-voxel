@@ -18,6 +18,7 @@ import landmarks
 import tiles
 
 BOXES = {  # rows, cols of the 1 m grid around each landmark's curated work
+    "station": landmarks.centralna.BOX,
     "pkin": (2360, 2660, 600, 900),
     "zacheta": (1805, 1955, 1310, 1410),
     "pw": (3680, 3825, 495, 640),
