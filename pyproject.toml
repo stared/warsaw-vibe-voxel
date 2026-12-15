@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
     "numpy>=2.5.4",
+    "osmium>=4.4.0",
     "pillow>=12.3.0",
     "pyproj>=3.8.0",
     "rasterio>=1.5.2",
