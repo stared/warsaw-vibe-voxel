@@ -16,6 +16,7 @@ from scipy import ndimage
 from shapely.geometry import Point
 from shapely.strtree import STRtree
 
+import jazdow
 import landmarks
 from aoi import RAW, W, D
 from osm import to_grid
@@ -36,7 +37,7 @@ FAR_TIERS = {
           "Hala Koszyki, Elektrownia Powiśle, Plac Zbawiciela, Plac Konstytucji, Kolumna Zygmunta, Plac Zamkowy, "
           "Archikatedra św. Jana, Barbakan, Rynek Nowego Miasta, Kościół św. Anny, Most Śląsko-Dąbrowski, "
           "Katedra św. Floriana, POLIN, Pałac Krasińskich, Błękitny Wieżowiec",
-    1800: "Q22, Rondo 1, InterContinental, Marriott, Cosmopolitan, Warszawskie Centrum Finansowe, Oxford Tower, "
+    1800: "Q22, Rondo 1, InterContinental, Warsaw Presidential Hotel (formerly Marriott), Cosmopolitan, Warszawskie Centrum Finansowe, Oxford Tower, "
           "Spektrum Tower, Skysawa, Hotel Warszawa, Novotel, Torwar, Teatr Narodowy, Palma, PAST-a, Rotunda PKO, "
           "Uniwersytet Muzyczny Fryderyka Chopina, Pałac Lubomirskich, Syrenka, Warszawa Śródmieście, Plac Defilad, "
           "Plac Centralny, Pałac Czapskich, Hale Mirowskie, Pomnik Mikołaja Kopernika, Kościół Wizytek, Kościół św. Aleksandra, "
@@ -309,7 +310,6 @@ PICKS = {
 
 # official sites for labels Wikidata has none for, found and checked by hand (Oct 2026)
 SITES = {
-    "Marriott": "https://www.marriott.com/en-us/hotels/wawpl-warsaw-marriott-hotel/overview/",
     "InterContinental": "https://warszawa.intercontinental.com/",
     "Torwar": "https://torwar.cos.pl/",
     "Sejm": "https://www.sejm.gov.pl/",
@@ -363,7 +363,6 @@ NAMES = {
     "Kościół Świętego Krzyża": ("Kościół św. Krzyża", "Holy Cross Church", "church"),
     "Muzeum Narodowe": ("Muzeum Narodowe", "National Museum", "museum"),
     "Złota 44": ("Złota 44", None, "residential tower"),
-    "Marriott": ("Marriott", None, "hotel"),
     "Rondo 1": ("Rondo 1", None, "office tower"),
     "InterContinental": ("InterContinental", None, "hotel"),
     "Q22": ("Q22", None, "office tower"),
@@ -753,7 +752,7 @@ def greens(osm, labels, top_at, wd):
 
 def assemble(curated, osm, top_at):
     curated = list(curated)
-    for facts, poly in landmarks.jazdow_houses(osm):
+    for _, facts, poly in jazdow.houses(osm):
         p = poly.representative_point()
         curated.append(dict(facts, x=int(p.x), y=int(p.y), z=top_at(int(p.y), int(p.x))))
     wd = json.loads(NOTABLE.read_text())
@@ -796,6 +795,8 @@ if __name__ == "__main__":
             curated.append({**{k: v for k, v in l.items() if k not in ("g", "R", "far")}, **{k: src[k] for k in ("site", "far", "kind", "alt", "en") if k in src}})
     labels = assemble(curated, osm, top_at)
     radii(labels, g, top)
+    from viewpoints import frame_landmarks
+    frame_landmarks(meta["views"], labels)
     meta["labels"] = labels
     META.write_text(json.dumps(meta))
     print(len(labels), "labels;", {f: sum(l["far"] == f for l in labels) for f in sorted({l["far"] for l in labels})})

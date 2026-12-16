@@ -10,7 +10,7 @@ import { loadWindows } from './windows';
 import { Fountains } from './fountains';
 import { Hud } from './hud';
 import { Labels } from './labels';
-import { always, blank, gpu, remember, startStats, track, trackLater } from './stats';
+import { always, blank, gpu, remember, startStats, statsEnabled, track, trackLater } from './stats';
 import { Nav, type Mode, type Ride } from './nav/nav';
 import { Perf } from './perf';
 import { makePost } from './post';
@@ -20,7 +20,7 @@ import type { Kind, TrafficData } from './sim/types';
 import { TileStreamer } from './stream';
 import type { Facts, Label, Meta, Place, View } from './types';
 import { dateOf, dayOfYear, hourAt, solarNoon } from './sun';
-import { $, coarsePointer, ease, el, fetchJson, lerp } from './util';
+import { $, coarsePointer, ease, el, fetchGzip, fetchJson, lerp } from './util';
 import { pkinLight } from './sky';
 import { type Climate, Precip, typical, type Weather, WEATHERS } from './weather';
 import type { World } from './world';
@@ -47,10 +47,14 @@ const ceiling = phone ? 0.75e6 : Infinity;
 let level = 0.75;
 const budget = () => (level >= 1 ? ceiling : Math.min(ceiling, 0.2e6 * ((city?.cityTris ?? 14e6) / 0.2e6) ** level));
 const pixelsAt = (l: number) => Math.max(0.5, Math.min(1, 0.4 + 0.8 * l)) * Math.min(devicePixelRatio, 2);
+const caption = new Caption();
 const renderer = makeRenderer();
-always({ gpu: gpu(renderer.getContext()), cores: navigator.hardwareConcurrency ?? null,
+if (statsEnabled) always({ gpu: gpu(renderer.getContext()), cores: navigator.hardwareConcurrency ?? null,
   memory: (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? null });
-renderer.domElement.addEventListener('webglcontextlost', () => track('contextlost'));
+renderer.domElement.addEventListener('webglcontextlost', () => {
+  track('contextlost');
+  showRecovery('The graphics connection was lost.');
+});
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(28, innerWidth / innerHeight, 0.5, 9000);
 const controls = makeControls();
@@ -68,16 +72,16 @@ let world: World | null = null, labels: Labels | null = null, hud: Hud | null = 
 let life: StreetLife | null = null, flood: Flood | null = null, fountains: Fountains | null = null;
 let city: Awaited<ReturnType<typeof installCity>> | null = null;
 let uniforms: ReturnType<typeof makeUniforms> | null = null, streamer: TileStreamer | null = null, views: Record<string, View> = {};
+let preset: View | undefined;
 let fly: ((now: number) => void) | null = null;
 let barRect: DOMRect | null = null;
 let climate: Climate | null = null;
-let places: Label[] = [];
-const caption = new Caption();
 const perf = new Perf(setLevel);
 perf.show(level);
 let setWindows: ((hour: number, day: number) => void) | null = null;
 
-nav.cancelFly = () => { fly = null; };
+nav.cancelFly = () => { fly = null; preset = undefined; };
+controls.addEventListener('start', nav.cancelFly);
 bar.setRiver(RIVER.typical);
 bar.showRiver(false);
 new ResizeObserver(() => { barRect = null; }).observe(bar.el);
@@ -89,10 +93,30 @@ addEventListener('keydown', (e) => {
   if (e.key === '/' && !(e.metaKey || e.ctrlKey || e.altKey) && !(e.target as Element).closest?.('input')) { bar.search.input.focus(); e.preventDefault(); }
 });
 tamePinch(renderer.domElement);
-boot();
+boot().catch(error => {
+  console.error(error);
+  showRecovery('Warsaw could not load. Check your connection.');
+});
+
+function showRecovery(message: string) {
+  if (document.getElementById('recovery')) return;
+  const panel = el('div', '', '<span></span> <button type="button">Reload map</button>');
+  panel.id = 'recovery';
+  panel.setAttribute('role', 'alert');
+  $('span', panel).textContent = message;
+  $('button', panel).onclick = () => location.reload();
+  $('#loading').classList.add('hidden');
+  caption.hide();
+}
 
 function makeRenderer() {
-  const r = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  let r: THREE.WebGLRenderer;
+  try {
+    r = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+  } catch (error) {
+    showRecovery('The 3D map needs WebGL 2. Enable hardware acceleration or try another browser.');
+    throw error;
+  }
   r.info.autoReset = false;
   r.setPixelRatio(pixelsAt(level));
   r.setSize(innerWidth, innerHeight);
@@ -123,6 +147,8 @@ function tamePinch(dom: HTMLElement) {
 function onResize() {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
+  if (preset?.span && nav.mode === 'orbit' && !fly && controls.target.distanceToSquared(new THREE.Vector3(...preset.target)) < 0.01)
+    camera.position.fromArray(framed(preset).pos);
   renderer.setSize(innerWidth, innerHeight);
   post.composer.setSize(innerWidth, innerHeight);
   barRect = null;
@@ -191,6 +217,7 @@ function share() {
 }
 
 function flyTo(v: Pick<View, 'pos' | 'target' | 'ms'>) {
+  preset = undefined;
   const p0 = camera.position.clone(), q0 = controls.target.clone(), t0 = performance.now();
   const p1 = new THREE.Vector3(...v.pos), q1 = new THREE.Vector3(...v.target);
   fly = (now) => {
@@ -217,15 +244,41 @@ function goPlace(x: number, y: number, size: number, pin: Facts | null, name = p
   flyTo({ pos: pos.toArray(), target: t.toArray() });
 }
 
+// Use the narrower screen dimension to fit a landmark. Leave street-level
+// views and explicit camera links exactly where their authors put them.
+function framed(v: View): View {
+  if (!v.span) return v;
+  const target = new THREE.Vector3(...v.target);
+  const direction = new THREE.Vector3(...v.pos).sub(target);
+  const portrait = camera.aspect < 0.8;
+  const height = Math.max(v.span[0] / camera.aspect, v.span[1] * (portrait ? 1.36 : 1));
+  const distance = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  return { ...v, pos: target.add(direction.setLength(distance)).toArray() };
+}
+
 function goView(v: View) {
   nav.setOrbit();
   labels?.pin(null);
-  flyTo(v);
+  flyTo(framed(v));
+  preset = v;
+  const key = Object.keys(views).find(key => views[key] === v);
+  if (key) {
+    qs.set('view', key);
+    qs.delete('cam');
+    share();
+  }
+}
+
+function landmarkView(l: Label) {
+  if (l.name === 'Pałac Kultury i Nauki') return views.pkin;
+  if (l.name === 'Warszawa Centralna') return views.station;
+  if (l.name === 'Most Świętokrzyski') return views.vistula;
+  return Object.values(views).find(v => v.label === l.name);
 }
 
 function onLabel(l: Label) {
-  track('label', { name: l.name });
-  const v = Object.values(views).find((w) => w.label === l.name);
+  track('label', { kind: l.kind });
+  const v = landmarkView(l);
   if (v && nav.mode === 'orbit') goView(v);
   else goPlace(l.x, l.y, 60, null, l.name);
 }
@@ -239,7 +292,11 @@ function followNearest(kind: Kind) {
 function searchItems(meta: Meta): SearchItem[] {
   return [
     ...Object.values(meta.views).map((v) => ({ name: v.label, kind: 'viewpoint', featured: true, go: () => goView(v) })),
-    ...meta.labels.map((l) => ({ name: l.name, alt: [l.en, l.alt].join(' '), kind: l.kind, go: () => goPlace(l.x, l.y, Math.max(40, (l.R ?? 20) * 1.4), null, l.name) })),
+    ...meta.labels.map((l) => ({ name: l.name, alt: [l.en, l.alt].join(' '), kind: l.kind, go: () => {
+      const v = landmarkView(l);
+      if (v && nav.mode === 'orbit') goView(v);
+      else goPlace(l.x, l.y, Math.max(40, (l.R ?? 20) * 1.4), null, l.name);
+    } })),
     { name: 'Follow a tram', alt: 'tramwaj tram ride follow jedź', kind: 'action', go: () => followNearest('tram') },
     { name: 'Follow a car', alt: 'samochód car bus autobus ride follow jedź', kind: 'action', go: () => followNearest('car') },
     { name: 'Zouk at Kopernik', alt: 'dance taniec zouk Centrum Nauki Kopernik evening wieczór', kind: 'action',
@@ -262,42 +319,56 @@ async function boot() {
   let meta: Meta;
   [meta, climate] = await Promise.all([fetchJson<Meta>('data/meta.json'), fetchJson<Climate>('data/climate.json')]);
   views = meta.views;
-  places = meta.labels;
   uniforms = makeUniforms(meta);
   loadFoliage(meta, uniforms).then((city) => bar.setDays({ 'leaves out': city.leaf, 'trees in colour': city.colour, 'leaves down': city.fall, ...DAYS }))
     .catch((e) => console.warn('foliage', e));
   loadWindows(meta, uniforms).then((set) => { setWindows = set; }).catch((e) => console.warn('windows', e));
   streamer = new TileStreamer(meta, makeVoxelMaterial(uniforms), scene);
+  streamer.onFailure = showRecovery;
   world = nav.world = streamer.world;
   daylight.casters(streamer.group, () => life?.group ?? null);
   nav.streamer = streamer;
   map.set(new THREE.Vector3(0, 0, 0), new THREE.Vector3(meta.W, meta.H, meta.D));
-  const v0 = views[qs.get('view') ?? ''] ?? views.overview, cam = qs.get('cam')?.split(',').map(Number);
+  const key = qs.get('view') ?? '';
+  const selected = Object.hasOwn(views, key) ? views[key] : views.overview;
+  const raw = qs.get('cam')?.split(',').map(v => v.trim() ? Number(v) : NaN);
+  const cam = raw?.length === 6 && raw.every(v => Math.abs(v) <= 2 * camera.far) &&
+    raw.slice(0, 3).some((v, i) => v !== raw[i + 3]) ? raw : null;
+  if (!cam) preset = selected;
+  const v0 = framed(selected);
   camera.position.set(...(cam ? [cam[0], cam[1], cam[2]] as const : v0.pos));
   controls.target.set(...(cam ? [cam[3], cam[4], cam[5]] as const : v0.target));
   daylight.uniforms = uniforms;
   daylight.bloom = post.bloom;
   daylight.ao = post.n8.configuration;
   daylight.theta = (meta.theta_deg || 0) * Math.PI / 180;
-  const md = qs.get('date')?.split('-').map(Number);
-  setDay(md ? dayOfYear(new Date(new Date().getFullYear(), md[0] - 1, md[1])) : TODAY);
-  setWeather((qs.get('weather') ?? '') in WEATHERS ? qs.get('weather')! : 'typical', true);
-  setHour(qs.get('hour') ? +qs.get('hour')! : timesOf(daylight.day)['golden hour']);
+  const [month, day] = (qs.get('date') ?? '').split('-').map(Number);
+  const date = new Date(new Date().getFullYear(), month - 1, day);
+  setDay(date.getMonth() + 1 === month && date.getDate() === day ? dayOfYear(date) : TODAY);
+  const weather = qs.get('weather') ?? '';
+  setWeather(Object.hasOwn(WEATHERS, weather) && (weather !== 'snow' || climate.snowy[daylight.day - 1]) ? weather : 'typical', true);
+  const hour = Number(qs.get('hour')?.trim() || NaN);
+  setHour(hour >= 0 && hour <= 24 - 1 / 60 ? hour : timesOf(daylight.day)['golden hour']);
   city = await installCity({ streamer, uniforms, meta, scene, focus, camera, caption, budget });
   labels = new Labels(meta.labels, onLabel);
   labels.gate = city.gate;
   hud = new Hud(renderer.domElement, nav.mode);
-  bar.search.setItems(searchItems(meta));
-  fetchJson<{ places: Place[] }>('data/places.json').then(({ places }) => bar.search.setItems([...searchItems(meta),
-    ...places.map(([name, kind, x, y, size, alt]) => ({ name, alt, kind, go: () => goPlace(x, y, size, { name, kind }) }))]));
+  const landmarks = searchItems(meta);
+  bar.search.setItems(landmarks, 'loading');
+  fetchJson<{ places: Place[] }>('data/places.json').then(({ places }) => bar.search.setItems([...landmarks,
+    ...places.map(([name, kind, x, y, size, alt]) => ({ name, alt, kind, go: () => goPlace(x, y, size, { name, kind }) }))], 'ready'))
+    .catch(() => bar.search.setItems(landmarks, 'offline'));
   fountains = new Fountains(scene, meta.jets ?? []);
   flood = new Flood(scene, uniforms, meta);
   flood.load().then(() => { bar.river.input.disabled = false; flood!.setGauge(RIVER.typical); }).catch((e) => console.warn('flood', e));
-  fetchJson<TrafficData>('data/traffic.json').then((td) => {
+  const traffic = meta.trafficGzip
+    ? fetchGzip('data/traffic.bin').then(buf => JSON.parse(new TextDecoder().decode(buf)) as TrafficData)
+    : fetchJson<TrafficData>('data/traffic.json');
+  traffic.then((td) => {
     life = nav.life = new StreetLife(scene, td);
     life.world = world;
     window.__life = life;
-  });
+  }).catch(error => console.warn("Traffic unavailable", error));
   $('#loading').classList.add('hidden');
   window.__streamer = streamer;
   window.__ready = true;
@@ -335,10 +406,12 @@ renderer.setAnimationLoop((now) => {
   if (stillChanged()) stillDue = true;
   if (stillDue && now - redrawnAt > 300) { stillDue = false; redrawnAt = now; daylight.redrawShadow(); }
   renderer.info.reset();
+  // Daylight contrast crushes the darkest façades after sunset.
+  post.grading.contrast = 0.06 * (1 - daylight.night);
   post.composer.render();
   if (daylight.redraws !== redraws) busy = true;
   perf.frame(now, document.hidden, renderer.info.render.triangles);
-  report(now);
+  if (statsEnabled) report(now);
   if (flood && now - riverT > 250) {
     riverT = now;
     if (flood.inView(camera, 2500) || Math.abs(bar.river.value - RIVER.typical) > 20) riverSeen = now;
@@ -431,19 +504,12 @@ function pulse(due: number) {
     const heap = (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize;
     track('pulse', { n: ++pulses, phase: phase(), stage: loadedAt ? null : caption.at.stage, share: progress(), frames: t.length,
       median: q(0.5), p95: q(0.95), worst: q(1), slow: t.filter((x) => x > 50).length, late: Math.round(late),
-      ratio: renderer.getPixelRatio(), budget: Number.isFinite(budget()) ? Math.round(budget() / 1e3) : null, level: +level.toFixed(2), mode: nav.mode, near: nearest(), heap: heap ? Math.round(heap / 1e6) : null });
+      ratio: renderer.getPixelRatio(), budget: Number.isFinite(budget()) ? Math.round(budget() / 1e3) : null, level: +level.toFixed(2), mode: nav.mode, heap: heap ? Math.round(heap / 1e6) : null });
     remember({ last_t: +(performance.now() / 1000).toFixed(1), last_phase: phase(), last_share: progress(), last_stage: caption.at.stage });
   }
   times.length = 0;
   const next = (PULSES[++step] ?? (Math.floor(performance.now() / 60000) + 1) * 60) * 1000;
   setTimeout(() => pulse(next), Math.max(0, next - performance.now()));
 }
-setTimeout(() => pulse(1000), Math.max(0, 1000 - performance.now()));
+if (statsEnabled) setTimeout(() => pulse(1000), Math.max(0, 1000 - performance.now()));
 addEventListener('pagehide', () => track('leave', { phase: phase(), share: progress(), pulses }));
-
-function nearest() {
-  const f = focus();
-  let best: Label | null = null, d = 400 ** 2;
-  for (const l of places) { const e = (l.x - f.x) ** 2 + (l.y - f.z) ** 2; if (e < d) { d = e; best = l; } }
-  return best?.name ?? null;
-}

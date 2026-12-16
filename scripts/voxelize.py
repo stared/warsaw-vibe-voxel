@@ -1,6 +1,6 @@
 """Fuse GUGiK 2025 LiDAR (DSM/DTM) + orthophoto + current OSM into a 1 m voxel volume.
 
-Output (web/public/data/): voxels.vxl (column runs), meta.json (palette, lamps, labels), ground.bin.
+Output (web/public/data/): tiles (column runs), meta.json (palette, lamps, labels), trees.json and traffic.json.
 Volume axes: vol[z, row, col]; row grows south, col grows east, z up.
 """
 import colorsys
@@ -1956,9 +1956,18 @@ np.savez_compressed("data/debug/pkin_box.npz", vol=vol[:, 2360:2660, 600:900], g
                     pal=np.array(pal.entries, np.int32))  # PKiN's block for facade work (r0=2360, c0=600)
 
 import labels as labels_mod
+from viewpoints import frame_landmarks
 labels = labels_mod.assemble(labels, osm, lambda r, c: max(int(g[r, c] + (topi[r, c] if bmask[r, c] else 0)),
                                                             int(landmarks.MON_TOP[max(r - 1, 0):r + 2, max(c - 1, 0):c + 2].max())))
+# The building height raster omits elevated decks. Use the finished column
+# for crossings, just as the cached labels.py refresh uses final_top.
+for label in labels:
+    if label["kind"] in ("bridge", "footbridge", "railway bridge", "viaduct"):
+        column = np.flatnonzero(vol[:, label["y"], label["x"]])
+        if column.size:
+            label["z"] = int(column[-1]) + 1
 labels_mod.radii(labels, g, g + np.where(bmask, topi, 0))
+frame_landmarks(views, labels)
 
 # ---------------------------------------------------------------- floating debris
 import debris

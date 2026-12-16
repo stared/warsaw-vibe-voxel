@@ -9,6 +9,7 @@ from pathlib import Path
 
 from shapely.ops import unary_union
 
+import jazdow
 from aoi import W, D
 from osm import OSM
 from wikidata import CACHE
@@ -87,27 +88,20 @@ for _, t, pt in osm.nodes:
     if t.get("name"):
         add(t["name"], kind_of(t), pt, english(t))
 
-# the Finnish houses of Osiedle Jazdów (1945, ~27 left; Otwarty Jazdów: NGOs, culture and grassroots groups): every
-# one found by its address ("Jazdów 3/5") and by "domki fińskie", named after its OSM name or the groups inside it
-import re
-jazdow = unary_union(streets.get("Jazdów", [])).buffer(120) if streets.get("Jazdów") else None
+# Use the same names as the pins so an address and its organisation resolve to one house.
 domki = []
-for _, _, t, poly in osm.areas:
-    nr = t.get("addr:housenumber", "")
-    if jazdow is None or t.get("building") not in ("detached", "house", "ruins", "yes") or not re.fullmatch(r"\d+A?/\d+", nr) \
-            or not jazdow.contains(poly.representative_point()):
-        continue
-    inside_ = [t2["name"] for _, t2, pt in osm.nodes if t2.get("name") and poly.buffer(1.5).contains(pt)]
-    name = t.get("name") or (inside_[0] if len(inside_) == 1 else f"Jazdów {nr}")
-    alt = " ".join([f"Jazdów {nr}", "domek fiński Finnish house", *[n for n in inside_ if n != name]])
+for tags, facts, poly in jazdow.houses(osm):
+    name = facts["name"]
+    inside_ = [t["name"] for _, t, pt in osm.nodes if t.get("name") and poly.buffer(1.5).contains(pt)]
+    alt = " ".join([facts["alt"], *[n for n in inside_ if n != name]])
     c = poly.representative_point()
-    for k in [k for k, r in best.items() if k[0] == name and (r[2] - c.x) ** 2 + (r[3] - c.y) ** 2 < 30 ** 2]:
-        del best[k]  # the same house under its amenity/office kind
-    add(name, "domek fiński", poly, alt)
+    for k in [k for k, r in best.items() if k[0] in [name, tags.get("name"), *inside_] and (r[2] - c.x) ** 2 + (r[3] - c.y) ** 2 < 30 ** 2]:
+        del best[k]
+    add(name, "ruins" if tags["building"] == "ruins" else "domek fiński", poly, alt)
     domki.append(poly)
 if domki:
     add("Domki fińskie", "Osiedle Jazdów", unary_union(domki).convex_hull, "Finnish houses Otwarty Jazdów Jazdow")
-    print(len(domki), "Finnish houses on Jazdów")
+    print(len(domki), "Jazdów addresses")
 
 places = sorted(best.values(), key=lambda r: (RANK.get(r[1], 6), -r[4]))
 OUT.write_text(json.dumps({"places": places}, ensure_ascii=False, separators=(",", ":")))

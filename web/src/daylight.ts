@@ -115,7 +115,7 @@ export class Daylight {
     const skyRel = sky / 0.075 * adapt;
     hemi.color.setRGB(0.63, 0.77, 1).lerp(new THREE.Color(1, 0.82, 0.66), golden * 0.45).lerp(new THREE.Color(0x46557a).lerp(new THREE.Color(0x4a443c), deep), night);
     hemi.groundColor.copy(sun.color).multiplyScalar(0.4).lerp(new THREE.Color(0x4a3c2c), night);
-    hemi.intensity = lerp(0.14 * skyRel, lerp(0.95, 0.5, deep), night);
+    hemi.intensity = lerp(0.18 * skyRel, lerp(1.05, 0.77, deep), night);
     if (cloud > 0) {
       hemi.color.lerp(new THREE.Color(0xd4d8de).lerp(new THREE.Color(0x5e5850), night), cloud);
       hemi.groundColor.lerp(new THREE.Color(0x6e6a66).lerp(new THREE.Color(0x2a2420), night), cloud);
@@ -131,7 +131,7 @@ export class Daylight {
       this.uniforms.uSnow.value = w.cover;
       this.uniforms.uDay.value = this.day;
     }
-    if (this.bloom) this.bloom.intensity = lerp(0.15, 0.9, night);
+    if (this.bloom) this.bloom.intensity = lerp(0.15, 0.64, night);
     if (this.ao) Object.assign(this.ao, { intensity: lerp(2.2, 3.4, cloud * day), aoRadius: lerp(6, 9, cloud * day) });
     this.scene.fog = new THREE.Fog(this.sky.horizon.clone(), 2500, 7000);
     const key = `${(elDeg / 0.6).toFixed(0)},${cloud.toFixed(1)}`;
@@ -141,7 +141,7 @@ export class Daylight {
       this.scene.environment = this.env.texture;
       this.envKey = key;
     }
-    this.scene.environmentIntensity = lerp(lerp(0.38 * Math.min(skyRel, 2), 0.9 * smooth(-4, 6, elDeg), cloud), lerp(0.55, 0.3, deep), night);
+    this.scene.environmentIntensity = lerp(lerp(0.38 * Math.min(skyRel, 2), 0.9 * smooth(-4, 6, elDeg), cloud), lerp(0.58, 0.4, deep), night);
     const e = lerp(this.exposure, 1, night);
     sun.intensity *= e; hemi.intensity *= e; this.scene.environmentIntensity *= e;
   }

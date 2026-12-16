@@ -1,4 +1,4 @@
-// Fetches, unzips and greedy-meshes one tile (scripts/tiles.py), with baked ambient occlusion.
+// Unzips and greedy-meshes one tile (scripts/tiles.py), with baked ambient occlusion.
 // Data coordinates: x east, y south, z up. Positions go out in three.js axes (x, z, y), metres.
 // A tile is N x N cells of s metres plus a 1-cell apron.
 
@@ -7,8 +7,8 @@ export interface Columns extends RawColumns { ground: Uint8Array }
 
 export interface MeshRequest {
   key: string;
-  url: string;
-  under?: RawColumns | string;
+  gzip: ArrayBuffer;
+  under?: RawColumns | ArrayBuffer;
   N: number;
   s: number;
   x0: number;
@@ -25,17 +25,16 @@ export type MeshReply =
 const post = (msg: MeshReply, transfer: Transferable[] = []) =>
   (self as unknown as { postMessage(m: MeshReply, t: Transferable[]): void }).postMessage(msg, transfer);
 
-async function fetchGzip(url: string) {
-  const res = await fetch(url);
-  if (!res.ok || !res.body) throw new Error(`${res.status} ${url}`);
-  return new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+function decompress(gzip: ArrayBuffer) {
+  return new Response(new Blob([gzip]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 
-function decode(buf: ArrayBuffer, N: number) {
+export function decode(buf: ArrayBuffer, N: number) {
   const n2 = (N + 2) * (N + 2);
   const counts = new Uint16Array(buf, 0, n2), ground = new Uint8Array(buf, n2 * 2, n2);
   let nr = 0;
   for (let i = 0; i < n2; i++) nr += counts[i];
+  if (buf.byteLength !== n2 * 3 + nr * 6) throw new Error("Incomplete tile");
   const runs = new Uint16Array(buf.slice(n2 * 3, n2 * 3 + nr * 6));
   return { counts, ground, runs };
 }
@@ -43,16 +42,16 @@ function decode(buf: ArrayBuffer, N: number) {
 const copyColumns = (c: Columns): Columns => ({ counts: c.counts.slice(), ground: c.ground.slice(), runs: c.runs });
 const columnBuffers = (c: Columns) => [c.counts.buffer, c.ground.buffer, c.runs.buffer];
 
-self.onmessage = async (e: MessageEvent<MeshRequest>) => {
+if (typeof self !== 'undefined') self.onmessage = async (e: MessageEvent<MeshRequest>) => {
   const m = e.data;
   try {
-    const { counts, ground, runs } = decode(await fetchGzip(m.url), m.N);
+    const { counts, ground, runs } = decode(await decompress(m.gzip), m.N);
     const keep = m.keep || m.dataOnly ? copyColumns({ counts, ground, runs }) : null;
     if (m.dataOnly) {
       post({ type: 'node', key: m.key, dataOnly: true, data: keep, pos: new Int16Array(), attr: new Uint8Array(), pal: new Uint16Array(), bld: null, quads: 0 }, columnBuffers(keep!));
       return;
     }
-    const under = typeof m.under === 'string' ? decode(await fetchGzip(m.under), m.N) : m.under ?? null;
+    const under = m.under instanceof ArrayBuffer ? decode(await decompress(m.under), m.N) : m.under ?? null;
     const out = meshTile(m.N, m.s, m.x0, m.y0, { counts, ground, runs }, m.bld, under);
     const transfer: Transferable[] = [out.pos.buffer, out.attr.buffer, out.pal.buffer];
     if (out.bld) transfer.push(out.bld.buffer);
@@ -108,7 +107,7 @@ function topOf(c: RawColumns, off: Uint32Array, n: number) {
 }
 
 // bldIds (1 m tiles): the building of each column (scripts/zones.py, 0: none); faces never merge across buildings
-function meshTile(N: number, s: number, x0: number, y0: number, cols: Columns, bldIds: Uint16Array | null, under: RawColumns | null) {
+export function meshTile(N: number, s: number, x0: number, y0: number, cols: Columns, bldIds: Uint16Array | null, under: RawColumns | null) {
   const S = N + 2, SS = S * S, { ground } = cols;
   const off = offsetsOf(cols.counts, SS), uoff = under && offsetsOf(under.counts, SS);
   const zmax = Math.max(topOf(cols, off, SS), under && uoff ? topOf(under, uoff, SS) : 0);

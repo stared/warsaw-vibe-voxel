@@ -7,6 +7,8 @@ import numpy as np
 from shapely.geometry import Point
 from scipy import ndimage
 
+import centralna
+import jazdow
 import monuments
 import roofgardens
 
@@ -30,7 +32,8 @@ LABELS = {
     "Rondo 1": dict(kind="office tower", height=192, year=2006, anchor="top"),
     "Q22": dict(kind="office tower", height=195, year=2016, anchor="top"),
     "InterContinental": dict(kind="hotel", height=164, year=2004, anchor="top"),
-    "Centrum LIM": dict(name="Marriott", kind="hotel", height=170, year=1989, alt="Centrum LIM", anchor="top"),
+    "Centrum LIM": dict(name="Warsaw Presidential Hotel (formerly Marriott)", kind="hotel", height=170, year=1989,
+                        alt="Centrum LIM LIM Center", site="https://www.presidential.pl/", anchor="top"),
     "Novotel Warszawa Centrum": dict(name="Novotel", kind="hotel", height=111, year=1974, anchor="top"),
     "Cosmopolitan": dict(kind="residential tower", height=160, year=2013, by="Helmut Jahn", anchor="top"),
     "Spektrum Tower": dict(kind="office tower", height=128, year=2003, anchor="top"),
@@ -86,37 +89,6 @@ EXTRA_LABELS = {
                           site='https://jazdow.pl', at=(638492, 485890)),
     "Kolektyw3": dict(kind='coworking, AI meetups', alt='Koszykowa 54 IPC Business Centre', site='https://kolektyw3.pl', at=(637457, 485993)),
 }
-
-# the groups in the Finnish houses, by address on Jazdów (Wolny Jazdów map, Feb 2026; 80th anniversary programme, Aug 2025)
-JAZDOW = {
-    "3/5": dict(name="Chata Numinosum", en="Numinosum Cottage", kind="folk dance, dance nights", alt="tańce ludowe potańcówki śpiew", site="https://chata.numinosum.pl"),
-    "3/6": dict(name="Otwarta Pracownia", en="Open Studio", kind="architecture students' studio", alt="Otwarta Pracownia Jazdów architektura wykłady", site="https://otwartapracownia.pl"),
-    "3/8": dict(name="Miejskie Pszczoły", en="Urban Bees", kind="urban beekeeping", alt="pszczelarstwo pasieka", site="https://www.panstwomiasto.pl/pasieka"),
-    "3/9": dict(name="Solatorium", kind="community garden", alt="ogród społecznościowy Motyka i Słońce ekologia", site="https://www.facebook.com/solatorium"),
-    "3/12": dict(name="Państwomiasto", en="City-State", kind="urban farm, workshops", alt="miejska farma kurnik warsztaty PM na trawie", site="https://www.panstwomiasto.pl"),
-    "3/17": dict(name="Zaczarowany Ogród", en="Enchanted Garden", kind="art, concerts, open-air cinema", alt="sztuka koncerty kino plenerowe", site="https://www.facebook.com/ZaczarowanyOgr"),
-    "3/18": dict(name="Rotacyjny Dom Kultury", en="Rotating Culture Centre", kind="a new project every season", alt="Dom Kultury Śródmieście", site="https://dks.art.pl/rotacyjny-dom-kultury2"),
-    "3/20": dict(name="Ambasada Muzyki Tradycyjnej", en="Embassy of Traditional Music", kind="folk music and dances", alt="Dom Tańca muzyka tradycyjna potańcówki", site="https://domtanca.art.pl"),
-    "5a/1": dict(name="Fundacja Bullerbyn", en="Bullerbyn Foundation", kind="democratic school", alt="szkoła demokratyczna warsztaty dla dzieci", site="https://www.bullerbyn.pl"),
-    "5a/4": dict(name="Autonomiczna Przestrzeń Edukacyjna", en="Autonomous Education Space", kind="alternative education", alt="APE edukacja alternatywna"),
-    "7/14": dict(name="Ladom", kind="alternative music, improv", alt="Lado ABC koncerty impro", site="https://ladoabc.com"),
-    "8/1": dict(name="Odjazdów", kind="kids' nature workshops, boatbuilding", alt="Fundacja Odjazdów Fundacja Potwory szkutnictwo", site="https://www.facebook.com/Odjazdow"),
-    "8/2": dict(name="Domek Przygody", en="Adventure House", kind="outdoor education, kids' science", alt="OsiemPrzezDwa Pracownia Nauki i Przygody", site="https://naukaprzygoda.edu.pl"),
-    "10/5": dict(name="Sołectwo", en="Village Hall", kind="estate office, climate reading room", alt="Wolny Jazdów Otwarty Jazdów Czytelnia Klimatyczna", site="https://jazdow.pl"),
-    "10/8": dict(name="Towarzystwo Polska-Finlandia", en="Poland–Finland Society", kind="Finnish culture", alt="kultura fińska", site="https://www.facebook.com/puolasuomiseura"),
-}
-
-
-def jazdow_houses(osm):
-    from shapely.ops import unary_union
-    street = unary_union([l for _, t, l in osm.lines if t.get("name") == "Jazdów" and "highway" in t]).buffer(120)
-    out = []
-    for _, _, t, poly in osm.areas:
-        nr = t.get("addr:housenumber", "").lower()
-        if nr in JAZDOW and "building" in t and street.contains(poly.representative_point()):
-            out.append((dict(JAZDOW[nr], alt=f"{JAZDOW[nr]['alt']} Jazdów {nr} domek fiński Finnish house", far=220), poly))
-    return out
-
 
 def label(osm_name, facts, x, y, z):
     keep = {k: v for k, v in facts.items() if k not in ("anchor", "at", "name")}
@@ -270,7 +242,8 @@ def apply_stripes(vol, g, bmask, pal, osm, cells_of, note):
                         vol[z_, r_, c_] = walk if (z_ - g[r_, c_]) % 4 == 0 else seat
             floods.append([round(float(hc.mean()) + 0.5, 1), round(float(hr.mean()) + 0.5, 1), round(math.sqrt(len(hr) / math.pi), 1)])
             note("infield:", o.get("name", oid)[:30], len(hr), "cells")
-        masts = _smooth_bowl(vol, g, bmask, pal, rr, cc, cx, cy, o["smooth"], note) if o.get("smooth") else []
+        if o.get("smooth"):
+            _smooth_bowl(vol, g, bmask, pal, rr, cc, cx, cy, o["smooth"], note)
         k_ = bmask[rr, cc]
         ring = st.get("ring", 1e9)  # only the facade: cells within this many metres of the building mass's outer edge
         r0, c0 = rr.min(), cc.min()
@@ -317,19 +290,13 @@ def apply_stripes(vol, g, bmask, pal, osm, cells_of, note):
                 k = int(arc / st.get("width", 3)) % len(cols)
                 vol[z0:z1, r, c] = np.where(col != 0, cols[k], 0)
             n += 1
-        lean = o.get("smooth", {}).get("lean", 8)  # the masts lean outward (photos: spikes round the rim from above)
-        for r, c, z0, z1, col, a in masts:
-            for zz in range(z0, z1):
-                t = lean * (zz - z0) / max(1, z1 - z0)
-                vol[zz, int(round(r + t * math.sin(a))), int(round(c + t * math.cos(a)))] = col
         note("stripes:", o.get("name", oid)[:40], n, "columns")
     return floods
 
 
 def _smooth_bowl(vol, g, bmask, pal, rr, cc, cx, cy, sm, note):
     """A stadium's roof as one smooth surface: its height is the median LiDAR height at each distance from the outer
-    edge (1 m steps), so the masts and cable points no longer stand as radial fins round the facade; then
-    sm["masts"] thin masts evenly round the rim, sm["mast_h"] m above the roof edge."""
+    edge (1 m steps), so the masts and cable points no longer stand as radial fins round the facade. The supports are added in pge_roof."""
     k = bmask[rr, cc]
     r0, c0 = rr.min() - 8, cc.min() - 8
     m = np.zeros((rr.max() - r0 + 9, cc.max() - c0 + 9), bool)
@@ -409,17 +376,7 @@ def _smooth_bowl(vol, g, bmask, pal, rr, cc, cx, cy, sm, note):
             col[zs:zt - 3] = 0
             for zz in range(z0 + 1, zs):
                 col[zz] = walk if (zz - z0) % 4 == 0 else seat
-    white = pal(_hex(sm.get("mast_colour", "#ecedee")), MAT_IDS["metal"])
-    rim = (depth == 1)
-    ang = np.arctan2(r_[rim] + 0.5 - cy, c_[rim] + 0.5 - cx)
-    masts = []
-    for kk in range(n):  # just outside the facade, from the ground to mast_h above the roof edge (photos)
-        a = -math.pi + (kk + 0.5) * 2 * math.pi / n
-        i = int(np.argmin(np.abs((ang - a + math.pi) % (2 * math.pi) - math.pi)))
-        r, c = int(round(r_[rim][i] + 2 * math.sin(a))), int(round(c_[rim][i] + 2 * math.cos(a)))
-        masts.append((r, c, int(g[r, c]), int(g[r, c] + round(prof[1])) + sm.get("mast_h", 18), white, a))
-    note(f"smooth bowl: roof {prof[1]:.0f}-{prof.max():.0f} m over {len(prof)} m depth, {n} masts")
-    return masts
+    note(f"smooth bowl: roof {prof[1]:.0f}-{prof.max():.0f} m over {len(prof)} m depth")
 
 
 def apply_zones(vol, g, feats, pal, bmask, note):
@@ -537,7 +494,9 @@ def details_geometry(vol, g, feats, pal, note):
     classic_buildings(vol, g, feats, pal, note)
     poniatowski(vol, g, pal, note)
     bridges(vol, g, pal, note)
+    pge_roof(vol, g, pal, note)
     pge_spire(vol, g, pal, note)
+    centralna.station(vol, g, pal, note)
     aviation_masts(vol, g, pal, note)
     zlota44(vol, g, feats, pal, note)
     castle_tower(vol, g, feats, pal, note)
@@ -667,6 +626,7 @@ def classic_buildings(vol, g, feats, pal, note):
 
 def details(vol, g, top, topi, bmask, feats, pal, C, osm, cells_of, note, leaf_ids=()):
     details_geometry(vol, g, feats, pal, note)
+    jazdow.build(vol, g, pal, osm, cells_of, note, topi)
     roofgardens.build(vol, g, bmask, pal, osm, cells_of, _orto(), C["garden"], note)
     polin(vol, g, feats, pal, note)
     sigismund_column(vol, g, feats, osm, pal, note)
@@ -744,7 +704,7 @@ def make_views(found, osm, g, top_at, note, bmask, vol=None, leaf_ids=()):
     views = {}
     pk = at("Pałac Kultury i Nauki")
     views["overview"] = dict(label="Overview", target=[pk[0], 20, pk[2]], pos=add([pk[0], 20, pk[2]], (-420, 860, 1180)))
-    views["pkin"] = dict(label="Palace", target=[pk[0], 110, pk[2]], pos=add([pk[0], 110, pk[2]], (420, 160, 300)))
+    views["pkin"] = dict(label="Pałac Kultury i Nauki", target=[pk[0], 110, pk[2]], pos=add([pk[0], 110, pk[2]], (420, 160, 300)))
     z44 = at("Złota 44", 90)
     views["zlota44"] = dict(label="Złota 44", target=z44, pos=add(z44, (260, 140, 240)))
     # Złota at street level: the renovated stretch east of Marszałkowska, looking east along the street
@@ -816,7 +776,7 @@ def make_views(found, osm, g, top_at, note, bmask, vol=None, leaf_ids=()):
                                 pos=[float(v) for v in best])
         note("viewpoint for", o["label"]["name"], "at", [round(float(v)) for v in best])
     st = at("Warszawa Centralna", 15)
-    views["station"] = dict(label="Centralna", target=st, pos=add(st, (300, 120, 40)))
+    views["station"] = dict(label="Warszawa Centralna", target=st, pos=add(st, (300, 120, 40)))
     views["skyline"] = dict(label="Skyline", target=[pk[0], 130, pk[2]], pos=add([pk[0], 130, pk[2]], (1150, -10, 520)))
     if "Centrum Nauki Kopernik" in found and "Most Świętokrzyski" in found:
         k, b = at("Centrum Nauki Kopernik"), at("Most Świętokrzyski")
@@ -826,10 +786,10 @@ def make_views(found, osm, g, top_at, note, bmask, vol=None, leaf_ids=()):
         st = at("PGE Narodowy")
         tgt = [st[0], g[int(st[2]), int(st[0])] + 20.0, st[2]]
         views["stadium"] = dict(label="PGE Narodowy", target=tgt, pos=add(tgt, (-420, 190, 260)))
-    # the whole map, steep from the south: PKiN and the towers on the left, the river, Kopernik and PGE Narodowy right
+    # City panorama, steep from the south: PKiN and the towers on the left, the river, Kopernik and PGE Narodowy right
     H_, W_ = g.shape
     mid = [W_ * 0.56, float(np.median(g)) + 10, H_ * 0.4]
-    views["city"] = dict(label="Whole map", target=mid, pos=add(mid, (0, 3500, 2100)))
+    views["city"] = dict(label="City panorama", target=mid, pos=add(mid, (0, 3500, 2100)))
     return views
 
 
@@ -3190,6 +3150,66 @@ def aviation_masts(vol, g, pal, note):
 
 
 PGE_SPIRE = (2621, 3579)  # the LiDAR's spire over the pitch (rows, cols)
+
+
+PGE_BOX = (2430, 2810, 3400, 3760)
+
+
+def pge_roof(vol, g, pal, note):
+    """Commons Stadion narodowy nocą and Stadion Narodowy - panoramio.
+    Smooth out the ground steps imprinted on the membrane. The leaning
+    steel posts and stays must be face-connected to survive support_floating.
+    """
+    sm = OVERRIDES["435894154"]["smooth"]
+    r0, r1, c0, c1 = PGE_BOX
+    box = vol[:100, r0:r1, c0:c1]
+    white = pal(_hex(sm.get("mast_colour", "#ecedee")), MAT_IDS["metal"])
+    membrane = pal(_hex("#eceae4"), MAT_IDS["solid"])
+    cable = pal(_hex("#c3c6c8"), MAT_IDS["metal"])
+    ring = pal(_hex(sm.get("ring_colour", "#8e9ca6")), MAT_IDS["glass"])
+    # Old landmark caches have disconnected 1 m mast segments.
+    box[box == white] = 0
+    z = len(box) - 1 - np.argmax(box[::-1] != 0, axis=0)
+    y, x = np.indices(z.shape)
+    face = box[z, y, x]
+    cy, cx = PGE_SPIRE
+    radius = np.hypot(y + r0 - cy, x + c0 - cx)
+    roof = np.isin(face, [membrane, cable, ring]) & (z > 50) & (radius > 45)
+    if roof.sum() < 40000:
+        note("PGE: missing membrane")
+        return
+    # Ignore the open pitch and background when averaging at the edges.
+    mean = ndimage.gaussian_filter(z * roof.astype(float), 3) / np.maximum(
+        ndimage.gaussian_filter(roof.astype(float), 3), 1e-6)
+    target = np.rint(mean).astype(int)
+    for r, c in zip(*np.nonzero(roof & (target != z))):
+        old, new = z[r, c], target[r, c]
+        if new < old:
+            box[new+1:old+1, r, c] = 0
+        else:
+            box[old:new, r, c] = membrane
+        box[new, r, c] = face[r, c]
+    # Sample the actual outline along each ray. Stay inside the membrane
+    # for the inner anchor so each support reaches both roof and ground.
+    count = sm.get("masts", 72)
+    for k in range(count):
+        a = (k + .5) * 2 * math.pi / count
+        dr, dc = math.sin(a), math.cos(a)
+        def point(d):
+            return round(cy + d * dr), round(cx + d * dc)
+        for d in range(175, 95, -1):
+            r, c = point(d)
+            if roof[r-r0, c-c0]:
+                break
+        else:
+            raise ValueError(f"No stadium roof for mast {k}")
+        base_r, base_c = point(d + 2)
+        top = int(target[r-r0, c-c0]) + sm.get("mast_h", 26)
+        peak = (top, *point(d + 2 + sm.get("lean", 8)))
+        _line6(vol, (int(g[base_r, base_c]) - 1, base_r, base_c), peak, white)
+        ar, ac = point(d - 25)
+        _line6(vol, peak, (int(target[ar-r0, ac-c0]), ar, ac), cable)
+    note(f"PGE: {count} connected roof supports")
 
 
 def pge_spire(vol, g, pal, note):

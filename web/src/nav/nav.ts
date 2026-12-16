@@ -332,7 +332,8 @@ export class Nav {
     const t = opts.at ?? this.controls.target;
     if (this.streamer) {
       this.walkPending = true;
-      await this.streamer.ensure(t.x, t.z, 200).finally(() => { this.walkPending = false; });
+      const loaded = await this.streamer.ensure(t.x, t.z, 200).finally(() => { this.walkPending = false; });
+      if (!loaded) return;
     }
     if (!opts.exact && opts.deckOK) { const deck = w.deckAt(t.x, t.z); if (deck != null) opts = { ...opts, exact: true, at: new THREE.Vector3(t.x, deck, t.z) }; }
     let spot: [number, number] | null;

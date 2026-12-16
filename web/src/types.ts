@@ -4,6 +4,7 @@ export interface View {
   label: string;
   pos: Vec3Tuple;
   target: Vec3Tuple;
+  span?: [number, number]; // minimum width and height in metres at the target
   ms?: number;
 }
 
@@ -41,7 +42,8 @@ export interface Meta {
   H: number;
   base: number;
   theta_deg: number;
-  tiles: { N: number; levels: TileLevel[] };
+  trafficGzip?: boolean;
+  tiles: { N: number; levels: TileLevel[]; packs?: Record<string, { id: string; offsets: number[] }> };
   palette: [number, number, number, number][];
   lamps: [number, number, number][];
   floods?: [number, number, number][];

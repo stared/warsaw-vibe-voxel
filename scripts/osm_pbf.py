@@ -3,7 +3,7 @@ the same JSON as Overpass `nwr(bbox); out body geom(bbox);` (what osm.py and tra
 - tagged nodes inside the bbox
 - ways with a node inside the bbox; `geometry` keeps the coordinates of nodes inside or next to one, else null
 - relations with a member way/node kept above; way members carry the same clipped `geometry`
-usage: uv run --with osmium python scripts/osm_pbf.py data/raw/geofabrik/mazowieckie-latest.osm.pbf S,W,N,E out.json
+usage: uv run --locked python scripts/osm_pbf.py data/raw/geofabrik/mazowieckie-latest.osm.pbf S,W,N,E out.json
 """
 import json
 import os

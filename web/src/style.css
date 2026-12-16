@@ -124,3 +124,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; touch-action: none; /* p
 #bar, #labels, #hud { transition: opacity .6s; }
 .loading #bar, .loading #labels, .loading #hud { opacity: 0; pointer-events: none; }
 body:not(.loading) #bar { transition: opacity .12s 1.2s; }
+
+#recovery { position: fixed; z-index: 20; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(90vw, 360px); background: #222630; color: white; padding: 18px; border-radius: 12px; font-size: 15px; }
+#recovery button { display: block; margin-top: 12px; padding: 8px 14px; cursor: pointer; }

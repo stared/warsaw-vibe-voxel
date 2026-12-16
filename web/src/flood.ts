@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import type { FloodInfo, Meta } from './types';
 import type { VoxelUniforms } from './voxelMaterial';
+import { RIPPLES } from './river';
 import { dataTexture, fetchGzip, fetchJson } from './util';
 
 // The Vistula's level (scripts/flood.py). The voxels hold the river as on the LiDAR day. Above that, one sheet of water
@@ -58,12 +59,12 @@ export class Flood {
         .replace('#include <common>', '#include <common>\nuniform float uLevel; varying vec3 vW;')
         .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y += uLevel; vW = transformed;');
       sh.fragmentShader = sh.fragmentShader
-        .replace('#include <common>', '#include <common>\nuniform sampler2D uFlood; uniform float uTime; uniform vec3 uHorizon; varying vec3 vW;')
+        .replace('#include <common>', '#include <common>\nuniform sampler2D uFlood; uniform float uTime; uniform vec3 uHorizon; varying vec3 vW;' + RIPPLES)
         .replace('#include <color_fragment>', `#include <color_fragment>
           float spill = texelFetch(uFlood, ivec2(floor(vW.xz)), 0).r * 255.0;
           if (spill >= vW.y) discard;
           vec2 cl = floor(vW.xz);
-          float r = sin(cl.x * 0.9 + uTime * 1.3) * sin(cl.y * 1.1 - uTime) * 0.5 + 0.5;
+          float r = riverRipples(cl, uTime);
           float land = step(4.5, spill); // silt over land the river doesn't usually cover
           diffuseColor.rgb = mix(mix(vec3(0.012, 0.085, 0.15), vec3(0.03, 0.2, 0.26), r * r), vec3(0.16, 0.13, 0.07), land * 0.3);
           vec3 V = normalize(cameraPosition - vW);

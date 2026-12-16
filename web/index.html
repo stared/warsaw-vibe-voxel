@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <title>Warsaw in voxels: an interactive 3D map of the city centre</title>
-  <meta name="description" content="Central Warsaw in 1 m voxels, built from OpenStreetMap, LiDAR and the city's tree database. Walk around the Palace of Culture, change the date, hour and weather, or possess a pedestrian. Inspired by Minecraft, MagicaVoxel and Dungeon Keeper." />
+  <meta name="description" content="Explore central Warsaw in 1 m voxels. Walk around the Palace of Culture, follow a tram across the city or watch the Vistula at sunset. Built from LiDAR, OpenStreetMap and Warsaw’s tree inventory." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://p.migdal.pl/warsaw-vibe-voxel/" />
   <meta property="og:title" content="Warsaw in voxels: an interactive 3D map of the city centre" />
-  <meta property="og:description" content="Central Warsaw in 1 m voxels, built from OpenStreetMap, LiDAR and the city's tree database. Walk around the Palace of Culture, change the date, hour and weather, or possess a pedestrian. Inspired by Minecraft, MagicaVoxel and Dungeon Keeper." />
-  <meta property="og:image" content="https://p.migdal.pl/warsaw-vibe-voxel/preview.jpg?v=5" />
+  <meta property="og:description" content="Explore central Warsaw in 1 m voxels. Walk around the Palace of Culture, follow a tram across the city or watch the Vistula at sunset. Built from LiDAR, OpenStreetMap and Warsaw’s tree inventory." />
+  <meta property="og:image" content="https://p.migdal.pl/warsaw-vibe-voxel/preview.jpg?v=6" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="The Palace of Culture and Science in voxels on an October morning, low sun from the east, the park around it in autumn colours" />
@@ -19,8 +19,8 @@
   <script>
     (() => {
       const key = '%VITE_POSTHOG_PROJECT_TOKEN%', build = '%VITE_BUILD%';
-      const on = key.startsWith('phc_') && !navigator.webdriver && (location.hostname === 'p.migdal.pl' || /[?&]stats\b/.test(location.search));
-      const common = { distinct_id: '$posthog_cookieless', $cookieless_mode: true, $host: location.host, $current_url: location.href,
+      const on = key.startsWith('phc_') && !navigator.webdriver && navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl && (location.hostname === 'p.migdal.pl' || /[?&]stats\b/.test(location.search));
+      const common = { distinct_id: '$posthog_cookieless', $cookieless_mode: true, $host: location.host, $current_url: location.origin + location.pathname,
         $raw_user_agent: navigator.userAgent, pid: Math.random().toString(36).slice(2, 10), build: build.startsWith('%') ? 'dev' : build.slice(0, 7) };
       const send = (event, props) => {
         if (!on) return;
@@ -30,12 +30,14 @@
         } catch {}
       };
       let errors = 0;
-      addEventListener('error', (e) => {
-        if (errors++ >= 5) return;
-        const src = e.target && e.target !== window ? e.target.src || e.target.href : null;
-        send('error', src ? { message: 'failed to load', source: String(src).split('/').pop() } : { message: String(e.message).slice(0, 200), source: String(e.filename).split('/').pop() });
-      }, true);
-      addEventListener('unhandledrejection', (e) => { if (errors++ < 5) send('error', { message: String(e.reason).slice(0, 200) }); });
+      const reportError = (reason, source) => {
+        if (!on || errors++ >= 5) return;
+        const message = /WebGL context/i.test(reason) ? 'WebGL context' :
+          /allocation failed|out of memory/i.test(reason) ? 'out of memory' : 'load or runtime error';
+        send('error', { message, source });
+      };
+      addEventListener('error', e => reportError(e.message, e.target === window ? 'script' : 'resource'), true);
+      addEventListener('unhandledrejection', e => reportError(e.reason, 'promise'));
       window.__stats = { on, key, common, send };
       send('open', { connection: navigator.connection?.effectiveType ?? null, width: innerWidth, height: innerHeight, dpr: devicePixelRatio });
     })();
@@ -53,6 +55,10 @@
   <div id="app"></div>
   <div id="labels"></div>
   <div id="loading"><div id="loading-text">Loading the map data…</div></div>
+  <noscript>
+    <style>#loading-text { display: none; }</style>
+    <p style="position:relative;z-index:11;padding:1rem">Enable JavaScript to explore the 3D map of Warsaw.</p>
+  </noscript>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
