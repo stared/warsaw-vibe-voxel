@@ -10,10 +10,10 @@ Explore the streets around the Palace, cross the Vistula or follow a tram. The 3
 
 - **Search** for a place or select a suggested view. Try `pkin`, `zlota 44` or `centralna`. On a keyboard press `/`, use the arrow keys and press Enter. Selecting a viewpoint updates the address so you can share it.
 - **Move** by dragging. Right-drag to turn and scroll to zoom. On a touchscreen, pinch to zoom and turn with two fingers.
-- **Walk** takes you to a nearby street. Drag to look around and select a spot to walk there. Select a pedestrian, car or tram to follow it. Choose **↑ Map** or press Escape to fly up.
-- **Time & weather** changes the date, Warsaw local time and sky. Near the Vistula you can also change the river level. Weather, traffic and water levels are simulations.
-- **Labels** hides or shows place names. Select a name to visit the place. An explicit **Website ↗** link opens a separate tab.
-- **Help → Graphics settings** adjusts map detail. **Auto** adapts it to frame times. Pale blocks outside the detailed area gain colour as you approach.
+- **Walk** by zooming down to an open street. Drag to look around and select a spot to walk there. Select a pedestrian, car or tram to follow it. Press Escape or scroll back to fly up.
+- Use the **date and time sliders** and **Weather** choices under search. Near the Vistula you can also change the river level. Weather, traffic and water levels are simulations.
+- Select a **place name** to visit it. At close range, selecting a place with a website opens that site in a new tab.
+- **Render size** follows frame times until you move the slider. Pale blocks outside the detailed area gain colour as you approach.
 
 ## Run locally
 
@@ -118,7 +118,7 @@ GUGiK sheet ids come from the orthophoto index WFS (`PZGIK/ORTO/WFS/Skorowidze`)
 
 ## Comparing the model to photographs
 
-Use the following viewpoints in the search box. Check the building silhouette with labels off, then turn them on to check that each pin belongs to its building.
+Use the following viewpoints in the search box. Check each pin against its building. For a second look at the silhouette, add `&ui=0` to the viewpoint URL and reload.
 
 | View | What to check | Reference photographs |
 |---|---|---|

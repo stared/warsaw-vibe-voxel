@@ -88,8 +88,7 @@ export class Nav {
 
   private bindKeys() {
     addEventListener('keydown', (e) => {
-      if ((e.target as Element).closest?.('input:not([type=range]), textarea') ||
-          ((e.target as Element).closest?.('button, a, input') && /^(Space|Enter|Arrow)/.test(e.code)) || e.metaKey || e.ctrlKey || e.altKey) return;
+      if ((e.target as Element).closest?.('input:not([type=range]), textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
       this.shift = e.shiftKey;
       if (e.code === 'Escape') { if (this.mode !== 'orbit') this.flyUp(); return; }
       if (e.code === 'Space' && (this.mode === 'walk' || this.ride?.kind === 'person')) { // following someone: become them, then jump

@@ -77,18 +77,6 @@ let fly: ((now: number) => void) | null = null;
 let barRect: DOMRect | null = null;
 let climate: Climate | null = null;
 const perf = new Perf(setLevel);
-bar.walk.onclick = async () => {
-  if (nav.mode !== 'orbit') { nav.flyUp(); return; }
-  nav.cancelFly();
-  bar.walk.disabled = true;
-  bar.walk.textContent = '…';
-  try {
-    await nav.setWalk();
-  } finally {
-    bar.walk.disabled = false;
-    bar.walk.textContent = nav.mode === 'orbit' ? 'Walk' : '↑ Map';
-  }
-};
 perf.show(level);
 let setWindows: ((hour: number, day: number) => void) | null = null;
 
@@ -167,7 +155,7 @@ function onResize() {
 }
 
 function onMode(m: Mode, ride: Ride | null) {
-  bar.walk.textContent = m === 'orbit' ? 'Walk' : '↑ Map';
+  document.body.classList.toggle('walking', m !== 'orbit');
   hud?.set(m, ride);
   track('mode', { mode: m, kind: ride?.kind ?? null });
 }
@@ -430,7 +418,7 @@ renderer.setAnimationLoop((now) => {
     bar.showRiver(now - riverSeen < 2000);
   }
   barRect ??= bar.rect;
-  if (!document.body.classList.contains('no-labels') && !document.body.classList.contains('noui')) labels?.update(camera, world, barRect, hud?.rects ?? []);
+  labels?.update(camera, world, barRect, [...(hud?.rects ?? []), ...perf.rects]);
 });
 
 window.__three = { camera, controls, nav, bar, scene, renderer, flyTo, setHour, setDay, setWeather, map, daylight, post, budget, level: () => level, city: () => city };

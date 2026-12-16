@@ -46,6 +46,16 @@ async function inFrame(page, points) {
     assert.ok(Math.abs(x) < .98 && Math.abs(y) < .98 && z < 1, JSON.stringify(coords));
 }
 
+async function originalControls(page) {
+  await page.getByPlaceholder('Search Warsaw…').waitFor();
+  await page.locator('#bar > .sky').waitFor();
+  await page.locator('body > #perf input').waitFor();
+  const time = page.getByRole('slider', { name: 'Warsaw time' });
+  assert.equal(await time.getAttribute('min'), '4');
+  assert.equal(await time.getAttribute('max'), '23.5');
+  assert.equal(await page.locator('#bar .tools, #scene, #help, #bar .walk, #labels button, #labels a').count(), 0);
+}
+
 try {
   browser = await chromium.launch({ channel: 'chrome', args: ['--enable-gpu', '--ignore-gpu-blocklist',
     ...(process.platform === 'darwin' ? ['--use-angle=metal'] : [])] });
@@ -58,6 +68,7 @@ try {
   });
   await open(page, 'overview');
   await capture(page, 'overview');
+  await originalControls(page);
   const input = page.getByRole('combobox');
   await input.fill('Sample <b>');
   await page.getByRole('option', { name: /Sample <b>shop<\/b>/ }).waitFor();
@@ -70,34 +81,28 @@ try {
     assert.equal(new URL(page.url()).searchParams.get('view'), key);
     await capture(page, key);
     if (key === 'station') {
-      const station = page.getByRole('button', { name: /Warszawa Centralna/ });
-      await station.press('Enter');
-      await page.getByRole('link', { name: /Warszawa Centralna website/ }).waitFor();
-      assert.equal(browser.contexts()[0].pages().length, 1);
+      const station = page.locator('.label.near .txt').filter({ hasText: 'Warszawa Centralna' });
+      // Check the original close-up click without contacting the external site.
+      await page.evaluate(() => { window.open = (...args) => { window.openArgs = args; return null; }; });
+      await station.evaluate(el => el.click());
+      const site = meta.labels.find(l => l.name === 'Warszawa Centralna').site;
+      assert.deepEqual(await page.evaluate(() => window.openArgs), [site, '_blank', 'noopener,noreferrer']);
     }
     if (key === 'pkin') await inFrame(page, [[749, 280, 2509], [749, 44, 2509]]);
     if (key === 'zlota44') await inFrame(page, [[486, 233, 2501], [486, 41, 2501]]);
     if (key === 'vistula') {
       await inFrame(page, [[3000, 100, 2080]]);
       await page.getByRole('slider', { name: 'Vistula water level' }).waitFor();
-      for (const width of [1200, 320]) {
-        await page.setViewportSize({ width, height: 750 });
-        assert.ok(await page.locator('#scene .val, #bar .tools').evaluateAll(nodes =>
-          nodes.every(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)));
-      }
-      await page.setViewportSize({ width: 1200, height: 750 });
+      await page.locator('#bar > .row:not(.off) input[aria-label="Vistula water level"]').waitFor();
     }
   }
-  await page.getByRole('button', { name: 'Help' }).click();
-  await page.getByRole('button', { name: 'Graphics settings' }).click();
-  const detail = page.getByRole('slider', { name: 'Map detail' });
+  const detail = page.getByRole('slider', { name: 'Render size' });
   await detail.press('Home');
   await page.waitForFunction(() => window.__three.level() === 0 && window.__streamer.nodes.size < 100);
   assert.ok(await page.evaluate(() => window.__three.city().realTris > 0));
-  await page.getByRole('button', { name: 'Help' }).click();
   await capture(page, 'minimum');
   await page.setViewportSize({ width: 390, height: 844 });
-  assert.equal(await page.locator('#hud .row').isVisible(), false);
+  await originalControls(page);
   await page.close();
 
   const mobile = await pageFor(390, 844, true);
@@ -109,16 +114,14 @@ try {
   assert.ok(await mobile.evaluate(() => !!window.__streamer.nodes.get('1/5_19')?.mesh));
   await capture(mobile, 'portrait');
   await inFrame(mobile, [[749, 280, 2509], [749, 44, 2509]]);
-  await mobile.getByRole('button', { name: 'Walk', exact: true }).tap();
+  await originalControls(mobile);
+  await mobile.evaluate(() => window.__three.nav.setWalk());
   await mobile.waitForFunction(() => window.__three.nav.mode === 'walk');
   await mobile.waitForTimeout(1000);
   await capture(mobile, 'street');
-  await mobile.getByRole('button', { name: '↑ Map' }).tap();
+  await mobile.keyboard.press('Escape');
   await mobile.waitForFunction(() => window.__three.nav.mode === 'orbit');
-  await mobile.getByRole('button', { name: 'Time & weather' }).tap();
   await mobile.getByRole('button', { name: 'Rain' }).tap();
-  await mobile.getByRole('button', { name: 'Labels' }).tap();
-  assert.equal(await mobile.locator('#labels').isVisible(), false);
   await mobile.getByRole('combobox').tap();
   await mobile.getByRole('option', { name: /Złota 44/ }).tap();
   await selected(mobile, 'zlota44');

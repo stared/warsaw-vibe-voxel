@@ -23,8 +23,8 @@ export class PlaceSearch {
   private emptyMessage = 'Loading more places…';
   private sel = 0;
 
-  constructor(host: HTMLElement, placeholder: string, private readonly max = 12) {
-    const box = el('div', 'search', `<input type="text" spellcheck="false" autocomplete="off" aria-label="Search Warsaw" role="combobox" aria-controls="places" aria-autocomplete="list" aria-expanded="false"><button class="x" aria-label="Clear search">✕</button><ol id="places" role="listbox" aria-label="Places"></ol>`, host);
+  constructor(host: HTMLElement, placeholder: string, private readonly max = 9) {
+    const box = el('div', 'search', `<input type="text" spellcheck="false" autocomplete="off" aria-label="Search Warsaw" role="combobox" aria-controls="places" aria-autocomplete="list" aria-expanded="false"><button class="x" title="Clear" aria-label="Clear search">✕</button><ol id="places" role="listbox" aria-label="Places"></ol>`, host);
     this.input = $<HTMLInputElement>('input', box);
     this.input.placeholder = placeholder;
     this.list = $<HTMLOListElement>('ol', box);
@@ -55,7 +55,7 @@ export class PlaceSearch {
   setItems(items: SearchItem[], status: 'loading' | 'ready' | 'offline') {
     this.emptyMessage = status === 'loading' ? 'Loading more places…' :
       status === 'offline' ? 'Only landmarks are available. Reload the map to search all places.' :
-      'No matches. Try a street or building name.';
+      'no places match — try a street or building name';
     const first = new Map<string, SearchItem & { alts: string[] }>();
     for (const it of items) {
       const k = fold(it.name), f = first.get(k);
@@ -111,7 +111,7 @@ export class PlaceSearch {
       row.setAttribute('aria-selected', String(i === this.sel));
       if (i === this.sel) this.input.setAttribute('aria-activedescendant', row.id);
       el('span', '', '', row).textContent = it.name;
-      el('em', '', '', row).textContent = it.kind === 'yes' ? '' : it.kind.replaceAll('_', ' ');
+      el('em', '', '', row).textContent = it.kind === 'yes' ? '' : it.kind;
       row.addEventListener('click', () => this.pick(it));
     });
   }
